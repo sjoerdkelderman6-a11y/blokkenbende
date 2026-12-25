@@ -141,6 +141,8 @@ body.low #card{max-width:640px;padding:12px 18px}body.low h1{font-size:30px}body
 #mpwait big{font-size:72px;color:#ffd23f}
 #mapn{font-weight:700!important;color:#fff!important;text-shadow:0 2px 0 #1b1f33}
 #load{font-weight:700}
+#card #vers{font:700 14px Rubik,sans-serif;color:#fff;margin:2px 0 4px;text-shadow:0 2px 0 #1b1f33}
+#nieuw{display:none;background:#4cd964}
 body.slim h1{font-size:34px}
 #fire{position:relative;overflow:hidden}#fire::after{content:'';position:absolute;left:0;right:0;bottom:0;height:var(--cd,0%);background:rgba(27,31,51,.5);pointer-events:none}
 /* compact HUD: as much game view as possible */
@@ -229,7 +231,9 @@ body.slim #map{width:84px;height:84px}body.slim .bars{width:126px}body.slim .bar
 </div></div>
 <div id="ov"><div id="card">
   <h1 id="title">Blokken&shy;bende</h1>
+  <p id="vers">Versie 66 · 25 december 2026</p>
   <p id="sub">Steel auto's, tanks, draken en ufo's, ontdek 23 eilanden en blijf uit handen van de politie.</p>
+  <button id="nieuw">Nieuwe versie laden</button>
   <div id="big"></div>
   <p id="best"></p>
   <p id="mapn"></p>
@@ -241,16 +245,16 @@ body.slim #map{width:84px;height:84px}body.slim .bars{width:126px}body.slim .bar
   <details><summary>Besturing</summary>
     <dl class="kb"><dt>Rijden</dt><dd>Pijltjes of WASD. Met C wissel je: <i>Auto-gas</i> (rijdt vanzelf, ↓ remt), <i>Handmatig</i> (↑ gas, ↓ rem en achteruit), <i>Richting</i> (pijltje = kant op het scherm) of <i>Tikken</i>.</dd>
     <dt>In- en uitstappen</dt><dd>E of spatie. In de lucht spring je met een parachute, uit de straaljager met de schietstoel.</dd>
-    <dt>First person</dt><dd>P wisselt tussen van boven en door je eigen ogen. Klik in het beeld om met de muis rond te kijken, Esc laat de muis weer los. In de onderzeeër kijk je door de periscoop, in de straaljager op een groen display.</dd>
+    <dt>First person</dt><dd>P wisselt tussen van boven en door je eigen ogen. Klik in het beeld om met de muis rond te kijken, Esc laat de muis weer los. In een auto zie je in de spiegels wie er achter je rijdt. In de onderzeeër kijk je door de periscoop, in de straaljager op een groen display.</dd>
     <dt>Huizen</dt><dd>I naar binnen en naar buiten. Binnen gebruik je met E de trap of lift, het bed, een kist en meer, en koop je wat er te koop is. Met sterren verstop je je er met E.</dd>
     <dt>Schieten</dt><dd>F. Op de knop zie je hoe ver hij is met herladen.</dd>
     <dt>Kracht</dt><dd>G in een geheim voertuig, of te voet als je een superkracht of jetpack hebt.</dd>
     <dt>Landen, jetpack</dt><dd>L in een helikopter, vliegtuig, draak, ufo of mech.</dd>
-    <dt>Springen, duiken</dt><dd>J te voet. Q om te duiken, met de onderzeeër (twee keer = dieper) of zelf als je in diep water zwemt.</dd>
+    <dt>Springen, duiken</dt><dd>J te voet. Q om te duiken: met de onderzeeër (twee keer = dieper), op een zeedier of zelf als je in diep water zwemt.</dd>
     <dt>Verder</dt><dd>M kaart, B winkel, V volledig scherm, N muziek aan of uit, H geluid aan of uit, Esc (twee keer) menu.</dd></dl>
     <dl class="tc"><dt>Sturen</dt><dd>Sleep met je vinger over het scherm. Liever anders? Tik op de knop <i>Auto-gas</i> tot er <i>Tikken</i> staat: dan stuur je door links of rechts te tikken, en met twee vingers ga je achteruit.</dd>
     <dt>Knoppen</dt><dd>Rechtsonder staan alleen de knoppen die je op dat moment kunt gebruiken: instappen, schieten, springen, landen, duiken en je kracht.</dd>
-    <dt>First person</dt><dd>Tik op het oog. Sleep links om te lopen of te sturen en rechts om rond te kijken. Tik weer op het oog voor het beeld van boven. In de onderzeeër kijk je door de periscoop.</dd>
+    <dt>First person</dt><dd>Tik op het oog. Sleep links om te lopen of te sturen en rechts om rond te kijken. Tik weer op het oog voor het beeld van boven. In een auto zie je in de spiegels wie er achter je rijdt. In de onderzeeër kijk je door de periscoop.</dd>
     <dt>Huizen</dt><dd>Loop naar een gebouw en tik op <i>Naar binnen</i>. Loop tegen de trap om naar boven te gaan en tegen de deur om weer naar buiten te gaan.</dd>
     <dt>Vliegen</dt><dd>Sleep om op te stijgen. Spring je eruit, dan gaat je parachute open.</dd>
     <dt>Volledig scherm</dt><dd>Zet het beeld dwars en zo groot mogelijk. Met <i>Draai beeld</i> speel je rechtop.</dd>
@@ -287,11 +291,14 @@ body.slim #map{width:84px;height:84px}body.slim .bars{width:126px}body.slim .bar
     <dt>Sterren</dt><dd>Je hebt bijna altijd sterren: raak je de laatste kwijt, dan zoekt de politie je na 10 seconden weer (binnen in een huis duurt het langer). Vanaf 3 sterren schiet de politie, vanaf 4 sterren komt het leger met raketten en bij 5 sterren komen er ook straaljagers. Elke ster betekent meer politie en hardere treffers. Wie de legerbasis betreedt of een straaljager steelt, krijgt er meteen 5.</dd>
     <dt>Krakens</dt><dd>Een rode, een paarse en een groene kraken bewaken elk een deel van de zee. Ze trekken boten onder water en plukken helikopters en straaljagers uit de lucht, ook die van de politie. Zie je het water schuimen, stuur dan opzij: ze grijpen mis. Het piratenschip laten ze met rust. Boven land en ondiep water ben je veilig.</dd>
     <dt>Zeemonsters</dt><dd>Ze jagen op boten en zwemmers, elk op zijn eigen manier. Een zeeslang cirkelt en hapt toe, een leviathan komt recht uit het schuim omhoog en de megalodon springt naar de schuimring. De hydra spuugt gif in de groene cirkels, de reuzenkrab slaat in ondiep water met zijn scharen en de reuzenkwal geeft een schok binnen de blauwe ring. Vaar bij een draaikolk weg van het midden. Onder water lokt de reuzenlichtvis je met een lichtje dat op een schat lijkt. De ijsdraak blaast een blauwe straal die alles bevriest. Zie je een klein eilandje dat niet op de kaart staat? Dat kan een reuzenschildpad zijn: blijf achter hem. Trilt het zand op de bodem, zwem dan opzij, want dan komt de reuzenworm. Boven een diepzeetrog, donkerblauw op de kaart, zijn de monsters nog groter en woont de diepzeekoning. De donkerste plekken zijn afgronden van meer dan 100 meter diep.</dd>
+    <dt>De Kolos</dt><dd>Het allergrootste monster woont in de put op het diepste deel van de zee: de donkerste vlek op de kaart. Hij zuigt je naar zijn bek, hapt toe en komt onder boten omhoog. Vaar of zwem opzij, of vlucht uit de put: daarbuiten laat hij je met rust.</dd>
     <dt>Onder water</dt><dd>Zwem in diep water en kies <i>Duiken</i>. Op de bodem liggen scheepswrakken met schatkisten en schelpen met parels: de gele kruisjes op de minimap wijzen de weg. Kom op tijd boven om adem te halen of zwem door luchtbellen. De groene boogjes op de minimap zijn schuilplekken: grotten, tempels, een verdronken kasteel, walvisbotten, een oude bus, een vliegtuig, een oude onderzeeër, een duikersklok en een onderwaterhuisje met lucht. Daar, bij een wrak en tussen het wier vinden de zeemonsters je niet. Pak een reuzenparel uit een oester en zwem snel weg, want hij klapt dicht. Met het duikpak uit de winkel hou je het vijf keer zo lang vol. Met de grote duikflessen kun je tien minuten onder water: die liggen gratis in de duikhuisjes bij de steigers en in de strandhuisjes, en je krijgt ze ook in een onderwaterhuisje. Spring bij een duikhuisje van de duikplank!</dd>
     <dt>Onderzeeër</dt><dd>Eén keer duiken (Q): je vaart net onder water met de periscoop boven. Nog een keer: je gaat dieper, vlak boven de bodem. Daarna ga je weer naar boven. Van boven zie je alles wat er onder water is.</dd>
     <dt>Zonder internet</dt><dd>Dit is de offline versie: alles werkt zonder internet, behalve multiplayer.</dd>
     <dt>Raketten</dt><dd>Legerhelikopters en straaljagers schieten met raketten die je volgen. Stuur scherp weg als er een dichtbij is: hij mist en kan een andere helikopter of straaljager raken.</dd>
-    <dt>Dieren</dt><dd>In de dierentuin en op zee kun je op dieren rijden. Pas op voor leeuwen, tijgers, ijsberen, haaien, orka's, de yeti en de T-rex: te voet of zwemmend ben je hun eten. Zit je eenmaal op hun rug, dan doen ze niets meer.</dd>
+    <dt>Dieren</dt><dd>In de dierentuin en op zee kun je op dieren rijden.</dd>
+    <dt>Zeedieren</dt><dd>Rijd op een dolfijn, orka, haai, walvis, zeeschildpad, reuzenrog, narwal, zeeleeuw of op Langnek, een zeedino. Ze zwemmen bij de dierentuin en bij veel eilanden, en midden op zee komen ze vanzelf naar je toe. Kies <i>Duiken</i> en je dier neemt je mee onder water, tot het moe wordt. Kom je met vaart boven, dan springen de meeste uit het water. Je kunt ook onder water op- en afstappen.</dd>
+    <dt>Gevaarlijke dieren</dt><dd>Pas op voor leeuwen, tijgers, ijsberen, haaien, orka's, de yeti en de T-rex: te voet of zwemmend ben je hun eten. Zit je eenmaal op hun rug, dan doen ze niets meer.</dd>
     <dt>Draken</dt><dd>De rode en de groene draak lopen rond en vliegen een rondje wanneer ze zelf willen. Spring op hun rug als ze op de grond zijn en stijg op met L.</dd>
     <dt>Treinen</dt><dd>Stap in bij een station als de trein stilstaat. Ga niet op het spoor staan.</dd>
     <dt>Maan</dt><dd>De raket brengt je erheen: ontwijk ufo's en meteorieten en stap onderweg niet uit. Op de maan zitten aliens én de politie achter je aan. Terug kan met de raket (R op de minimap) of met de verlaten ufo.</dd>
@@ -1583,14 +1590,40 @@ const SEA = {
   walvis: { c: '#3a5568', l: '#c3ced4', S: [[-4.6, 0.45, 0.5, 0.55], [-3.2, 1.2, 1.15, 0.5], [-0.8, 2.0, 1.72, 0.45], [1.6, 2.1, 1.7, 0.45], [3.6, 1.7, 1.3, 0.35], [4.9, 0.95, 0.75, 0.2], [5.4, 0.15, 0.15, 0.15]], eye: [1.72, 0.3, 3.4, 0.12], pec: [1.7, -0.3, 2.1, 2.6], dor: [2.05, -2.4, 0.5, 1.2], tail: [-4.5, 0.55, 0.5, 1.9, 2.4], gro: 1 },
   haai: { c: '#6f7d88', l: '#e6eaec', S: [[-2.4, 0.16, 0.24, 0.3], [-1.4, 0.45, 0.52, 0.25], [0, 0.74, 0.78, 0.2], [1.2, 0.66, 0.66, 0.2], [2.1, 0.42, 0.36, 0.22], [2.65, 0.12, 0.1, 0.24], [2.72, 0.02, 0.02, 0.24]], eye: [0.42, 0.34, 1.85, 0.07], dor: [0.85, 0.25, 1.35, 1.25], pec: [0.55, -0.15, 0.95, 1.6], tail: [-2.3, 0.3, 0.2, 0.9, 1.5], up: 1, gil: 1 },
   orka: { c: '#17191f', l: '#f1f2f2', S: [[-3.0, 0.3, 0.34, 0.35], [-1.9, 0.72, 0.72, 0.32], [0, 1.08, 1.02, 0.3], [1.5, 0.95, 0.88, 0.3], [2.6, 0.62, 0.56, 0.28], [3.1, 0.2, 0.2, 0.2], [3.2, 0.03, 0.03, 0.2]], eye: [0.68, 0.32, 2.35, 0.06], dor: [1.1, 0.1, 2.1, 1.1], pec: [0.85, -0.2, 1.4, 1.5], tail: [-2.9, 0.35, 0.32, 1.25, 1.35], pat: 1 },
+  narwal: { c: '#74818e', l: '#f0f2f2', S: [[-2.7, 0.24, 0.28, 0.28], [-1.7, 0.6, 0.62, 0.25], [-0.2, 0.95, 0.88, 0.22], [1.1, 0.88, 0.82, 0.24], [1.95, 0.62, 0.62, 0.3], [2.4, 0.36, 0.4, 0.3], [2.62, 0.05, 0.05, 0.26]], eye: [0.6, 0.3, 1.85, 0.095], dor: [1.02, -0.3, 0.16, 1.9], pec: [0.8, -0.2, 1.05, 1.1], tail: [-2.6, 0.28, 0.28, 1.05, 1.2], stip: 1, slagtand: 1 },
 };
 function seaBody(b, n) {
-  const A = SEA[n], c = rgb(A.c), R = fus(b, A.S, wrapCol(c, rgb(A.l), shade(c, 0.8), 18, 0.18), { u: 18, n: 4 }), [ex, ey, ez, er] = A.eye; quiet(b, () => { for (const s of [-1, 1]) { b.ball(s * ex, ey, ez, er * 0.8, er, er, '#0e1012', 'plain', { u: 8, w: 6, f: 's' }); if (A.pat) { b.at(s * (ex + 0.08), ey + 0.28, ez - 0.35, () => b.ball(0, 0, 0, 0.09, 0.17, 0.42, '#f1f2f2', 'plain', { u: 9, w: 6, flat: true, f: 's' })); } if (A.gil) for (let k = 0; k < 4; k++) { const z = 1.45 - k * 0.17, q = secAt(R, z); b.box(s * (q[1] + 0.005), 0.05, z, 0.03, 0.42, 0.035, '#43505a'); } } if (A.gro) for (let k = 0; k < 7; k++) patch2(b, R, 1.0, 4.6, 0.6 + k * 0.022, 0.608 + k * 0.022, '#7d929e', { m: 1, n: 8 }); });
+  const A = SEA[n], c = rgb(A.c), wc = wrapCol(c, rgb(A.l), shade(c, 0.8), 18, 0.18), R = fus(b, A.S, wc, { u: 18, n: 4 }), [ex, ey, ez, er] = A.eye;
+  if (A.stip) quiet(b, () => { let q = 7; const rn = () => (q = q * 16807 % 2147483647) / 2147483647; for (let k = 0; k < 46; k++) { const z = -2.1 + rn() * 4.1, a = 0.2 + rn() * 2.7, s = secAt(R, z), r = 0.05 + rn() * 0.08; b.ball(Math.cos(a) * s[1], s[3] + Math.sin(a) * s[2], z, r * (0.35 + Math.abs(Math.sin(a)) * 0.65), r * (0.35 + Math.abs(Math.cos(a)) * 0.65), r * 1.35, '#59656f', 'plain', { u: 7, w: 5 }); } });
+  if (A.slagtand) { const P = [], Q = []; for (let k = 0; k <= 26; k++) { const t = k / 26; P.push([-0.12 + Math.cos(t * 44) * 0.022 * (1 - t), 0.2 + t * 0.42 + Math.sin(t * 44) * 0.022 * (1 - t), 2.35 + t * 3.1]); Q.push(0.1 * (1 - t) + 0.012); } b.tube(P, Q, 9, (r, q) => (r + q) % 5 < 2 ? '#d8c69a' : '#fbf3dc', 'plain', { f: 's' }); quiet(b, () => b.tube([[-0.5, 0.08, 2.18], [0, 0.0, 2.6], [0.5, 0.08, 2.18]], 0.022, 5, '#4d5963')); } quiet(b, () => { for (const s of [-1, 1]) { b.ball(s * ex, ey, ez, er * 0.8, er, er, '#0e1012', 'plain', { u: 8, w: 6, f: 's' }); if (A.pat) { b.at(s * (ex + 0.08), ey + 0.28, ez - 0.35, () => b.ball(0, 0, 0, 0.09, 0.17, 0.42, '#f1f2f2', 'plain', { u: 9, w: 6, flat: true, f: 's' })); } if (A.gil) for (let k = 0; k < 4; k++) { const z = 1.45 - k * 0.17, q = secAt(R, z); b.box(s * (q[1] + 0.005), 0.05, z, 0.03, 0.42, 0.035, '#43505a'); } } if (A.gro) for (let k = 0; k < 7; k++) patch2(b, R, 1.0, 4.6, 0.6 + k * 0.022, 0.608 + k * 0.022, '#7d929e', { m: 1, n: 8 }); });
   const [dy, dz, dh, dc] = A.dor; b.at(0, dy, dz, () => { b.rz(Math.PI / 2); wing(b, 1, [[0, 0, dc * 0.6, dc, 0.13], [dh * 0.6, 0, dc * 0.1, dc * 0.62, 0.08], [dh, 0, -dc * 0.35, dc * 0.22, 0.03]], shade(c, 0.85)); }); const [px, py, pz, pl] = A.pec; for (const s of [-1, 1]) b.at(s * px, py, pz, () => { b.rz(-s * 0.35); wing(b, s, [[0, 0, 0.3, 0.7 * Math.sqrt(pl), 0.12], [pl * 0.6, 0, 0, 0.5 * Math.sqrt(pl), 0.08], [pl, 0, -0.45, 0.2, 0.03]], c); });
 }
 function seaTail(b, n) { const A = SEA[n], [z, y, r, w, sp] = A.tail, c = rgb(A.c); b.tube([[0, 0, 0.25], [0, 0, -w * 0.5], [0, 0.02, -w]], [r * 1.05, r * 0.7, r * 0.38], 10, c, 'plain', { f: 's' }); if (A.up) b.at(0, 0, -w * 0.75, () => { b.rz(Math.PI / 2); wing(b, 1, [[0, 0, 0.1, 0.6, 0.1], [sp, 0, -0.75, 0.25, 0.03]], c); b.rz(Math.PI); wing(b, 1, [[0, 0, 0.1, 0.55, 0.1], [sp * 0.6, 0, -0.45, 0.2, 0.03]], c); }); else for (const s of [-1, 1]) b.at(0, 0, -w * 0.8, () => wing(b, s, [[0, 0, 0.15, w * 0.62, 0.1], [sp * 0.6, 0, -w * 0.12, w * 0.45, 0.07], [sp, 0, -w * 0.5, w * 0.12, 0.03]], shade(c, 0.9))); }
 function turtle(b) { const sh = '#5f4f30', c = '#7f8f56'; b.ball(0, 0.3, 0, 1.28, 0.62, 1.55, sh, 'shell', { u: 18, w: 8, cut: -0.1, hi: '#7d6a3f' }); b.ball(0, 0.22, 0, 1.36, 0.16, 1.63, '#4a3f28', 'plain', { u: 18, w: 5 }); b.tube([[0, 0.25, 1.35], [0, 0.35, 1.85], [0, 0.42, 2.15]], [0.28, 0.26, 0.3], 10, c, 'scales'); b.ball(0, 0.44, 2.3, 0.29, 0.27, 0.36, c, 'scales', { u: 11, w: 7 }); quiet(b, () => { for (const s of [-1, 1]) b.ball(s * 0.22, 0.52, 2.45, 0.05, 0.07, 0.07, '#0e1012', 'plain', { u: 7, w: 5, f: 's' }); }); }
 function flipper(b, s, front) { wing(b, s, front ? [[0, 0, 0.25, 0.55, 0.14], [0.7, 0, 0.15, 0.5, 0.1], [1.45, 0, -0.5, 0.18, 0.04]] : [[0, 0, 0.18, 0.4, 0.12], [0.6, 0, -0.1, 0.35, 0.08], [0.85, 0, -0.35, 0.12, 0.03]], '#7f8f56', { k: 'scales', f: 'm' }); }
+// riding animals with a shape of their own: the sea lion and the long-necked sea dinosaur
+const RIJ = {
+  leeuw(b) {   // sea lion
+    const c = rgb('#7a5638'), l = rgb('#c39a6b'), d = rgb('#4d3421'); fus(b, [[-2.35, 0.07, 0.07, 0.02], [-1.9, 0.26, 0.2, 0.06], [-1.0, 0.56, 0.48, 0.16], [0.1, 0.78, 0.7, 0.28], [0.95, 0.74, 0.74, 0.42], [1.4, 0.52, 0.6, 0.62], [1.6, 0.1, 0.16, 0.7]], wrapCol(c, l, d, 18, 0.3), { u: 18, n: 4, k: 'skin', f: 'm' });
+    b.tube([[0, 0.55, 0.9], [0, 0.95, 1.4], [0, 1.35, 1.72], [0, 1.62, 1.95]], [0.62, 0.5, 0.4, 0.34], 14, wrapCol(c, l, d, 14, 0.3), 'skin', { f: 'm' }); b.ball(0, 1.68, 2.05, 0.35, 0.33, 0.42, c, 'skin', { u: 16, w: 11, f: 'm' }); b.ball(0, 1.58, 2.42, 0.2, 0.16, 0.24, l, 'skin', { u: 12, w: 8, f: 'm' });
+    quiet(b, () => { b.ball(0, 1.67, 2.62, 0.075, 0.055, 0.06, '#17120f', 'plain', { u: 8, w: 6, f: 's' }); for (const s of [-1, 1]) { b.ball(s * 0.27, 1.78, 2.27, 0.06, 0.08, 0.07, '#0d0a09', 'plain', { u: 9, w: 7, f: 's' }); b.ball(s * 0.3, 1.81, 2.32, 0.016, 0.02, 0.016, '#ffffff', 'plain', { u: 5, w: 4, f: 'g' }); b.at(s * 0.34, 1.76, 1.98, () => { b.rz(s * 0.7); b.ball(0, -0.05, 0, 0.035, 0.1, 0.05, d, 'plain', { u: 7, w: 5 }); }); for (let k = 0; k < 4; k++) b.tube([[s * 0.13, 1.56 - k * 0.028, 2.52], [s * 0.34, 1.54 - k * 0.06, 2.56], [s * 0.5, 1.46 - k * 0.085, 2.5]], 0.007, 3, '#e9dcc4'); } b.tube([[-0.13, 1.47, 2.5], [0, 1.49, 2.61], [0.13, 1.47, 2.5]], 0.014, 5, '#33231a'); });
+    quiet(b, () => { b.tube(Array.from({ length: 19 }, (_, k) => { const a = k / 18 * 6.2832; return [Math.cos(a) * 0.5, 1.02 + Math.sin(a) * 0.3, 1.45 - Math.sin(a) * 0.36]; }), 0.05, 6, '#e0301e', 'plain', { f: 's' }); b.ball(0, 0.66, 1.94, 0.09, 0.09, 0.09, '#ffd23f', 'plain', { u: 10, w: 7, f: 's' }); });
+  },
+  leeuwvin(b, s) { wing(b, s, [[0, 0, 0.32, 0.62, 0.15], [0.75, -0.02, 0.1, 0.56, 0.1], [1.35, -0.03, -0.4, 0.34, 0.05], [1.6, -0.03, -0.75, 0.1, 0.02]], '#4d3421', { k: 'skin', f: 'm' }); },
+  leeuwstaart(b) { for (const s of [-1, 1]) b.at(s * 0.12, 0, 0, () => { b.ry(s * 0.35); wing(b, s, [[-0.06, 0, 0.15, 0.55, 0.1], [0.16, 0, 0.0, 1.0, 0.07], [0.36, 0, -0.45, 0.72, 0.03]], '#4d3421', { k: 'skin', f: 'm' }); }); },
+  langnek(b) {   // plesiosaur: body and tail
+    const c = rgb('#2f8f86'), l = rgb('#e9e2b8'), d = rgb('#1c5a5e'), R = fus(b, [[-5.6, 0.04, 0.05, 0.05], [-4.4, 0.28, 0.32, 0.1], [-3.0, 0.75, 0.72, 0.2], [-1.4, 1.4, 1.15, 0.25], [0.2, 1.62, 1.32, 0.28], [1.6, 1.28, 1.12, 0.38], [2.5, 0.74, 0.78, 0.62], [2.85, 0.4, 0.46, 0.75]], wrapCol(c, l, d, 22, 0.28), { u: 22, n: 4, k: 'scales', f: 'm' });
+    for (let k = 0; k < 9; k++) patch2(b, R, -3.9 + k * 0.72, -3.55 + k * 0.72, 0.13, 0.37, '#1c5a5e', { m: 6, n: 2, off: 0.03, k: 'scales' }); quiet(b, () => { for (let k = 0; k < 15; k++) { const z = -4.9 + k * 0.47; if (z > -1.55 && z < 0.55) continue; const s = secAt(R, z); b.at(0, s[3] + s[2], z, () => { b.rx(-0.5); b.cyl(0, -0.06, 0, 0.13, 0.01, 0.4, 5, '#f2b63c', 'plain', { f: 's' }); }); } });
+    b.at(0, 0, -5.2, () => { b.rz(Math.PI / 2); wing(b, 1, [[0, 0, 0.35, 0.8, 0.08], [0.55, 0, -0.25, 0.7, 0.05], [0.95, 0, -0.85, 0.2, 0.02]], '#f2b63c', { f: 'm' }); });
+    cbox(b, 0, 1.56, -0.5, 1.7, 0.16, 1.55, 0.1, '#b3261e', 'brush'); quiet(b, () => { cbox(b, 0, 1.52, -0.5, 1.86, 0.1, 1.72, 0.05, '#e8bf4a', 'plain', { f: 's' }); for (const z of [-0.95, -0.05]) { const s = secAt(R, z); b.tube(Array.from({ length: 21 }, (_, k) => { const a = k / 20 * 6.2832; return [Math.cos(a) * (s[1] + 0.04), s[3] + Math.sin(a) * (s[2] + 0.04), z]; }), 0.055, 6, '#7a4a26'); } });
+  },
+  langhals(b) {   // its neck and head, origin at the shoulders
+    const c = rgb('#2f8f86'), l = rgb('#e9e2b8'), d = rgb('#1c5a5e'), P = [[0, -0.05, -0.45], [0, 0.25, 0.4], [0, 0.95, 1.2], [0, 1.75, 1.85], [0, 2.35, 2.6], [0, 2.62, 3.4], [0, 2.66, 3.95]]; b.tube(P, [0.62, 0.56, 0.44, 0.36, 0.31, 0.28, 0.27], 14, wrapCol(c, l, d, 14, 0.3), 'scales', { f: 'm' });
+    b.at(0, 2.68, 4.25, () => { b.rx(0.08); fus(b, [[-0.5, 0.14, 0.16, 0], [-0.2, 0.36, 0.34, 0.02], [0.25, 0.4, 0.34, 0.02], [0.7, 0.3, 0.23, -0.04], [1.1, 0.2, 0.14, -0.08], [1.22, 0.05, 0.05, -0.08]], wrapCol(c, l, d, 16, 0.12), { u: 16, n: 3, k: 'scales', f: 'm' }); quiet(b, () => { for (const s of [-1, 1]) { b.ball(s * 0.32, 0.17, 0.32, 0.1, 0.13, 0.13, '#ffffff', 'plain', { u: 10, w: 8, f: 's' }); b.ball(s * 0.385, 0.18, 0.37, 0.05, 0.08, 0.075, '#14110f', 'plain', { u: 8, w: 6, f: 's' }); b.ball(s * 0.43, 0.215, 0.4, 0.018, 0.022, 0.02, '#ffffff', 'plain', { u: 5, w: 4, f: 'g' }); b.ball(s * 0.1, 0.06, 1.08, 0.03, 0.025, 0.03, '#123c3e', 'plain', { u: 6, w: 4 }); b.tube([[0, -0.14, 1.17], [s * 0.17, -0.13, 0.95], [s * 0.31, -0.08, 0.55], [s * 0.38, 0.0, 0.22]], 0.018, 5, '#123c3e'); } for (let k = 0; k < 4; k++) b.at(0, 0.33 - k * 0.02, 0.15 - k * 0.2, () => { b.rx(-0.55); b.cyl(0, -0.03, 0, 0.08, 0.01, 0.3 - k * 0.03, 5, '#f2b63c', 'plain', { f: 's' }); }); }); });
+    quiet(b, () => { for (let k = 0; k < 7; k++) { const t = 0.12 + k * 0.125, n = P.length - 1, i = Math.min(n - 1, Math.floor(t * n)), f = t * n - i, y = P[i][1] + (P[i + 1][1] - P[i][1]) * f, z = P[i][2] + (P[i + 1][2] - P[i][2]) * f, a = Math.atan2(P[i + 1][1] - P[i][1], P[i + 1][2] - P[i][2]), r = 0.55 - t * 0.28; b.at(0, y + Math.cos(a) * r, z - Math.sin(a) * r, () => { b.rx(-a - 0.3); b.cyl(0, -0.05, 0, 0.09, 0.01, 0.32, 5, '#f2b63c', 'plain', { f: 's' }); }); } });
+  },
+  langvin(b, s, voor) { wing(b, s, voor ? [[-0.1, 0, 0.5, 0.95, 0.22], [1.0, -0.02, 0.2, 0.95, 0.15], [2.1, -0.04, -0.45, 0.6, 0.08], [2.7, -0.04, -0.95, 0.16, 0.03]] : [[-0.1, 0, 0.4, 0.8, 0.2], [0.9, -0.02, 0.05, 0.78, 0.12], [1.7, -0.04, -0.5, 0.45, 0.06], [2.1, -0.04, -0.85, 0.12, 0.03]], '#27797a', { k: 'scales', f: 'm' }); },
+};
 /*__CARS1__*/
 
 // ================= dragons =================
@@ -1981,7 +2014,7 @@ function krakenModel(kind) {
 }
 
 
-return { skyDome, cockpit, jetPit, steeringWheel, SNOW, CLOUD, groundMat, waterMat, strip, LIN, K, FAM, mat, tex, shiny, glow, glass, rgb, shade, mix, makeEnv, MB, proto, inst, meshes, bake, rnd, patch, PAT_F, PROTO , win, door, gable, hip, chimney, dormer, awning, rowHouses, flats, office, cornerShop, loft, familyHouse, villa, garden, cabin, hut, beachHouse, adobe, timber, leafTree, poplar, fir, palmTree, cactus, deadTree, rock, clutter, hedge, fence, parapet, solar, acUnit, quiet, FL, hangar, container, crane, barn, hayBale, tower, keepDet, hauntedHouse, barracks, beachSpot, park, bench, lamp, plaza, tomb, lot, lotGrass, cityExtras, railway, station, CARS, carBody, busBody, motorBody, f1Body, monsterBody, wheelAt, hull, seat, fus, patch2, wing, lathe, cbox, pipe, drum, orb, frus, sym, heliBody, rotor, tailRotor, planeBody, propeller, jetBody, tankHull, tankTurret, tankBarrel, speedBoat, fishBoat, jetSki, subBody, subProp, tractorBody, ufoBody, alienCar, alienHead, rocketBody, hoverBody, goldBody, laserBody, ringWheel, ghostCar, mechLeg, mechShin, mechBody, pirateShip, rexBody, rexJaw, rexTail, rexThigh, rexShin, yetiBody, yetiArm, yetiLeg, beast, beastLeg, saddle, torso, limbArm, limbLeg, sitting, HERO, COP, SOLDIER, ALIEN, FOLK, SWIM, ANI, kangaroo, rooLeg, ostrich, ostLeg, SEA, seaBody, seaTail, turtle, flipper, makeDragon, poseDragon, makeFX, flame, FLAMEG, flameMat, beam, makeTrail, iceBlock, goldMat, krakenModel, dragonNest, miniRocket, moonMat, moonBase, pad, launchTower, gasTank, controlRoom, lander, astroid, planet, spaceSky, NOISE, curve, smooth, secAt, wrapCol /*__EXPORT__*/ };
+return { skyDome, cockpit, jetPit, steeringWheel, SNOW, CLOUD, groundMat, waterMat, strip, LIN, K, FAM, mat, tex, shiny, glow, glass, rgb, shade, mix, makeEnv, MB, proto, inst, meshes, bake, rnd, patch, PAT_F, PROTO , win, door, gable, hip, chimney, dormer, awning, rowHouses, flats, office, cornerShop, loft, familyHouse, villa, garden, cabin, hut, beachHouse, adobe, timber, leafTree, poplar, fir, palmTree, cactus, deadTree, rock, clutter, hedge, fence, parapet, solar, acUnit, quiet, FL, hangar, container, crane, barn, hayBale, tower, keepDet, hauntedHouse, barracks, beachSpot, park, bench, lamp, plaza, tomb, lot, lotGrass, cityExtras, railway, station, CARS, carBody, busBody, motorBody, f1Body, monsterBody, wheelAt, hull, seat, fus, patch2, wing, lathe, cbox, pipe, drum, orb, frus, sym, heliBody, rotor, tailRotor, planeBody, propeller, jetBody, tankHull, tankTurret, tankBarrel, speedBoat, fishBoat, jetSki, subBody, subProp, tractorBody, ufoBody, alienCar, alienHead, rocketBody, hoverBody, goldBody, laserBody, ringWheel, ghostCar, mechLeg, mechShin, mechBody, pirateShip, rexBody, rexJaw, rexTail, rexThigh, rexShin, yetiBody, yetiArm, yetiLeg, beast, beastLeg, saddle, torso, limbArm, limbLeg, sitting, HERO, COP, SOLDIER, ALIEN, FOLK, SWIM, ANI, kangaroo, rooLeg, ostrich, ostLeg, SEA, seaBody, seaTail, turtle, flipper, RIJ, makeDragon, poseDragon, makeFX, flame, FLAMEG, flameMat, beam, makeTrail, iceBlock, goldMat, krakenModel, dragonNest, miniRocket, moonMat, moonBase, pad, launchTower, gasTank, controlRoom, lander, astroid, planet, spaceSky, NOISE, curve, smooth, secAt, wrapCol /*__EXPORT__*/ };
 };
 })();
 
@@ -4124,6 +4157,25 @@ const SK = HERO.sk, SL = HERO.top, DK = '#1b1e24', MT = '#aab1b8';
 // one picture for all screens of the vehicle you are in: three squares A B C, two strips D E below
 const CW = 768, CH = 384, CELL = { A: [0, 0, 256, 256], B: [256, 0, 256, 256], C: [512, 0, 256, 256], D: [0, 256, 384, 128], E: [384, 256, 384, 128] };
 let cv = null, cx = null, TX = null, MA = null, MT_ = null;
+// real mirrors: game.js draws what is behind the vehicle into one small wide picture (left in the picture = right of you), every mirror shows its own part of it
+const SPG = { tex: null, m: null, asp: 3 };
+function spiegelGlas(w, h, kant, rond) {   // kant: 1 = left of you, -1 = right, 0 = in the middle
+  const sh = new THREE.Shape(), r = Math.min(w, h) * (rond ?? 0.24), a = w / 2, b = h / 2; sh.moveTo(-a + r, -b); sh.lineTo(a - r, -b); sh.quadraticCurveTo(a, -b, a, -b + r); sh.lineTo(a, b - r); sh.quadraticCurveTo(a, b, a - r, b); sh.lineTo(-a + r, b); sh.quadraticCurveTo(-a, b, -a, b - r); sh.lineTo(-a, -b + r); sh.quadraticCurveTo(-a, -b, -a + r, -b);
+  const G = new THREE.ShapeGeometry(sh, 6), P = G.attributes.position, U = G.attributes.uv, u0 = kant > 0 ? 0.985 : kant < 0 ? 0.4 : 0.8, u1 = kant > 0 ? 0.6 : kant < 0 ? 0.015 : 0.2, dv = Math.min(0.94, Math.abs(u1 - u0) * SPG.asp * h / w), v0 = 0.47 - dv / 2; for (let i = 0; i < U.count; i++) U.setXY(i, lerp(u0, u1, P.getX(i) / w + 0.5), clamp(v0 + dv * (P.getY(i) / h + 0.5), 0.01, 0.99));
+  return new THREE.Mesh(G, SPG.m);
+}
+const ZIJ = { sport: { w: 0.36, h: 0.19 }, sedan: {}, van: { w: 0.29, h: 0.36, y: -0.13 }, pickup: { w: 0.32, h: 0.27 }, jeep: { w: 0.25, h: 0.25, r: 0.5, k: '#22252a' }, armyjeep: { w: 0.25, h: 0.25, r: 0.5, k: '#3f4629' }, police: { c: '#e4e7e9' }, bus: { w: 0.31, h: 0.5, y: 0.0, c: '#23272e', arm: 'op' }, monster: { w: 0.34, h: 0.3 }, gouden: { w: 0.36, h: 0.19, c: '#e8b93c', f: 's' }, spook: { c: '#5a4a80', r: 0.5, h: 0.26, w: 0.3 }, snoepauto: { c: '#ff8fc4', w: 0.29, h: 0.29, r: 0.5 }, tractor: { c: '#2b2e33', w: 0.25, h: 0.32, arm: 0 }, alienbuggy: { c: '#7a3f9a', w: 0.3, h: 0.24, r: 0.5 }, hover: { c: '#e9edf2', w: 0.34, h: 0.17, r: 0.5 } };
+function zijspiegels(p, col, meshesFn) {   // left and right outside, on an arm
+  const o = ZIJ[p.type]; if (!o || !SPG.m) return; const w = o.w || 0.34, h = o.h || 0.23, c = o.c || col || '#22252a'; p.zij = [1, -1].map(s => { const g = new THREE.Group(), b = new MB(); b.cast = false; g.rotation.order = 'YXZ';
+    if ((o.r ?? 0) >= 0.5) { b.ball(0, 0, 0.05, w / 2 + 0.03, h / 2 + 0.03, 0.075, c, 'plain', { u: 22, w: 12, f: 's' }); ring(b, 0, 0, 0.004, w / 2 + 0.006, 0.016, o.k || '#17191d', 'm', 26); } else { cbox(b, 0, -h / 2 - 0.035, 0.058, w + 0.07, h + 0.07, 0.1, 0.04, c, 'plain', { f: 's' }); cbox(b, 0, -h / 2 - 0.02, 0.012, w + 0.04, h + 0.04, 0.03, 0.014, o.k || '#17191d'); }
+    const arm = new THREE.Group(), voet = new THREE.Group(), a = new MB(), f = new MB(); a.cast = f.cast = false; if (o.arm === 'op') a.tube([[0, h * 0.4, 0.07], [0, h / 2 + 0.12, 0.08], [-s * 0.06, h / 2 + 0.3, 0.02], [-s * 0.24, h / 2 + 0.55, -0.1]], [0.026, 0.024, 0.026, 0.034], 8, o.k || '#17191d'); else if (o.arm !== 0) a.tube([[-s * w * 0.3, -h * 0.3, 0.07], [-s * (w * 0.5 + 0.08), -h / 2 - 0.09, 0.08], [-s * (w * 0.5 + 0.2), -h / 2 - 0.3, s > 0 ? 0.05 : -0.05], [-s * (w * 0.5 + 0.24), -h / 2 - 0.55, s > 0 ? 0.05 : -0.05]], [0.028, 0.027, 0.032, 0.04], 8, o.k || '#17191d'); f.tube([[0, -h * 0.4, 0.06], [0, -h / 2 - 0.2, 0.09], [s * 0.02, -h / 2 - 0.75, 0.12]], [0.02, 0.017, 0.02], 7, o.k || '#17191d'); meshes(b.done(), g); meshes(a.done(), arm); meshes(f.done(), voet); g.add(arm, voet);
+    const q = spiegelGlas(w, h, s, o.r); q.rotation.y = PI; q.position.z = o.r >= 0.5 ? -0.028 : -0.006; g.add(q); p.g.add(g); return { g, s, arm, voet, y: o.y ?? -0.2 }; }); p.echt = true;
+}
+// where they hang depends on how wide your screen is: always just inside the picture
+function hoek(p, asp, fov) {
+  if (!p.zij || (p.asp === asp && p.fv === fov)) return; p.asp = asp; p.fv = fov; const half = Math.atan(Math.tan(fov * PI / 360) * asp), sm1 = asp < 1.25;
+  for (const q of p.zij) { const a = sm1 ? half * 0.72 : q.s > 0 ? Math.min(0.73, half - 0.115) : Math.min(0.8, half - 0.1), z = sm1 ? 1.75 : q.s > 0 ? 1.3 : 1.72, x = Math.tan(a) * z * q.s; q.g.position.set(x, sm1 ? q.y * 0.4 - 0.16 : q.y - (q.s < 0 ? 0.03 : 0), z); q.g.rotation.set(0, Math.atan2(x, z) * 0.85, 0); q.g.scale.setScalar(sm1 ? 0.62 : q.s < 0 ? 1.16 : 1); q.arm.visible = !sm1; q.voet.visible = sm1; }
+}
 const FN = 'Rubik, sans-serif', FM = 'ui-monospace,Menlo,Consolas,"DejaVu Sans Mono",monospace';
 function screens() {
   if (cv) return; cv = document.createElement('canvas'); cv.width = CW; cv.height = CH; cx = cv.getContext('2d'); TX = new THREE.CanvasTexture(cv); TX.encoding = THREE.sRGBEncoding; TX.generateMipmaps = false; TX.minFilter = THREE.LinearFilter;
@@ -4278,7 +4330,7 @@ function make(type, col, E) {
   // moving part: k = what it does, o.r = how it is tilted, o.s = how much it moves
   p.part = (k, x, y, z, fn, o = {}) => { const q = new THREE.Group(), i = new THREE.Group(), bb = new MB(); bb.cast = false; q.position.set(x, y, z); q.rotation.order = 'XYZ'; q.rotation.set(...(o.r || [0, 0, 0])); fn(bb); meshes(bb.done(), i); q.add(i); g.add(q); p.parts.push({ ...o, o: i, q, k, ph: o.ph ?? x * 7 + z * 3 }); return i; };
   // screen: cell, what it shows, middle x y z, size, tilt back, turned towards you
-  p.scherm = (cell, kind, x, y, z, w, h, rx = 0, ry = 0, st = {}) => { const [cxx, cyy, w0, h0] = CELL[cell], cx0 = cxx + (st.ox || 0), cy0 = cyy + (st.oy || 0), cw = Math.min(w0, st.cw || w0), ch = Math.min(h0, st.ch || h0), q = new THREE.Group(), G = !st.rand && !st.holo && ROND.has(kind) ? new THREE.CircleGeometry(w / 2, 30) : new THREE.PlaneGeometry(w, h), U = G.attributes.uv; for (let i = 0; i < U.count; i++) U.setXY(i, (cx0 + 0.5 + (cw - 1) * U.getX(i)) / CW, 1 - (cy0 + 0.5 + (ch - 1) * (1 - U.getY(i))) / CH);
+  p.scherm = (cell, kind, x, y, z, w, h, rx = 0, ry = 0, st = {}) => { if (kind === 'spiegel' && SPG.m) { const q = new THREE.Group(), m = spiegelGlas(w, h, st.kant || 0, st.kant ? 0.45 : 0.12); m.rotation.y = PI; q.position.set(x, y, z); q.rotation.order = 'YXZ'; q.rotation.set(rx, ry, 0); q.add(m); (st.in || g).add(q); p.echt = true; return; } const [cxx, cyy, w0, h0] = CELL[cell], cx0 = cxx + (st.ox || 0), cy0 = cyy + (st.oy || 0), cw = Math.min(w0, st.cw || w0), ch = Math.min(h0, st.ch || h0), q = new THREE.Group(), G = !st.rand && !st.holo && ROND.has(kind) ? new THREE.CircleGeometry(w / 2, 30) : new THREE.PlaneGeometry(w, h), U = G.attributes.uv; for (let i = 0; i < U.count; i++) U.setXY(i, (cx0 + 0.5 + (cw - 1) * U.getX(i)) / CW, 1 - (cy0 + 0.5 + (ch - 1) * (1 - U.getY(i))) / CH);
     const m = new THREE.Mesh(G, st.holo ? MT_ : MA); m.rotation.y = PI; if (st.holo) m.renderOrder = 60; q.position.set(x, y, z); q.rotation.order = 'YXZ'; q.rotation.set(rx, ry, 0); q.add(m); (st.in || g).add(q); p.scr.push({ kind, x: cx0, y: cy0, w: cw, h: ch, st, every: st.every || 1, m: q });
     if (st.kast) b.at(x, y, z, () => { const K = st.kast; b.ry(ry); b.rx(rx); cbox(b, 0, -(K.h || h + 0.08) / 2 + (K.dy || 0), (K.d || 0.12) / 2 + 0.004, K.w || w + 0.08, K.h || h + 0.08, K.d || 0.12, K.b || 0.02, K.c || '#17191d', K.k || 'plain', { f: K.f }); });
     if (st.rand) b.at(x, y, z, () => { b.ry(ry); b.rx(rx); const t = st.rt || 0.02; b.box(0, -h / 2 - t, 0.022, w + t * 2, h + t * 2, 0.04, st.rand, 'plain', { f: st.rf || 'm' }); for (const s of [-1, 1]) { b.box(0, s > 0 ? h / 2 : -h / 2 - t, -0.004, w + t * 2, t, 0.02, st.rand, 'plain', { f: st.rf || 'm' }); b.box(s * (w / 2 + t / 2), -h / 2, -0.004, t, h, 0.02, st.rand, 'plain', { f: st.rf || 'm' }); } }); };
@@ -4290,7 +4342,7 @@ function make(type, col, E) {
   // the vehicle itself, without what would stand in your way
   p.eigen = (key, fn) => { const q = new THREE.Group(); q.position.set(-E[0], -E[1], -E[2]); p.open = ART.inst(q, key, fn); g.add(q); };
   p.hide = true; (SPEC[type] || SPEC.std)(p, b, col, E);
-  meshes(b.done(), g); g.traverse(o => { if (o.isMesh) { o.castShadow = false; o.receiveShadow = false; } }); if (p.open) for (const m of p.open) m.receiveShadow = m.material !== ART.FAM.g; if (p.geest) g.traverse(o => { if (o.isMesh && o.material !== MA && o.material !== MT_ && o.material !== ART.FAM.g) o.material = p.geest; }); p.b = null; return p;
+  meshes(b.done(), g); zijspiegels(p, col); g.traverse(o => { if (o.isMesh) { o.castShadow = false; o.receiveShadow = false; } }); if (p.open) for (const m of p.open) m.receiveShadow = m.material !== ART.FAM.g; if (p.geest) g.traverse(o => { if (o.isMesh && o.material !== MA && o.material !== SPG.m && o.material !== MT_ && o.material !== ART.FAM.g) o.material = p.geest; }); p.b = null; return p;
 }
 // every frame: wheel, sticks, dangling things, lights; the screens about ten times a second
 function step(p, S, dt) {
@@ -4482,7 +4534,7 @@ SPEC.f1 = (p, b, c) => {
   p.part('stuur', 0, -0.46, 0.66, q => { cbox(q, 0, -0.1, 0, 0.36, 0.2, 0.04, 0.03, '#1d2026'); for (const s of [-1, 1]) { q.tube([[s * 0.17, 0.085, 0], [s * 0.225, 0.07, -0.01], [s * 0.235, -0.02, -0.012], [s * 0.2, -0.12, -0.005], [s * 0.13, -0.13, 0]], [0.022, 0.03, 0.032, 0.03, 0.02], 9, k, 'brush'); vuist(q, s * 0.235, -0.005, -0.015, { s, g: '#d8dcdf', m: c, mk: 'plain', b: '#17181b', r: 0.056, d: [s * 0.2, -0.5, -0.36] }); for (let i = 0; i < 3; i++) knob(q, s * (0.105 + (i % 2) * 0.045), -0.03 - i * 0.03 + 0.05, -0.028, 0.013, ['#ffd23f', '#2f7fff', '#e0243a', '#25b35a', '#ffffff', '#ff7a1a'][i + (s > 0 ? 3 : 0)], 0.03); q.box(s * 0.12, -0.02, 0.05, 0.12, 0.1, 0.01, '#c4222c'); } for (let i = 0; i < 9; i++) plate(q, 0.064 - i * 0.016, 0.083, -0.0225, 0.006, i > 5 ? '#3a1010' : i > 2 ? '#3a3310' : '#103a1a', 'm', 8); for (const [x, c1] of [[0.05, '#ff7a1a'], [0, '#ffffff'], [-0.05, '#2f7fff']]) { knob(q, x, -0.078, -0.03, 0.016, '#0d0e11', 0.03); q.box(x, -0.074, -0.05, 0.004, 0.014, 0.006, c1); } }, { r: [0.36, 0, 0], s: 0.95 });
   p.part('stuur', 0, -0.46, 0.66, () => { }, { r: [0.36, 0, 0], s: 0.95 }); const W = p.parts[p.parts.length - 1].o; p.scherm('A', 'f1', 0, 0.012, -0.0235, 0.19, 0.13, 0, 0, { in: W, ch: 175 });
   // little mirrors on both sides
-  for (const s of [-1, 1]) { b.at(s * 0.74, -0.3, 0.92, () => { b.ry(s * 0.35); cbox(b, 0, -0.06, 0.055, 0.25, 0.12, 0.09, 0.03, c, 'plain', { f: 's' }); }); b.tube([[s * 0.5, -0.5, 0.9], [s * 0.72, -0.36, 0.95]], 0.016, 5, k); p.scherm('D', 'spiegel', s * 0.74, -0.3, 0.92, 0.21, 0.085, 0, s * 0.35, { every: 2 }); }
+  for (const s of [-1, 1]) { b.at(s * 0.74, -0.3, 0.92, () => { b.ry(s * 0.35); cbox(b, 0, -0.06, 0.055, 0.25, 0.12, 0.09, 0.03, c, 'plain', { f: 's' }); }); b.tube([[s * 0.5, -0.5, 0.9], [s * 0.72, -0.36, 0.95]], 0.016, 5, k); p.scherm('D', 'spiegel', s * 0.74, -0.3, 0.92, 0.21, 0.085, 0, s * 0.35, { every: 2, kant: s }); }
   b.tube([[0.12, -0.44, 1.55], [0.12, -0.26, 1.56]], [0.012, 0.006], 5, k); b.box(0.12, -0.27, 1.56, 0.05, 0.022, 0.04, '#ffd23f');
 };
 SC.f1 = (c, w, h, S) => { c.fillStyle = '#04070c'; c.fillRect(0, 0, w, h); const n = 12, k = Math.round(S.rpm * n); for (let i = 0; i < n; i++) { c.fillStyle = i < k ? (i > 9 ? '#4a7bff' : i > 6 ? '#ff3a2a' : '#3fff6a') : '#1b2430'; circ(c, 20 + i * (w - 40) / (n - 1), 16, 8, c.fillStyle); } c.fillStyle = '#ffffff'; txt(c, S.v < 2 ? 'N' : S.gear, w / 2, h * 0.56, 96, 'center', 800); c.fillStyle = '#ffd23f'; txt(c, Math.round(S.v), 10, h * 0.44, 38, 'left', 800); txt(c, 'KM/U', 10, h * 0.62, 15, 'left'); c.fillStyle = '#6fe3ff'; txt(c, S.km.toFixed(1), w - 10, h * 0.44, 30, 'right', 800); txt(c, 'RONDE KM', w - 10, h * 0.62, 13, 'right'); c.fillStyle = S.hp < 0.4 ? '#ff3a2a' : '#3fae55'; c.fillRect(10, h - 26, (w - 20) * S.hp, 16); c.strokeStyle = '#ffffff'; c.lineWidth = 2; c.strokeRect(10, h - 26, w - 20, 16); };
@@ -4496,7 +4548,7 @@ SPEC.motor = (p, b, c) => {
     for (const s of [-1, 1]) { q.at(s * 0.125, 0.115, 0.05, () => { q.rx(0.5); drum(q, 0, 0, 0.062, 0.108, 0.1, '#e8edf0', 'z', { n: 24, f: 's' }); ring(q, 0, 0, -0.004, 0.103, 0.012, '#e8edf0'); }); q.tube([[s * 0.36, 0.09, -0.04], [s * 0.42, 0.3, 0.02], [s * 0.47, 0.38, 0.03]], 0.012, 6, MT, 'plain', { f: 's' }); q.at(s * 0.52, 0.42, 0.03, () => { q.ry(s * 0.42); q.ball(0, 0, 0.035, 0.145, 0.095, 0.05, k, 'plain', { u: 16, w: 8, f: 's' }); }); for (let i = 0; i < 6; i++) koord(q, [[s * 0.64, 0.02, -0.28], [s * (0.67 + i * 0.012), -0.08, -0.3 - i * 0.012], [s * (0.68 + i * 0.02), -0.24 - (i % 3) * 0.02, -0.33 - i * 0.02]], 0.006, i % 2 ? '#c4222c' : '#f4f1e8'); }
     q.ball(0, -0.02, 0.2, 0.14, 0.13, 0.12, '#e8edf0', 'plain', { u: 16, w: 9, f: 's' }); q.tube([[0.05, 0.08, 0.02], [0.02, -0.05, 0.12], [0.03, -0.3, 0.1]], 0.009, 5, k);
   }, { s: 0.26 });
-  p.scherm('A', 'klok', 0.125, 0.115, 0.05, 0.2, 0.2, 0.5, 0, { in: W, bg: '#f4f1e8', fg: '#17181b', nd: '#c4222c', rim: '#e8edf0', out: '#17181b' }); p.scherm('B', 'toeren', -0.125, 0.115, 0.05, 0.2, 0.2, 0.5, 0, { in: W, bg: '#f4f1e8', fg: '#17181b', nd: '#c4222c', rim: '#e8edf0', out: '#17181b' }); for (const s of [-1, 1]) p.scherm('D', 'spiegel', s * 0.52, 0.42, 0.004, 0.24, 0.12, 0, s * 0.42, { in: W, every: 2 });
+  p.scherm('A', 'klok', 0.125, 0.115, 0.05, 0.2, 0.2, 0.5, 0, { in: W, bg: '#f4f1e8', fg: '#17181b', nd: '#c4222c', rim: '#e8edf0', out: '#17181b' }); p.scherm('B', 'toeren', -0.125, 0.115, 0.05, 0.2, 0.2, 0.5, 0, { in: W, bg: '#f4f1e8', fg: '#17181b', nd: '#c4222c', rim: '#e8edf0', out: '#17181b' }); for (const s of [-1, 1]) p.scherm('D', 'spiegel', s * 0.52, 0.42, 0.004, 0.24, 0.12, 0, s * 0.42, { in: W, every: 2, kant: s });
   p.scherm('C', 'kaart', 0, 0.27, 0.04, 0.13, 0.17, 0.35, 0, { in: W, cw: 196, rand: '#0d0f12', every: 3, r: 90, ar: '#ff4a3a' });
   // map pocket on the tank with a scarf
   b.at(0, -1.16, 0.95, () => { b.rx(0.3); b.box(0, 0, 0, 0.36, 0.03, 0.4, '#5a3422', 'brush'); b.box(0, 0.03, 0, 0.28, 0.006, 0.32, '#e9e0c0'); b.tube([[0.1, 0.04, 0.12], [-0.02, 0.04, 0.02], [0.05, 0.04, -0.1]], 0.007, 4, '#d8261a'); });
@@ -4782,6 +4834,11 @@ SPEC.dolfijn = D((p, b) => { p.part('wip', 0, 0, 0, q => { q.tube([[0.3, -0.62, 
 const ster5 = (q, x, y, z, r, c) => { q.ball(x, y, z, r * 0.42, r * 0.42, r * 0.24, c, 'plain', { u: 10, w: 6 }); for (let i = 0; i < 5; i++) { const a = i / 5 * T2 + PI / 2; q.tube([[x, y, z], [x + Math.cos(a) * r * 0.55, y + Math.sin(a) * r * 0.55, z], [x + Math.cos(a) * r, y + Math.sin(a) * r, z]], [r * 0.34, r * 0.25, r * 0.08], 7, c, 'plain'); } };
 SPEC.haai = D((p, b) => { teugel(p, { H: [0.3, -1.2, 1.9], c: '#17181b', r: 0.018, g: '#17181b', b: '#ffd23f', m: '#23262b', mk: 'plain', sag: 0.06, lus: false }); b.tube([[-0.36, -0.7, 0.92], [-0.38, 0.05, 0.96]], 0.014, 6, '#5a3a22'); p.part('kijk', -0.38, -0.16, 0.96, q => { const G = []; for (let i = 0; i <= 6; i++) G.push([[-i * 0.05, 0.2, Math.sin(i * 1.0) * 0.016], [-i * 0.05, 0.0, Math.sin(i * 1.0) * 0.016]]); q.grid(G, '#17181b', 'plain', { f: 'd' }); schedel(q, -0.15, 0.115, -0.015, 0.042, '#f4f1e8'); for (const s of [-1, 1]) q.tube([[-0.15 - 0.06, 0.05 + s * 0.02, -0.02], [-0.15 + 0.06, 0.05 - s * 0.02, -0.02]], 0.008, 5, '#f4f1e8'); }, { s: 0.3 }); hengel(p, 0.3, 3.4, q => { q.ball(0, -0.16, 0, 0.05, 0.14, 0.09, '#8fb4c8', 'scales', { u: 12, w: 9, f: 's' }); q.slab([[-0.06, -0.4], [0.06, -0.4], [0, -0.28]], 0, 0.01, '#5f8aa0'); q.ball(0.035, -0.08, -0.06, 0.012, 0.012, 0.01, '#17120e', 'plain', { u: 6, w: 4 }); }, '#23262b'); });
 SPEC.orka = D((p, b) => { for (const s of [-1, 1]) p.part('teug', 0, 0, 0, q => { q.tube([[s * 0.42, -0.86, 0.95], [s * 0.3, -0.52, 0.82], [s * 0.19, -0.46, 0.78], [s * 0.1, -0.5, 0.84], [s * 0.06, -0.9, 1.0]], 0.032, 9, '#2f7fff', 'plain', { f: 's' }); vuist(q, s * 0.2, -0.46, 0.77, { s, g: '#ffffff', m: '#17181b', mk: 'plain', b: '#2f7fff', d: [s * 0.17, -0.5, -0.42] }); }, { s: 0.12 }); p.scherm('C', 'sonar', 0, -0.62, 1.0, 0.24, 0.24, 0.5, 0, { rand: '#ffffff', rf: 's', kast: { d: 0.1, c: '#17181b' } }); });
+// the narwhal: ropes to its tusk, a snow globe and a compass. The ray: two handles and a lamp fish. The sea lion: a bucket of fish. The long-neck: chains and a saddle horn
+SPEC.narwal = D((p, b) => { teugel(p, { H: [0.34, -1.2, 3.1], c: '#dff4ff', f: 's', r: 0.016, g: '#2f7fff', m: '#ffffff', mk: 'brush', b: '#2f7fff', ring: '#c9d6e2', sag: 0.1 }); p.scherm('A', 'kompas', 0.36, -0.62, 1.0, 0.22, 0.22, 0.45, 0.12, { bg: '#0d3a52', fg: '#d9fbff', rim: '#c9d6e2' }); });
+SPEC.rog = D((p, b) => { for (const s of [-1, 1]) p.part('teug', 0, 0, 0, q => { q.tube([[s * 0.44, -0.84, 0.95], [s * 0.36, -0.54, 0.82], [s * 0.22, -0.48, 0.78], [s * 0.12, -0.52, 0.84], [s * 0.1, -0.86, 1.0]], 0.032, 9, '#8d6cd9', 'plain', { f: 's' }); vuist(q, s * 0.24, -0.48, 0.77, { s, g: '#ffd23f', m: '#1b2438', mk: 'plain', b: '#8d6cd9', d: [s * 0.17, -0.5, -0.42] }); }, { s: 0.12 }); p.scherm('C', 'sonar', 0, -0.64, 1.0, 0.24, 0.24, 0.5, 0, { rand: '#8d6cd9', rf: 's', kast: { d: 0.1, c: '#1b2438' } }); hengel(p, -0.4, 3.0, q => { q.ball(0, -0.1, 0, 0.11, 0.1, 0.15, '#3a2f5c', 'plain', { u: 12, w: 8 }); q.ball(0, 0.02, 0.14, 0.05, 0.05, 0.05, '#fff2a0', 'plain', { u: 9, w: 6, f: 'g' }); for (const s of [-1, 1]) q.ball(s * 0.08, -0.06, 0.08, 0.03, 0.03, 0.03, '#ffffff', 'plain', { u: 7, w: 5, f: 's' }); }, '#5a4a8a'); });
+SPEC.zeeleeuw = D((p, b) => { teugel(p, { H: [0.36, -1.35, 2.5], c: '#e0301e', r: 0.02, g: null, m: '#ff8a2e', mk: 'plain', b: '#ffffff', sag: 0.08 }); b.at(0.44, -0.86, 1.0, () => { b.cyl(0, 0, 0, 0.13, 0.17, 0.26, 20, '#9fb2c0', 'metal', { f: 's' }); b.tube(Array.from({ length: 17 }, (_, k) => [Math.cos(k / 16 * T2) * 0.17, 0.26, Math.sin(k / 16 * T2) * 0.17]), 0.012, 6, '#d5dde3', 'plain', { f: 's' }); for (const [x, z, a, c] of [[-0.05, 0, 0.5, '#8fb4c8'], [0.06, 0.03, -0.4, '#7aa0b8'], [0.0, -0.06, 0.1, '#a3c4d4']]) b.at(x, 0.3, z, () => { b.rz(a); b.ball(0, 0.04, 0, 0.045, 0.14, 0.03, c, 'scales', { u: 10, w: 8, f: 's' }); b.slab([[-0.06, 0.25], [0.06, 0.25], [0, 0.15]], 0, 0.012, c); }); }); });
+SPEC.langnek = D((p, b) => { teugel(p, { H: [0.42, -1.3, 3.2], c: '#e8bf4a', ket: 1, f: 's', r: 0.02, g: '#4a2c18', b: '#e8bf4a', m: '#b3261e', mk: 'brush', ring: '#e8bf4a', rr: 0.1, sag: 0.2 }); zadelknop(b, -0.64, 1.0, '#7a1c18'); });
 SPEC.walvis = D((p, b) => {   // a little wooden deck with a rope rail
   const w = '#8a5a30'; b.box(0, -1.02, 0.7, 1.7, 0.05, 1.5, w, 'boards'); for (const [x, z] of [[-0.78, 0.6], [-0.62, 1.35], [0, 1.45], [0.62, 1.35], [0.78, 0.6]]) { b.cyl(x, -1.0, z, 0.035, 0.045, 0.52, 9, w); orb(b, x, -0.46, z, 0.048, '#d9b04a', 's'); } const R = [[-0.78, -0.56, 0.6], [-0.72, -0.62, 1.0], [-0.62, -0.56, 1.35], [-0.31, -0.62, 1.42], [0, -0.56, 1.45], [0.31, -0.62, 1.42], [0.62, -0.56, 1.35], [0.72, -0.62, 1.0], [0.78, -0.56, 0.6]]; b.tube(R, 0.026, 8, '#e4d3a4', 'brush');
   p.part('stuur', 0, -0.68, 0.84, q => { roer(q, 0.27, { n: 6 }); for (const s of [-1, 1]) vuist(q, s * 0.2, 0.2, -0.02, { s, m: '#1f3a5a', b: '#ffffff', r: 0.066, d: [s * 0.16, -0.55, -0.42] }); }, { r: [0.4, 0, 0], s: 1.5 }); b.box(0, -1.0, 0.98, 0.12, 0.34, 0.1, w); b.tube([[-0.62, -0.5, 1.35], [-0.62, 0.02, 1.35], [-0.5, 0.06, 1.33]], 0.016, 6, '#4a2c18'); p.part('hang', -0.5, 0.05, 1.33, q => lantaarn(q, 0.07, '#ffb84a', '#4a2c18'), { s: 1.4 }); b.at(0.5, -0.98, 1.1, () => { cbox(b, 0, 0, 0, 0.34, 0.2, 0.24, 0.03, w, 'planks'); b.box(0, 0.06, -0.125, 0.07, 0.08, 0.02, '#d9b04a', 'plain', { f: 's' }); for (let i = 0; i < 8; i++) b.ball(0.1 - (i % 4) * 0.066, 0.215, 0.05 - (i / 4 | 0) * 0.1, 0.05, 0.03, 0.05, '#ffcf3a', 'plain', { u: 9, w: 5, f: 's' }); }); });
@@ -4899,7 +4956,7 @@ SPEC.bezem = D((p, b) => {
   b.at(0.42, -0.86, 0.98, () => { b.ry(-0.3); cbox(b, 0, 0, 0, 0.3, 0.22, 0.16, 0.04, '#5a3a24', 'brush'); b.box(0, 0.12, -0.085, 0.3, 0.09, 0.012, '#6b4a30', 'brush'); orb(b, 0, 0.12, -0.095, 0.016, '#d9b04a', 's'); b.at(-0.07, 0.17, 0.01, () => { b.rz(0.16); cbox(b, 0, 0, 0, 0.13, 0.2, 0.05, 0.01, '#6a1a7a', 'brush'); b.box(0, 0.1, -0.028, 0.05, 0.05, 0.004, '#ffd23f', 'plain', { f: 'g' }); }); b.cyl(0.08, 0.17, 0, 0.034, 0.034, 0.09, 12, '#7dff72', 'plain', { f: 'g' }); b.cyl(0.08, 0.26, 0, 0.016, 0.014, 0.05, 10, '#dff6e8', 'plain', { f: 's' }); b.cyl(0.08, 0.305, 0, 0.017, 0.019, 0.025, 9, '#b98a55'); });
   p.part('wip', 0.5, -0.53, 0.98, q => { for (const [x, y, r] of [[0, 0, 0.012], [0.02, 0.05, 0.016], [-0.01, 0.1, 0.02]]) q.ball(x, y, 0, r, r, r, '#b4ffa8', 'plain', { u: 7, w: 5, f: 'g' }); }, { s: 3, a: 0.05, tw: 0.8 }); p.scherm('B', 'kompas', -0.42, -0.7, 0.98, 0.2, 0.2, 0.5, 0.2, { bg: '#2a1f3f', fg: '#e8d8ff', rim: '#d9b04a' }); b.at(-0.42, -0.7, 0.98, () => { b.ry(0.2); b.rx(0.5); ring(b, 0, 0, -0.004, 0.103, 0.013, '#d9b04a'); });
 });
-return { make, step, OOG, has: t => !!SPEC[t], types: () => Object.keys(SPEC), refresh() { if (TX) TX.needsUpdate = true; } };
+return { make, step, hoek, spiegel(tex) { SPG.tex = tex; SPG.m = new THREE.MeshBasicMaterial({ map: tex, color: 0xeef3f6, toneMapped: false, fog: false }); SPG.m.userData.shared = true; }, OOG, has: t => !!SPEC[t], types: () => Object.keys(SPEC), refresh() { if (TX) TX.needsUpdate = true; } };
 };
 })();
 
@@ -5099,6 +5156,8 @@ window.BBSound = (() => {
     hap(d, t) { N(d, t, 0.045, 'bandpass', 2100, 800, 2, 0.7, 0.001); thud(d, t + 0.01, 0.8, 130); roar(d, t + 0.02, 0.45, 96, 0.5); },
     brul(d, t) { roar(d, t, 1.4, 88, 0.6); d.connect(gain(0.3, rev)); },
     brulgroot(d, t) { roar(d, t, 1.9, 58, 0.9); T(d, t, 1.5, 'sine', 62, 30, 0.5, 0.15); d.connect(gain(0.45, rev)); },
+    kolos(d, t) { roar(d, t, 3.4, 33, 1); roar(d, t + 0.35, 2.6, 46, 0.55); T(d, t, 3.2, 'sine', 46, 23, 0.7, 0.4); N(d, t, 3, 'lowpass', 90, 240, 0.8, 0.6, 0.7); bubbles(d, t + 0.4, 12, 0.07, 2.2); d.connect(gain(0.6, rev)); },
+    zuig(d, t) { N(d, t, 4, 'bandpass', 220, 780, 1.1, 0.7, 1.1); N(d, t + 0.3, 3.4, 'lowpass', 140, 380, 0.8, 0.6, 0.9); T(d, t, 3.6, 'sine', 40, 66, 0.4, 0.8); bubbles(d, t + 0.5, 18, 0.07, 3); },
     laadop(d, t) { const o = ac.createOscillator(), g = ac.createGain(); o.type = 'sawtooth'; o.frequency.setValueAtTime(70, t); o.frequency.exponentialRampToValueAtTime(420, t + 1.5); g.gain.setValueAtTime(0.001, t); g.gain.linearRampToValueAtTime(0.16, t + 1.3); g.gain.linearRampToValueAtTime(0.0001, t + 1.6); o.connect(g); g.connect(d); o.start(t); o.stop(t + 1.65); N(d, t, 1.5, 'bandpass', 900, 3800, 3, 0.12, 0.5); },
     zap(d, t) { for (let k = 0; k < 5; k++) N(d, t + k * 0.055, 0.09, 'highpass', 2600 + k * 500, 6200, 1.2, 0.5 - k * 0.07, 0.002); N(d, t, 0.5, 'bandpass', 1800, 240, 1.4, 0.5, 0.003); T(d, t, 0.45, 'square', 130, 44, 0.22, 0.004); },
     kolk(d, t) { N(d, t, 3.4, 'bandpass', 260, 760, 1.2, 0.5, 0.9); N(d, t + 0.4, 2.8, 'lowpass', 180, 420, 1, 0.6, 0.8); T(d, t, 2.8, 'sine', 52, 34, 0.4, 0.5); bubbles(d, t + 0.4, 14, 0.09, 2.4); },
@@ -5912,6 +5971,62 @@ function plank(b) {   // springboard: starts at the origin and points along +z, 
   const w = '#f4f7f5'; for (const s of [-1, 1]) { b.box(s * 0.75, -0.2, -0.6, 0.18, 1.5, 0.18, '#8a959c', 'metal'); b.box(s * 0.75, -0.2, 1.2, 0.18, 1.0, 0.18, '#8a959c', 'metal'); quiet(b, () => b.tube([[s * 0.85, 0.3, -1], [s * 0.85, 1.9, -0.7], [s * 0.85, 1.9, 1], [s * 0.85, 0.5, 1.4]], 0.07, 6, '#c9d2d6', 'metal')); }
   b.box(0, 0.32, 2.4, 1.4, 0.16, 7.2, w, 'plain', { top: '#3fb6d8' }); quiet(b, () => { for (let k = 0; k < 6; k++) b.box(0, 0.49, 0.2 + k * 1.05, 1.3, 0.02, 0.4, '#e9f7fb', 'brush'); b.box(0, 0.33, 5.95, 1.44, 0.18, 0.16, '#e63946', 'plain'); });
 }
+// ================= the Kolos: the biggest animal there is. So old that coral grows on it, and a ship that once sailed over it is stuck on its back =================
+const KL = { c: '#3a444b', d: '#182025', l: '#7a5c48', v: '#ff6a1c', v2: '#ffc23a', h: '#b9a98c', m: '#3d6b52' }, KLR = t => t < 0.14 ? lerp(10.6, 13.6, Math.sin(t / 0.14 * 1.57)) : 0.7 + 12.9 * Math.pow(Math.max(0, 1 - Math.pow((t - 0.14) / 0.86, 1.4)), 0.92);
+const klK = (s, w) => s > w ? mix(KL.c, KL.d, clamp((s - w) * 0.9, 0, 1)) : mix(KL.l, KL.c, clamp((s + 1) / (w + 1) * 0.8, 0, 1));
+function klHoorn(b, P, R, n = 9) { const [p, r] = curve(P, R, 5); b.tube(p, r, n, i => shade(KL.h, 0.5 + 0.5 * (i / p.length) + (i % 2 ? 0.05 : 0)), 'plain'); }
+function kolosKop(b) {
+  const U = 30, R = fus(b, [[-7, 10.2, 10.8, 0], [0, 12.6, 11.6, 0.8], [7, 13, 9.8, 2.8], [14, 11.6, 7.2, 4.4], [21, 9.6, 5.2, 5.1], [27, 7.9, 4.0, 5.3], [31.5, 5.9, 3.1, 5.1], [34, 3.2, 1.9, 4.8], [34.8, 0.1, 0.1, 4.7]], (r, q) => (r * 5 + q * 11) % 23 === 0 ? '#8f9488' : klK(Math.sin(q / U * TAU), -0.15), { u: U, f: 'm', k: 'scales', n: 3 }), op = (z, a, f = 1) => { const q = secAt(R, z); return [Math.cos(a) * q[1] * f, q[3] + Math.sin(a) * q[2] * f, z]; };
+  quiet(b, () => {
+    // the mouth: a dark roof, and far inside it glows like an oven
+    b.ball(0, 1.6, 15, 8.4, 1.1, 15.5, '#3a0d10', 'plain', { u: 22, w: 7, flat: true }); b.ball(0, -1.6, -1, 9, 6.4, 6, '#140405', 'plain', { u: 20, w: 11, flat: true }); b.ball(0, -1.4, 1.2, 5.4, 4, 4.4, '#ff5a14', 'plain', { u: 18, w: 10, flat: true, f: 'g' }); b.ball(0, -1.2, 3.4, 3, 2.3, 2.9, '#ffd257', 'plain', { u: 16, w: 9, flat: true, f: 'g' });
+    for (const s of [-1, 1]) {
+      // four eyes on each side, the biggest as large as a boat
+      for (const [z, r, a] of [[14.5, 2.1, 0.42], [20.4, 1.25, 0.34], [9, 1.05, 0.62], [25, 0.72, 0.34]]) { const p = op(z, a, 0.97); b.ball(s * p[0], p[1], z, r * 1.42, r * 1.36, r * 1.5, KL.d, 'scales', { u: 14, w: 9 }); b.ball(s * (p[0] + r * 0.62), p[1] + r * 0.2, z + r * 0.2, r, r, r, KL.v2, 'plain', { u: 18, w: 12, flat: true, f: 'g' }); b.ball(s * (p[0] + r * 1.42), p[1] + r * 0.3, z + r * 0.42, r * 0.26, r * 0.84, r * 0.34, '#070303', 'plain', { u: 9, w: 7 }); }
+      klHoorn(b, [[s * 7.6, 11.6, 9], [s * 11.6, 10.8, 14], [s * 9.4, 9.0, 19.6]], [0.7, 1.4, 0.3], 9);   // a brow of bone over the big eye
+      for (let i = 0; i < 17; i++) { const z = 2.4 + i * 1.78, q = secAt(R, z), h = (i % 4 === 1 ? 5.4 : i % 2 ? 2.7 : 3.6) * (0.55 + 0.6 * Math.sin((i + 1) / 18 * Math.PI)); b.push(); b.tr(s * q[1] * 0.87, q[3] - q[2] * 0.66, z); b.rx(Math.PI + 0.1); b.rz(-s * 0.08); b.cyl(0, 0, 0, 0.34 + h * 0.11, 0, h, 7, '#efe4c6', 'plain', SH); b.pop(); }
+      { const [p, r] = curve([[s * 4.6, 3.6, 31], [s * 6.6, -1.5, 33.6], [s * 6.2, -7.5, 34], [s * 4.8, -11.5, 31.6]], [1.3, 1.15, 0.7, 0.04], 6); b.tube(p, r, 10, i => mix('#8c7b5c', '#f6ecd0', Math.min(1, i / 9)), 'plain'); }   // tusks
+      // horns that point back, like the ribs of a wreck
+      for (let k = 0; k < 6; k++) { const a = 1.32 - k * 0.27, z = 2 - k * 0.7, p = op(z, a, 0.94), l = [17, 14, 15.5, 11, 9.5, 7][k], u = Math.cos(a), v = Math.sin(a); klHoorn(b, [[s * p[0], p[1], z], [s * (p[0] + u * l * 0.4), p[1] + v * l * 0.42, z - l * 0.28], [s * (p[0] + u * l * 0.62), p[1] + v * l * 0.66, z - l * 0.95]], [1.45 - k * 0.1, 0.95 - k * 0.07, 0.05]); }
+      // cracks that glow, from the nose to the neck
+      for (const [a0, w, z0, z1] of [[0.95, 0.2, 31, -5], [0.12, 0.26, 24, -5], [1.32, 0.13, 27, 6]]) { const L = []; for (let i = 0; i <= 15; i++) { const z = lerp(z0, z1, i / 15), p = op(z, a0 + Math.sin(i * 1.7 + a0 * 9) * 0.07, 1.012); L.push([s * p[0], p[1], z]); } b.tube(L, L.map((_, i) => w * (0.4 + 0.6 * Math.abs(Math.sin(i * 1.3 + a0)))), 5, i => i % 3 ? KL.v : KL.v2, 'plain', { f: 'g' }); }
+      b.ball(s * 1.9, 7.6, 32.4, 0.62, 0.5, 0.95, '#050506', 'plain', { u: 9, w: 6 });
+      { const P = [op(18, -0.35), op(10, -0.5), op(3, -0.42)].map(p => [s * p[0], p[1], p[2]]); b.tube(P, [0.2, 0.5, 0.3], 6, '#a59b86', 'plain'); }   // an old scar
+    }
+    for (let k = 0; k < 9; k++) { const z = 26 - k * 3.2, q = secAt(R, z); b.push(); b.tr(0, q[3] + q[2] * 0.93, z); b.rx(-0.75); b.cyl(0, 0, 0, 0.55 + k * 0.1, 0, 2 + k * 0.7, 6, KL.h, 'plain', SH); b.pop(); }
+    pokken(b, [[4, 11.4, 6, 4], [5.4, 10.6, 8.4, 3], [2.4, 12.1, 4.2, 2.6], [-5.2, 11.1, 5, 4.4], [-3.6, 10.9, 9.8, 2.8], [-6.4, 10, 7.6, 2.4]]);
+    // the chain of an anchor that never held it
+    const C = [[8.6, 2.2, 23], [10.6, -3, 21.5], [10.4, -9, 19.5], [9.8, -14.5, 18]]; b.tube(C, 0.24, 5, '#6d5a48', 'plain'); b.push(); b.tr(9.8, -14.5, 18); b.cyl(0, -5, 0, 0.36, 0.36, 5.2, 7, '#5c4636', 'plain'); b.tube([[-2.7, -3, 0], [-1.7, -4.7, 0], [0, -5.3, 0], [1.7, -4.7, 0], [2.7, -3, 0]], [0.1, 0.4, 0.48, 0.4, 0.1], 7, '#5c4636', 'plain'); b.tube([[-1.7, -0.6, 0], [1.7, -0.6, 0]], 0.25, 6, '#5c4636', 'plain'); b.pop();
+  });
+}
+function kolosKaak(b) {   // hinge at the origin
+  const T = [[-2, 10.2, 3.6, 0], [6, 10.6, 3.9, -0.6], [14, 9.0, 3.1, -0.5], [21, 7.2, 2.3, 0], [27, 5.4, 1.7, 0.7], [30.5, 3.2, 1.1, 1.3], [31.6, 0.1, 0.1, 1.5]], R = fus(b, T, (r, q) => Math.sin(q / 24 * TAU) > 0.32 ? '#5a1616' : (r * 5 + q * 7) % 19 === 0 ? '#8f9488' : mix(KL.l, KL.c, 0.35), { u: 24, f: 'm', k: 'scales' });
+  quiet(b, () => {
+    const [tp, tr] = curve([[0, 2.6, 2], [0, 4.2, 11], [0.6, 3.6, 21]], [2.7, 2.2, 0.5], 6); b.tube(tp, tr, 12, i => mix('#ff5a14', '#8a1d1d', Math.min(1, i / 7)), 'plain', { flat: 0.42 });
+    for (const s of [-1, 1]) { for (let i = 0; i < 15; i++) { const z = 2 + i * 1.86, q = secAt(R, z), h = (i % 4 === 3 ? 5 : i % 2 ? 2.4 : 3.4) * (0.55 + 0.6 * Math.sin((i + 1) / 16 * Math.PI)); b.push(); b.tr(s * q[1] * 0.87, q[3] + q[2] * 0.62, z); b.rz(s * 0.07); b.cyl(0, 0, 0, 0.32 + h * 0.11, 0, h, 7, '#efe4c6', 'plain', SH); b.pop(); }
+      const L = []; for (let i = 0; i <= 10; i++) { const z = 28 - i * 2.9, q = secAt(R, z), a = -0.35 + Math.sin(i * 1.9) * 0.1; L.push([s * Math.cos(a) * q[1] * 1.012, q[3] + Math.sin(a) * q[2] * 1.012, z]); } b.tube(L, L.map((_, i) => 0.09 + 0.14 * Math.abs(Math.sin(i * 1.4))), 5, KL.v, 'plain', { f: 'g' }); }
+    // a beard of feelers with lights
+    for (let k = 0; k < 11; k++) { const x = (k - 5) * 1.35, z = 24 - Math.abs(k - 5) * 2.2, q = secAt(R, z), l = 9 + (k * 5 % 7) * 1.1, y = q[3] - q[2] * 0.86, [p, r] = curve([[x, y, z], [x * 1.2, y - l * 0.5, z - 2], [x * 1.4 + 0.8, y - l, z - 6.5]], [0.62, 0.4, 0.05], 5); b.tube(p, r, 7, mix(KL.l, KL.c, 0.4), 'skin'); b.ball(...p[p.length - 1], 0.5, 0.5, 0.5, KL.v2, 'plain', { u: 9, w: 7, flat: true, f: 'g' }); }
+  });
+}
+const klVin = (b, s) => { wing(b, s, [[0, 0, 7.5, 16, 2.6], [8, -1.4, 5.4, 14.5, 1.8], [17, -4.4, -0.6, 11, 1.0], [25, -8.4, -8.6, 6, 0.42], [28.6, -10.6, -14, 1.2, 0.1]], (r, q) => q > 4 ? KL.l : r > 2 ? KL.d : KL.c, { f: 'm', k: 'skin' });
+  quiet(b, () => { for (let k = 0; k < 5; k++) b.tube([[s * 2, 1.5, 6.4 - k * 3.2], [s * 10, -0.6, 3.4 - k * 2.9], [s * 18, -3.6, -3 - k * 2]], [0.3, 0.22, 0.04], 5, k % 2 ? KL.v2 : KL.v, 'plain', { f: 'g' }); pokken(b, [[s * 5, 0.9, 1, 3.4], [s * 7.6, 0.4, -2, 2.6], [s * 3.4, 1.3, -4, 3]]); }); };
+// what has got stuck on its back in a thousand years
+const klRug = (b, v) => {
+  if (v === 0) { b.push(); b.tr(0, 2.6, 0); b.rz(0.24); b.rx(-0.1); b.sc(1.25); ZEE.wreck(b, 0); b.pop(); }
+  for (const [x, y, z, s, k] of [[[-5.4, -1.2, 9, 2.1, 0], [5.6, -1.4, 7, 1.7, 3], [6.2, -1.8, -9, 2.2, 6]], [[-3.2, 0, 3, 2.6, 1], [3.6, 0, -2, 2.1, 8], [0.4, 0.4, -7, 2.4, 4], [-4.4, -0.8, -6, 1.6, 9]], [[1.8, 0, 2, 2.0, 2], [-2.2, 0, -3, 1.8, 7]]][v]) { b.push(); b.tr(x, y, z); b.rz(-x * 0.08); b.sc(s); ZEE.coral(b, k); b.pop(); }
+  quiet(b, () => { for (let k = 0; k < 5; k++) { const x = (k - 2) * 2.4, z = (k * 7 % 5 - 2) * 3.4; b.ball(x, -0.5, z, 2.4, 0.7, 2.6, KL.m, 'leaf', { u: 12, w: 6, n: 0.16, sd: k + v * 5 }); } });
+};
+function kolos() {
+  const n = 58, len = 196, B = eel({ n, u: 26, len, marks: [3, 12, 21, 24, 36, 38], r: KLR, wy: 1.06, k: 'scales', level: 0.12, col: (t, s, i, q) => (i * 7 + q * 5) % 37 === 0 && s > -0.3 ? '#8f9488' : (i * 3 + q * 11) % 29 === 0 && s > 0.4 ? KL.m : klK(s, -0.2),
+    fins: [{ a: Math.PI / 2, h: (t, i) => t > 0.985 ? 0 : (2.6 + 5.2 * Math.sin(Math.min(1, t * 1.5) * Math.PI) + (t > 0.72 ? 9 * (t - 0.72) / 0.28 : 0)) * (i % 3 === 0 ? 1 : i % 3 === 1 ? 0.5 : 0.66), c: '#262c31', c2: KL.v, lean: 0.75 }, { a: -Math.PI / 2, h: (t, i) => t < 0.6 || t > 0.985 ? 0 : 11 * (t - 0.6) * (i % 2 ? 0.7 : 1), c: '#262c31', c2: KL.v }],
+    lines: [[0.95, 1.1, KL.v], [Math.PI - 0.95, 2.3, KL.v], [0.12, 0.4, KL.v2], [Math.PI - 0.12, 1.7, KL.v2], [-0.5, 2.9, KL.v], [Math.PI + 0.5, 0.7, KL.v]].map(([a, f, c]) => ({ a, w: (t, i) => t > 0.97 ? 0 : (0.05 + 0.42 * Math.pow(Math.abs(Math.sin(i * 0.83 + f)), 1.6)) * (0.35 + 0.65 * KLR(t) / 13.6), c })) });
+  const head = new THREE.Group(), jaw = new THREE.Group(), fins = []; inst(head, 'koloskop', kolosKop); inst(jaw, 'koloskaak', kolosKaak); jaw.position.set(0, -3.4, 1.6); head.add(jaw); B.root.add(head);
+  const at = i => KLR(i / (n - 1)), zet = (i, h, o) => { const g = new THREE.Group(); g.add(h); g.matrixAutoUpdate = false; B.root.add(g); fins.push({ g, h, i, ...o }); };
+  for (const [i, k] of [[3, 1], [21, 0.72], [38, 0.46]]) for (const s of [-1, 1]) { const h = new THREE.Group(); inst(h, 'kolosvin' + s, b => klVin(b, s)); h.scale.setScalar(k); h.position.set(s * at(i) * 0.86, -at(i) * 0.38, 0); zet(i, h, { s }); }
+  [[12, 0], [24, 1], [36, 2]].forEach(([i, v]) => { const h = new THREE.Group(); inst(h, 'kolosrug' + v, b => klRug(b, v)); h.position.y = at(i) * 1.0; zet(i, h, { s: 0 }); });
+  return { ...B, headG: head, jaw, fins, len, n, r: 13.6, vinnen(t, sw) { for (const f of fins) { f.g.matrix.copy(B.mark[f.i]); if (f.s) f.h.rotation.set(0, 0, -f.s * (0.04 + 0.26 * Math.sin(t * 0.3 - f.i * 0.1) * sw)); } } };
+}
 
 // ================= places to hide under water =================
 const ST = '#7f8a84', ST2 = '#5d6a68', MOS = '#4f8f5a';
@@ -6001,8 +6116,8 @@ function gloei(b, v) {
 const SCHUIL = { grot: { t: grot, r: 5.4, n: 'grot', in: 'in de grot', d: -9.5, open: true }, tempel: { t: tempel, r: 6, n: 'tempel', in: 'in de tempel', d: -12.5 }, skelet: { t: skelet, r: 6, n: 'walvisbotten', in: 'tussen de botten', d: -11 }, klok: { t: klok, r: 3.8, n: 'duikersklok', in: 'in de duikersklok', d: -14.5, open: true, lucht: true }, bus: { t: busje, r: 4.4, n: 'oude bus', in: 'in de oude bus', d: -8.5, open: true }, vliegtuig: { t: vliegtuig, r: 5, n: 'vliegtuig', in: 'in het vliegtuig', d: -10.5, open: true }, onderzeeer: { t: onderzeeer, r: 5, n: 'oude onderzeeër', in: 'in de oude onderzeeër', d: -11.5, open: true }, koepel: { t: koepel, r: 5.8, n: 'onderwaterhuisje', in: 'in het onderwaterhuisje', d: -12, open: true, lucht: true }, kasteel: { t: kasteel, r: 5.2, n: 'verdronken kasteel', in: 'in het verdronken kasteel', d: -14, open: true } };
 
 window.BBDUIK = duikset;
-const NAAM = { mega: 'De megalodon', hydra: 'De hydra', vis: 'De reuzenlichtvis', krab: 'De reuzenkrab', kwal: 'De reuzenkwal', kolk: 'De draaikolk', koning: 'De diepzeekoning', ijs: 'De ijsdraak', schild: 'De eilandschildpad', worm: 'De reuzenworm', mossel: 'De reuzenoester' };
-return { megalodon, hydra, lichtvis, krab, kwal, koning, kolk, kolkDiep, ijsdraak, ijsBlok, schildpad, worm, mossel, duikset, grootFles, duikhuis, plank, SCHUIL, gloei, gloeiN: 3, NAAM };
+const NAAM = { mega: 'De megalodon', hydra: 'De hydra', vis: 'De reuzenlichtvis', krab: 'De reuzenkrab', kwal: 'De reuzenkwal', kolk: 'De draaikolk', koning: 'De diepzeekoning', ijs: 'De ijsdraak', schild: 'De eilandschildpad', worm: 'De reuzenworm', mossel: 'De reuzenoester', kolos: 'De Kolos' };
+return { megalodon, kolos, hydra, lichtvis, krab, kwal, koning, kolk, kolkDiep, ijsdraak, ijsBlok, schildpad, worm, mossel, duikset, grootFles, duikhuis, plank, SCHUIL, gloei, gloeiN: 3, NAAM };
 };
 })();
 
@@ -6353,7 +6468,8 @@ function initGround() {   // one set of points, cut into tiles so only what you 
   }
   scene.add(ground);
 }
-const SEASAND = new THREE.Color('#c9b98a'), TROGS = [];
+const SEASAND = new THREE.Color('#c9b98a'), TROGS = [], KUIL = { x: 0, z: 0, R: 0, h: 0 };   // KUIL: the deepest pit, where the Kolos lives
+const inKuil = (p, f = 0.92) => !!p && KUIL.R > 0 && Math.hypot(p.x - KUIL.x, p.z - KUIL.z) < KUIL.R * f;
 // little diving houses: a platform beside a jetty, with a springboard over deep water
 const DUIKH = [];
 function duikHuts() {
@@ -6381,15 +6497,18 @@ function digTrogs() {
   }
   cn.sort((p, q) => p[0] - q[0]); for (const [h, x, z] of cn) if (!TROGS.some(q => Math.hypot(q.x - x, q.z - z) < 130)) TROGS.push({ x, z, h });
   // and in some of the trenches a pit that goes down much further still
-  const c = new THREE.Color('#010812'), e = new THREE.Color('#3f5068'), put = []; for (const T of TROGS) { if (put.length > 13) break; if (T.h > -43 || put.some(q => Math.hypot(q.x - T.x, q.z - T.z) < 330)) continue; put.push(T); }
+  const c = new THREE.Color('#010812'), e = new THREE.Color('#3f5068'), put = []; KUIL.R = 0; { let bs = 0, bv = 0, bt = null; for (const T of TROGS) { if (T.h > -34) break; let v = 0; ring: for (let r = 30; r <= 230; r += 10) { for (let k = 0; k < 22; k++) { const i = Math.round((T.x + Math.sin(k * 0.2856) * r - X0) / STEP), j = Math.round((T.z + Math.cos(k * 0.2856) * r - Z0) / STEP), o = j * N + i; if (i < 4 || j < 4 || i > N - 5 || j > N - 5 || BI[o] >= 0 || H[o] > -9 || onDeck(X0 + i * STEP, Z0 + j * STEP)) break ring; } v = r; } v = Math.min(v, Math.hypot(T.x - IS.atlantis.x, T.z - IS.atlantis.z) - 130); const s = v - Math.hypot(T.x, T.z) * 0.012; if (v > 90 && s > bs) { bs = s; bv = v; bt = T; } }
+    if (bt) { bt.diep = bt.kolos = true; KUIL.x = bt.x; KUIL.z = bt.z; KUIL.R = Math.min(152, bv - 25); } }
+  for (const T of TROGS) { if (put.length > 13) break; if (KUIL.R && Math.hypot(T.x - KUIL.x, T.z - KUIL.z) < KUIL.R + 80) continue; if (T.h > -43 || put.some(q => Math.hypot(q.x - T.x, q.z - T.z) < 330)) continue; put.push(T); }
   for (const T of put) { T.diep = true; const n = 6, ci = Math.round((T.x - X0) / STEP), cj = Math.round((T.z - Z0) / STEP); for (let j = cj - n; j <= cj + n; j++) for (let i = ci - n; i <= ci + n; i++) { if (i < 1 || j < 1 || i > N - 2 || j > N - 2) continue; const o = j * N + i, x = X0 + i * STEP, z = Z0 + j * STEP, d = Math.hypot(x - T.x, z - T.z) / (44 + vnoise(x / 30 + 3, z / 30) * 22), t = sm(1, 0.42, d) * sm(-15, -36, H[o]); if (t < 0.02) continue; H[o] -= t * (30 + vnoise(x / 26, z / 26) * 6); const k = o * 4, q = sm(-48, -66, H[o]); for (const [A, w, l] of [[terrainCols, c, q * 0.8], [S.array, e, q * 0.75]]) { A[k] += (w.r * 255 - A[k]) * l; A[k + 1] += (w.g * 255 - A[k + 1]) * l; A[k + 2] += (w.b * 255 - A[k + 2]) * l; } } }
+  if (KUIL.R) for (let n = Math.ceil(KUIL.R / STEP) + 2, ci = Math.round((KUIL.x - X0) / STEP), cj = Math.round((KUIL.z - Z0) / STEP), j = cj - n; j <= cj + n; j++) for (let i = ci - n; i <= ci + n; i++) { if (i < 1 || j < 1 || i > N - 2 || j > N - 2) continue; const o = j * N + i, x = X0 + i * STEP, z = Z0 + j * STEP, d = Math.hypot(x - KUIL.x, z - KUIL.z) / (KUIL.R * (0.86 + vnoise(x / 60 + 3, z / 60) * 0.14)), t = sm(1, 0.44, d); if (t < 0.01) continue; H[o] = Math.min(H[o], H[o] + (-134 - vnoise(x / 26, z / 26) * 7 - H[o]) * t); const k = o * 4, q = sm(-19, -38, H[o]), q2 = sm(-48, -80, H[o]); for (const [A, w, l] of [[terrainCols, a, q * 0.85], [S.array, b, q * 0.8], [terrainCols, c, q2 * 0.9], [S.array, e, q2 * 0.8]]) { A[k] += (w.r * 255 - A[k]) * l; A[k + 1] += (w.g * 255 - A[k + 1]) * l; A[k + 2] += (w.b * 255 - A[k + 2]) * l; } }
   // the wall on the side of the camera may not be steeper than the camera looks down, or you disappear behind it
   for (let j = 2; j < N - 2; j++) for (let i = 2; i < N - 2; i++) {
     const o = j * N + i; if (H[o] > -9 || BI[o] >= 0) continue; const m = lerpN(H[o - N], H[o - N - 1], 0.667) + 16; if (H[o] <= m) continue; const x = X0 + i * STEP, z = Z0 + j * STEP; let vrij = !onDeck(x, z); for (let q = 0; q < 8 && vrij; q++) if (onDeck(x + Math.sin(q * 0.785) * 15, z + Math.cos(q * 0.785) * 15)) vrij = false; if (!vrij) continue;
     const h0 = H[o]; H[o] = m; const k = o * 4, q1 = clamp(sm(-19, -38, m) - sm(-19, -38, h0), 0, 1), q2 = clamp(sm(-48, -66, m) - sm(-48, -66, h0), 0, 1); for (const [A, w, l] of [[terrainCols, a, q1 * 0.85], [S.array, b, q1 * 0.8], [terrainCols, c, q2 * 0.8], [S.array, e, q2 * 0.75]]) { A[k] += (w.r * 255 - A[k]) * l; A[k + 1] += (w.g * 255 - A[k + 1]) * l; A[k + 2] += (w.b * 255 - A[k + 2]) * l; }
   }
   for (const T of TROGS) T.h = gh(T.x, T.z);
-  TROGS.sort((p, q) => p.h - q.h); S.needsUpdate = true;
+  TROGS.sort((p, q) => p.h - q.h); S.needsUpdate = true; if (KUIL.R) KUIL.h = gh(KUIL.x, KUIL.z);
 }
 function buildTerrain() {
   if (!ground) initGround(); const { C, S } = ground.userData;
@@ -6935,7 +7054,7 @@ function refreshGround() {
   const { P, Q, D, tiles } = ground.userData, p = P.array, q = Q.array, d = D.image.data;
   for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
     const o = j * N + i, h = H[o], a = (H[i ? o - 1 : o] - H[i < N - 1 ? o + 1 : o]) / (2 * STEP), b = (H[j ? o - N : o] - H[j < N - 1 ? o + N : o]) / (2 * STEP), l = 127 / Math.hypot(a, 1, b);
-    p[o * 3 + 1] = h; q[o * 4] = a * l; q[o * 4 + 1] = l; q[o * 4 + 2] = b * l; d[o] = h > WATER - 8 ? clamp((WATER - h) / 8, 0, 1) * 200 : 200 + clamp((WATER - h - 8) / 72, 0, 1) * 55;
+    p[o * 3 + 1] = h; q[o * 4] = a * l; q[o * 4 + 1] = l; q[o * 4 + 2] = b * l; d[o] = h > WATER - 8 ? clamp((WATER - h) / 8, 0, 1) * 200 : 200 + clamp((WATER - h - 8) / 72, 0, 1.45) * 38;
   }
   P.needsUpdate = Q.needsUpdate = D.needsUpdate = true;
   for (const t of tiles) {
@@ -7175,7 +7294,7 @@ function genFeatures() {
     if (s.nest || s.dock || s.pad) continue;   // see findNests, placeDock, findPads
     const I = IS[s.b]; let x = s.x + I.dx, z = s.z + I.dz;
     const wet = VT[s.t].kind === 'boat' || VT[s.t].kind === 'sub';
-    const good = () => wet ? gh(x, z) < WATER - (s.t === 'sub' ? 4 : 1.5) && !PIERS.some(p => inRect(x, z, p, 4)) : gh(x, z) > -0.3;
+    const good = () => wet ? gh(x, z) < WATER - (s.t === 'sub' ? 4 : VT[s.t].duik ? VT[s.t].r > 3 ? 3.5 : 2.4 : 1.5) && !PIERS.some(p => inRect(x, z, p, 4)) : gh(x, z) > -0.3;
     const ux = x - I.x, uz = z - I.z, n = Math.hypot(ux, uz) || 1, sg = wet ? 1 : -1;
     for (let k = 0; k < 150 && !good(); k++) { x += sg * ux / n * 3; z += sg * uz / n * 3; }
     s.wx = x; s.wz = z;
@@ -7652,11 +7771,11 @@ const VT = {
   nijlpaard: { name: 'Nijlpaard', kind: 'car', animal: true, custom: true, pivot: true, crush: true, amph: true, L: 5.4, W: 3, max: 17, turn: 2.2, grip: 8, r: 2.3, hp: 950 },
   ijsbeer: { name: 'IJsbeer', kind: 'car', animal: true, custom: true, pivot: true, amph: true, L: 4.6, W: 2.2, max: 22, turn: 2.8, grip: 8, r: 1.8, hp: 700 },
   kangoeroe: { name: 'Kangoeroe', kind: 'car', animal: true, custom: true, pivot: true, hop: true, L: 2.6, W: 1.6, max: 34, turn: 3.8, grip: 9, r: 1.3, hp: 300 },
-  dolfijn: { name: 'Dolfijn', kind: 'boat', animal: true, custom: true, L: 4.6, W: 1.6, max: 52, turn: 3, grip: 3, r: 1.8, hp: 420 },
-  walvis: { name: 'Walvis', kind: 'boat', animal: true, custom: true, crush: true, L: 11, W: 4.2, max: 33, turn: 1.4, grip: 2, r: 4, hp: 1800 },
-  zeeschildpad: { name: 'Zeeschildpad', kind: 'boat', animal: true, custom: true, L: 3.8, W: 2.6, max: 32, turn: 2.6, grip: 3, r: 1.8, hp: 800 },
-  haai: { name: 'Haai', kind: 'boat', animal: true, custom: true, L: 5.4, W: 1.8, max: 52, turn: 3.1, grip: 3, r: 1.9, hp: 520 },
-  orka: { name: 'Orka', kind: 'boat', animal: true, custom: true, crush: true, L: 7, W: 2.4, max: 46, turn: 2.5, grip: 2.6, r: 2.4, hp: 1000 },
+  dolfijn: { name: 'Dolfijn', kind: 'sub', duik: 24, spring: 1, animal: true, custom: true, L: 4.6, W: 1.6, max: 52, turn: 3, grip: 3, r: 1.8, hp: 420 },
+  walvis: { name: 'Walvis', kind: 'sub', duik: 55, diep: 60, animal: true, custom: true, crush: true, L: 11, W: 4.2, max: 33, turn: 1.4, grip: 2, r: 4, hp: 1800 },
+  zeeschildpad: { name: 'Zeeschildpad', kind: 'sub', duik: 45, animal: true, custom: true, L: 3.8, W: 2.6, max: 32, turn: 2.6, grip: 3, r: 1.8, hp: 800 },
+  haai: { name: 'Haai', kind: 'sub', duik: 32, animal: true, custom: true, L: 5.4, W: 1.8, max: 52, turn: 3.1, grip: 3, r: 1.9, hp: 520 },
+  orka: { name: 'Orka', kind: 'sub', duik: 32, spring: 1, animal: true, custom: true, crush: true, L: 7, W: 2.4, max: 46, turn: 2.5, grip: 2.6, r: 2.4, hp: 1000 },
   armyjeep: { name: 'Legerjeep', kind: 'car', L: 5, W: 3.2, H: 1.2, cab: [2.8, 0.2, 2.4], cz: -0.6, max: 31, turn: 3.1, grip: 6.5, r: 1.9, hp: 260, mil: true },
   armytank: { name: 'Legertank', kind: 'tank', base: 'tank', L: 7.4, W: 4.6, max: 14, turn: 1.6, grip: 10, r: 3.2, hp: 900, armor: 0.3, crush: true, pivot: true, mil: true },
   armyheli: { name: 'Legerheli', kind: 'heli', L: 7, W: 2.6, max: 36, turn: 2.2, grip: 2, r: 2.8, hp: 320, mil: true },
@@ -7669,7 +7788,12 @@ const VT = {
   laserbike: { name: 'Laserfiets', kind: 'car', L: 3.8, W: 1.4, max: 62, turn: 4, grip: 8, r: 1.3, hp: 320, gun: 'laser', custom: true, secret: true },
   gouden: { name: 'Gouden bolide', kind: 'car', L: 5.2, W: 3, max: 66, turn: 3.8, grip: 9, r: 1.8, hp: 450, custom: true, secret: true },
   yeti: { name: 'Yeti', kind: 'car', animal: true, custom: true, pivot: true, crush: true, amph: true, L: 4, W: 2.8, max: 28, turn: 3, grip: 8, r: 2.1, hp: 1500, secret: true },
-  zeepaard: { name: 'Reuzenzeepaard', kind: 'sub', animal: true, custom: true, secret: true, L: 5.2, W: 2.4, max: 40, turn: 2.5, grip: 4, r: 1.8, hp: 300 },
+  // more animals for the sea. duik = how many seconds it can stay under water with you, spring = it jumps when it comes up fast
+  rog: { name: 'Reuzenrog', kind: 'sub', duik: 40, spring: 1, animal: true, custom: true, L: 6.4, W: 5.4, max: 44, turn: 2.8, grip: 3, r: 2.2, hp: 500 },
+  narwal: { name: 'Narwal', kind: 'sub', duik: 36, spring: 1, animal: true, custom: true, L: 6.4, W: 2.2, max: 45, turn: 2.6, grip: 3, r: 2, hp: 600 },
+  zeeleeuw: { name: 'Zeeleeuw', kind: 'sub', duik: 22, spring: 1, animal: true, custom: true, L: 4.4, W: 1.9, max: 49, turn: 3.7, grip: 3.6, r: 1.7, hp: 380 },
+  langnek: { name: 'Langnek', kind: 'sub', duik: 42, diep: 60, animal: true, custom: true, crush: true, L: 11, W: 3.6, max: 37, turn: 1.7, grip: 2, r: 3.4, hp: 1500 },
+  zeepaard: { name: 'Reuzenzeepaard', kind: 'sub', duik: 26, animal: true, custom: true, secret: true, L: 5.2, W: 2.4, max: 40, turn: 2.5, grip: 4, r: 1.8, hp: 300 },
   snoepauto: { name: 'Snoepwagen', kind: 'car', custom: true, secret: true, L: 5.6, W: 3, max: 58, turn: 3.6, grip: 8.5, r: 1.8, hp: 420 },
   vos: { name: 'Negenstaartvos', kind: 'car', animal: true, custom: true, pivot: true, secret: true, L: 4.2, W: 1.6, max: 56, turn: 4, grip: 10, r: 1.5, hp: 420 },
   loco: { name: 'Stoomlocomotief', kind: 'car', custom: true, secret: true, L: 11.6, W: 3.1, max: 48, turn: 1.7, grip: 6, r: 2.1, hp: 1500, armor: 0.5 },
@@ -7769,8 +7893,12 @@ const BUILD = {
   struisvogel(v, g) { ART.inst(g, 'struis', ART.ostrich); v.legs = [-1, 1].map((s, k) => { const l = joint(g, s * 0.3, 2.35, 0); l.userData.ph = k * Math.PI; ART.inst(l, 'struispoot', ART.ostLeg); return l; }); riderOn(v, g, 3.45, -0.2); },
   kangoeroe(v, g) { ART.inst(g, 'kanga', ART.kangaroo); v.legs = [-1, 1].map(s => { const l = joint(g, s * 0.5, 1.95, -0.35); l.userData.ph = 0; ART.inst(l, 'kangapoot', ART.rooLeg); return l; }); riderOn(v, g, 2.9, -0.55); },
   zeeschildpad(v, g) { ART.inst(g, 'schildpad', ART.turtle); v.legs = [[-1, 0.8], [1, 0.8], [-1, -0.9], [1, -0.9]].map(([s, z], k) => { const l = joint(g, s, 0.1, z); l.userData.ph = k % 2 ? Math.PI : 0; ART.inst(l, 'vin' + s + (z > 0), b => ART.flipper(b, s, z > 0)); return l; }); riderOn(v, g, 1.05, -0.2); },
+  // flapping fins: v.vl = [joint, side, phase, how far]
+  rog(v, g) { const q = joint(g, 0, 0, 0); q.scale.setScalar(1.36); ART.inst(q, 'rog', ZEE.manta); v.vl = [-1, 1].map(s => { const a = joint(q, s * 0.75, 0, 0); ART.inst(a, 'rogvin' + s, b => ZEE.mantaWing(b, s)); return [a, s, 0, 0.4]; }); riderOn(v, g, 0.68, -0.1); },
+  zeeleeuw(v, g) { ART.inst(g, 'zeeleeuw', ART.RIJ.leeuw); v.vl = [-1, 1].map(s => { const a = joint(g, s * 0.62, 0.12, 0.85); ART.inst(a, 'leeuwvin' + s, b => ART.RIJ.leeuwvin(b, s)); return [a, s, 0, 0.55]; }); const t = joint(g, 0, 0.03, -2.15); t.userData.ph = 0; ART.inst(t, 'leeuwstaart', ART.RIJ.leeuwstaart); v.legs = [t]; riderOn(v, g, 0.98, -0.25); },
+  langnek(v, g) { ART.inst(g, 'langnek', ART.RIJ.langnek); v.vl = [[-1, 1.35, 1], [1, 1.35, 1], [-1, -1.9, 0], [1, -1.9, 0]].map(([s, z, f]) => { const a = joint(g, s * (f ? 1.1 : 1.0), -0.3, z); ART.inst(a, 'langvin' + s + f, b => ART.RIJ.langvin(b, s, f)); return [a, s, f ? 0 : 1.5, 0.42]; }); v.nek = joint(g, 0, 0.75, 2.45); ART.inst(v.nek, 'langhals', ART.RIJ.langhals); riderOn(v, g, 1.66, -0.6); },
 };
-const SEAT = { eenhoorn: [3.25, -0.15], vos: [2.92, -0.15], zeepaard: [2.5, -0.7], paard: [3.3, -0.15], zebra: [3.2, -0.2], giraf: [4.65, -0.4], leeuw: [2.78, -0.35], tijger: [2.75, -0.35], ijsbeer: [3.18, -0.2], olifant: [5.25, 0.3], neushoorn: [3.6, 0], nijlpaard: [3.35, 0], dolfijn: [1.0, -0.5], walvis: [2.25, -0.6], haai: [1.05, -0.8], orka: [1.4, -1.2] };
+const SEAT = { eenhoorn: [3.25, -0.15], vos: [2.92, -0.15], zeepaard: [2.5, -0.7], paard: [3.3, -0.15], zebra: [3.2, -0.2], giraf: [4.65, -0.4], leeuw: [2.78, -0.35], tijger: [2.75, -0.35], ijsbeer: [3.18, -0.2], olifant: [5.25, 0.3], neushoorn: [3.6, 0], nijlpaard: [3.35, 0], dolfijn: [1.0, -0.5], walvis: [2.25, -0.6], haai: [1.05, -0.8], orka: [1.4, -1.2], narwal: [1.12, -0.7] };
 for (const k of Object.keys(ART.ANI)) BUILD[k] = (v, g) => {   // four legs
   const D = ART.ANI[k](); ART.inst(g, 'dier|' + k, b => { ART.beast(b, D.S, D.c, D.o); if (D.post) D.post(b); }); v.legs = [];
   D.lz.forEach((z, a) => [-1, 1].forEach((s, q) => { const l = joint(g, s * D.lx, D.ly, z); l.userData.ph = (a + q) % 2 ? Math.PI : 0; ART.inst(l, 'poot|' + k + a, b => ART.beastLeg(b, D.leg[0], D.leg[1], D.c, D.leg[2], { back: a, k: D.lk, paw: D.paw, pc: typeof D.paw === 'string' ? D.paw : null })); v.legs.push(l); }));
@@ -7784,6 +7912,27 @@ function animalWander(v, dt) {
   if (v.wt <= 0 || !v.goal) { v.wt = 2.5 + Math.random() * 4; const a = Math.random() * 6.28, r = Math.random() * 11; v.goal = { x: hx + Math.sin(a) * r, z: hz + Math.cos(a) * r }; v.rest = !off && Math.random() < 0.35; }
   const d = Math.hypot(v.goal.x - v.x, v.goal.z - v.z), go = !v.rest && d > 1.5;
   moveSurface(v, go ? clamp(angDiff(v.a, Math.atan2(v.goal.x - v.x, v.goal.z - v.z)) * 2, -1, 1) : 0, go ? (off ? 6 : 3.5) : 0, dt);
+}
+// ---------- animals in the open sea: they come and swim along with you, so there is always one to climb on
+const WILD = { t: 2, told: new Set(), K: [['dolfijn', 4], ['zeeschildpad', 3], ['rog', 3], ['zeeleeuw', 3], ['narwal', 2], ['walvis', 1.2], ['langnek', 1.2], ['orka', 0.7]] };
+function wildStep(dt) {
+  const m = me(); if (!m || mpOn() || realm !== 'earth' || HOUSE || state !== 'play') return; const L = cars.filter(c => c.wild && !c.dead && c !== pc);
+  for (const v of L) { const d = dist(v, m); if ((d > 175 && outOf(v, d, 120, 230)) || d > 300) { v.dead = true; scene.remove(v.g); } else if (ped && d < 46 && ped.swim && !WILD.told.has(v.type)) { WILD.told.add(v.type); flash(`Een ${v.T.name.toLowerCase()}! Zwem ernaartoe en stap op (E)`, 2300); } }
+  if ((WILD.t -= dt) > 0) return; WILD.t = 5; if (gh(m.x, m.z) > -7 || (pc && pc.air) || (ped && ped.air) || L.length >= 2) return;
+  const under = ped ? ped.dep > 2 : pc.depth > 2, v0 = Math.hypot(m.vx || 0, m.vz || 0), a0 = v0 > 5 ? Math.atan2(m.vx, m.vz) : Math.random() * 6.28;
+  for (let k = 0; k < 10; k++) {
+    const a = a0 + rn(v0 > 5 ? 1.1 : 6.28), r = (FP.on ? 95 : under ? 100 : 118) + Math.random() * 45, x = m.x + Math.sin(a) * r, z = m.z + Math.cos(a) * r, h = gh(x, z), y = WATER; if (h > -9 || inKuil({ x, z }, 1.1) || seen(x, y, z) || (FP.on && !under && !offScreen(x, y, z, 1.1) && r < 130)) continue;
+    let q = Math.random() * WILD.K.reduce((n, e) => n + (h > -15 && VT[e[0]].r > 3 ? 0 : e[1]), 0), t = 'dolfijn'; for (const e of WILD.K) { if (h > -15 && VT[e[0]].r > 3) continue; if ((q -= e[1]) <= 0) { t = e[0]; break; } } if (L.some(c => c.type === t)) continue;
+    const v = place(newVeh(t), x, z, Math.atan2(m.x - x, m.z - z)); v.wild = true; v.bx = x; v.bz = z; v.speed = 9; v.sd = Math.random() < 0.5 ? 1 : -1; v.wr = 16 + Math.random() * 14; cars.push(v); return;
+  }
+}
+function wildSwim(v, dt) {   // a wide circle round you, at your depth. Is a swimmer close by, then it waits until you are on its back
+  const m = me(); if (!m) { moveSurface(v, 0, 0, dt); return; } const d = Math.hypot(m.x - v.x, m.z - v.z), md = ped ? ped.dep || 0 : pc.depth || 0; let max, tx, tz;
+  v.wt = (v.wt || 0) - dt; if (v.wt <= 0) { v.wt = 4 + Math.random() * 5; v.dip = Math.random() < 0.45 ? 4 + Math.random() * 6 : 0; if (Math.random() < 0.2) v.sd = -v.sd; }
+  const wacht = ped && ped.swim && (d < 13 || v.wacht > 0); v.wd = md > 2 ? clamp(md + (wacht ? 0 : Math.sin(v.t + v.wt * 0.7) * 3), 2.5, v.T.diep || 40) : wacht ? 0 : v.dip;
+  if (wacht) { max = d > 7 && !(v.wacht > 0) ? 2.5 : 0; tx = m.x; tz = m.z; } else { const R = v.wr + v.T.r * 2, a = Math.atan2(v.x - m.x, v.z - m.z) + v.sd * 0.75; tx = m.x + Math.sin(a) * R + (m.vx || 0) * 0.5; tz = m.z + Math.cos(a) * R + (m.vz || 0) * 0.5; max = d > R + 45 ? v.T.max * 0.72 : d > R + 14 ? 19 : v.dip || md > 2 ? 13 : 10; }
+  const x = v.x + Math.sin(v.a) * 12, z = v.z + Math.cos(v.a) * 12; let st = clamp(angDiff(v.a, Math.atan2(tx - v.x, tz - v.z)) * 1.6, -1, 1); if (gh(x, z) > -6) { st = gh(v.x + Math.sin(v.a + 0.9) * 12, v.z + Math.cos(v.a + 0.9) * 12) < gh(v.x + Math.sin(v.a - 0.9) * 12, v.z + Math.cos(v.a - 0.9) * 12) ? 1 : -1; max = Math.min(max, 9); v.wd = Math.min(v.wd, 2); }
+  v.steerS += (st - v.steerS) * Math.min(1, dt * 3); moveSurface(v, v.steerS * (max > 14 ? 0.8 : 0.6), max, dt);
 }
 // ---------- animals that eat people: on foot you are food, until you sit on their back
 // [how far they notice you, speed, health one bite costs, seconds between bites, how far from home they go]
@@ -7803,9 +7952,9 @@ function hunt(v, dt) {
   const E = EAT[v.type]; if (!E) return false; v.biteT = (v.biteT || 0) - dt; v.calm = (v.calm || 0) - dt; if (v.bx === undefined) return false;
   if (v.bored > 0) { v.bored -= dt; v.hunting = false; return false; }
   const p = prey(v, v.hunting ? E[0] * 1.5 : E[0]), far = Math.hypot(v.x - v.bx, v.z - v.bz) > E[4];
-  if (!p || far || (v.kind === 'boat' ? !p.swim : p.swim && !v.T.amph)) { if (v.hunting && far) v.bored = 7; v.hunting = false; return false; }
+  if (!p || far || (v.T.duik ? !p.swim : p.swim && !v.T.amph)) { if (v.hunting && far) v.bored = 7; v.hunting = false; return false; }
   const gap = boxGap(v, p.x, p.z), q = angDiff(v.a, Math.atan2(p.x - v.x, p.z - v.z));
-  if (!v.hunting) { v.hunting = true; v.hd = gap; v.ht = 0; v.biteT = Math.max(v.biteT, 0.5); SND.sfx(v.type === 'trex' ? 'brulgroot' : v.kind === 'boat' ? 'diep' : 'brul', { x: v.x, z: v.z }); if (!hunt.told) { hunt.told = true; flash('Pas op: ' + EATN[v.type] + ' heeft honger! Ren weg of spring op zijn rug (E)', 3000); } }
+  if (!v.hunting) { v.hunting = true; v.hd = gap; v.ht = 0; v.biteT = Math.max(v.biteT, 0.5); SND.sfx(v.type === 'trex' ? 'brulgroot' : v.T.duik ? 'diep' : 'brul', { x: v.x, z: v.z }); if (!hunt.told) { hunt.told = true; flash('Pas op: ' + EATN[v.type] + ' heeft honger! Ren weg of spring op zijn rug (E)', 3000); } }
   collide.s = null; const sx = p.x - v.x, sz = p.z - v.z;
   if (v.omT > 0) {   // on its way around something
     v.omT -= dt; const w = angDiff(v.a, Math.atan2(v.omx - v.x, v.omz - v.z)); moveSurface(v, clamp(w * 3, -1, 1), Math.abs(w) > 0.9 ? v.T.pivot ? 0.5 : 4 : E[1], dt); if (Math.hypot(v.omx - v.x, v.omz - v.z) < 1.5) v.omT = 0;
@@ -7965,14 +8114,21 @@ function extraFrame(c, dt, T2) {
 // the giant seahorse rocks on the waves, or hangs in the water when it dives. returns [pitch, roll]
 const zeeRoom = v => { let h = gh(v.x, v.z); if (v.type === 'sub') { const s = Math.sin(v.a) * 6, c = Math.cos(v.a) * 6; h = Math.max(h, gh(v.x + s, v.z + c) - 1, gh(v.x - s, v.z - c) - 1); } return WATER - 5 - h; };   // how deep it can go here: the long submarine also looks at its nose and tail
 const subPeri = v => v.type === 'sub' && !((v.depth || 0) > 6.5), subKan = v => v.type === 'sub' && v.diveT > 0 && v.diveT < 5 && zeeRoom(v) > 8;   // still at the depth of the periscope; can it go deeper?
+function splash(c, n) { burst(c.x + Math.sin(c.a) * 1.5, WATER + 0.3, c.z + Math.cos(c.a) * 1.5, n, ['#ffffff', '#dff6ff'], 9 + c.T.r * 1.5, 0.9, 0.9, 'smoke'); const m = me(); if (m && Math.hypot(c.x - m.x, c.z - m.z) < 70) SND.sfx('onder', { x: c.x, z: c.z }); }
 function zeeFrame(c, dt, T2) {
   const dp = c.dep = c.depth || 0, sp = Math.abs(c.speed), q = sp / c.T.max, up = dp < 0.5, vy = (dp - (c.dp0 ?? dp)) / Math.max(dt, 1e-3); c.under = dp > 1.1; c.dp0 = dp; c.dv = (c.dv || 0) + (clamp(vy * 0.07, -0.5, 0.5) - (c.dv || 0)) * Math.min(1, dt * 4);
   c.g.position.y = c.y + Math.sin(T2 * (up ? 2.1 : 1.3) + c.t) * (up ? 0.16 : 0.22) + (up ? Math.abs(Math.sin(T2 * 4.4)) * q * 0.35 : 0);
-  if (up && sp > 6) for (let n = dt * (14 + 46 * q) + Math.random(); n >= 1; n--) { const s = Math.random() < 0.5 ? -1 : 1, si = Math.sin(c.a), co = Math.cos(c.a); fx.add({ kind: 'spray', x: c.x + co * s * 1.1 + si * 0.8, y: WATER + 0.2, z: c.z - si * s * 1.1 + co * 0.8, vx: co * s * (3 + Math.random() * 5) + c.vx * 0.3, vy: 2 + Math.random() * 4 * q, vz: -si * s * (3 + Math.random() * 5) + c.vz * 0.3, s0: 0.5, s1: 1.5, life: 0.6, c: '#ffffff', g: 8, floor: WATER + 0.1 }); }
+  if (c.vl) { c.vp = (c.vp || 0) + dt * (1.5 + q * 4.2); for (const [o, s, p, a] of c.vl) { const f = Math.sin(c.vp + p); o.rotation.z = s * f * a * (0.55 + q * 0.45); o.rotation.x = Math.cos(c.vp + p) * 0.16 * (0.4 + q); } }
+  if (c.nek) { c.nek.rotation.y += (c.steerS * 0.35 + Math.sin(T2 * 0.7 + c.t) * 0.06 - c.nek.rotation.y) * Math.min(1, dt * 4); c.nek.rotation.x += ((up ? 0 : 0.34) + q * 0.12 + Math.sin(T2 * 1.3 + c.t) * 0.03 - c.nek.rotation.x) * Math.min(1, dt * 3); }
+  let sp1 = 0; if (c.T.spring) {   // comes up fast: a jump out of the water
+    if (dp > 3) c.diepw = 1; else if (dp < 0.7 && c.diepw) { c.diepw = 0; if (sp > 13) { c.spr = 1; splash(c, 14); } }
+    if (c.spr > 0) { const o = c.spr; c.spr -= dt * 1.05; const u = 1 - Math.max(0, c.spr); c.g.position.y += 4 * u * (1 - u) * (2.6 + q * 2.4); sp1 = -Math.cos(u * Math.PI) * 0.62; if (o > 0 && c.spr <= 0) splash(c, 18); }
+  }
+  if (up && sp > 6 && !(c.spr > 0.1 && c.spr < 0.9)) for (let n = dt * (14 + 46 * q) + Math.random(), bw = c.T.W * 0.4; n >= 1; n--) { const s = Math.random() < 0.5 ? -1 : 1, si = Math.sin(c.a), co = Math.cos(c.a); fx.add({ kind: 'spray', x: c.x + co * s * bw + si * 0.8, y: WATER + 0.2, z: c.z - si * s * bw + co * 0.8, vx: co * s * (3 + Math.random() * 5) + c.vx * 0.3, vy: 2 + Math.random() * 4 * q, vz: -si * s * (3 + Math.random() * 5) + c.vz * 0.3, s0: 0.5, s1: 1.5, life: 0.6, c: '#ffffff', g: 8, floor: WATER + 0.1 }); }
   if (dp > 0.5 && UW.k > 0.05 && Math.random() < dt * (3 + q * 12)) bubble(c.x + rn(1.8), c.g.position.y + Math.random() * 3, c.z + rn(1.8), 0.08 + Math.random() * 0.18);
-  return [c.dv - q * 0.09, -c.steerS * (0.1 + 0.16 * q)];
+  return [c.dv - q * (c.type === 'zeepaard' ? 0.09 : 0.05) + sp1, -c.steerS * (0.1 + 0.16 * q)];
 }
-function surfY(v) { if (v.ry !== undefined) return v.ry; if (v.phase) return Math.max(groundY(v.x, v.z), WATER + 0.3) + 0.35; if (v.T.amph && gh(v.x, v.z) < WATER - 0.8 && !onDeck(v.x, v.z)) return WATER - 1.3; return v.kind === 'boat' ? WATER : v.kind === 'sub' ? WATER - 0.4 - (v.depth || 0) : v.kind === 'hover' ? Math.max(groundY(v.x, v.z), WATER) + 0.6 : groundY(v.x, v.z); }
+function surfY(v) { if (v.ry !== undefined) return v.ry; if (v.phase) return Math.max(groundY(v.x, v.z), WATER + 0.3) + 0.35; if (v.T.amph && gh(v.x, v.z) < WATER - 0.8 && !onDeck(v.x, v.z)) return WATER - 1.3; return v.kind === 'boat' ? WATER : v.kind === 'sub' ? WATER - (v.T.duik && v.type !== 'zeepaard' ? 0.05 : 0.4) - (v.depth || 0) : v.kind === 'hover' ? Math.max(groundY(v.x, v.z), WATER) + 0.6 : groundY(v.x, v.z); }
 function place(v, x, z, a) { v.x = x; v.z = z; v.a = a; v.y = surfY(v); return v; }
 
 function drive(o, steer, max, dt, turnMul = 1) {
@@ -7998,7 +8154,7 @@ function moveSurface(v, steer, max, dt) {
   drive(v, steer, max, dt);
   let bad = false;
   if (v.kind === 'boat') bad = gh(v.x, v.z) > -1.6;
-  else if (v.type === 'zeepaard') bad = gh(v.x, v.z) > -3.2;
+  else if (v.T.duik) bad = gh(v.x, v.z) > (v.type === 'zeepaard' ? -3.2 : v.T.r > 3 ? -2.4 : -1.6);
   else if (v.kind === 'sub') bad = gh(v.x, v.z) > -2.6 || (v.depth > 1 && gh(v.x, v.z) > -5.5);
   else if (v.T.animal) bad = !v.T.amph && !v.phase && groundY(v.x, v.z) < WATER - 0.9;
   else if (isGround(v.kind)) { if (!v.phase && groundY(v.x, v.z) < WATER - 0.9 && !(v.sinking >= 0)) { v.sinking = 0; v.coast = false; return 0; } }
@@ -8086,7 +8242,7 @@ function soundFrame(dt) {
   if (v) {
     if (v.type === 'mech') { if (v.fly) eng = 'raket'; else gait = 'mech'; }
     else if (v.dragon) { gait = v.air ? 'vleugel' : 'stap'; mv = v.air ? 9 : sp; }
-    else if (v.T.animal || v.type === 'trex' || v.type === 'yeti' || v.type === 'paard') gait = v.kind === 'boat' || isWaterAt(v.x, v.z) ? 'zwem' : ['trex', 'yeti', 'olifant', 'nijlpaard', 'neushoorn'].includes(v.type) ? 'stap' : v.type === 'vos' ? 'voet' : 'hoef';
+    else if (v.T.animal || v.type === 'trex' || v.type === 'yeti' || v.type === 'paard') gait = v.T.duik || isWaterAt(v.x, v.z) ? 'zwem' : ['trex', 'yeti', 'olifant', 'nijlpaard', 'neushoorn'].includes(v.type) ? 'stap' : v.type === 'vos' ? 'voet' : 'hoef';
     else if (v.kind === 'rocket') eng = v.ph === 'pad' || v.ph === 'count' ? null : 'raket';
     else eng = MOTOR[v.type] || { car: 'auto', tank: 'tank', heli: 'heli', plane: 'prop', boat: 'boot', sub: 'sub', hover: 'zweef' }[v.kind] || 'auto';
   } else if (m.fly && SUP.id === 'jetpack') eng = 'raket'; else if (!m.air && !m.ride) gait = m.under ? null : m.swim ? 'zwem' : 'voet';
@@ -8151,6 +8307,11 @@ const SPOTS = [
   { b: 'zoo', t: 'kangoeroe', x: -770, z: 772, a: 2.5 }, { b: 'zoo', t: 'kangoeroe', x: -780, z: 790, a: 0.5 },
   { b: 'zoo', t: 'dolfijn', x: -700, z: 1060, a: Math.PI }, { b: 'zoo', t: 'dolfijn', x: -712, z: 1075, a: Math.PI }, { b: 'zoo', t: 'walvis', x: -640, z: 1100, a: 2.6 },
   { b: 'zoo', t: 'zeeschildpad', x: -780, z: 1060, a: 3.5 }, { b: 'zoo', t: 'haai', x: -690, z: 1120, a: 2.8 }, { b: 'zoo', t: 'orka', x: -820, z: 1100, a: 3.4 },
+  { b: 'zoo', t: 'zeeleeuw', x: -755, z: 1075, a: 3.1 }, { b: 'zoo', t: 'zeeleeuw', x: -745, z: 1088, a: 2.6 }, { b: 'zoo', t: 'rog', x: -665, z: 1085, a: 2.9 }, { b: 'zoo', t: 'narwal', x: -800, z: 1125, a: 3.2 },
+  { b: 'city', t: 'dolfijn', x: 205, z: 432, a: 0.6 }, { b: 'desert', t: 'zeeschildpad', x: 835, z: -385, a: 3 }, { b: 'race', t: 'zeeleeuw', x: 60, z: 150, a: 1 }, { b: 'mount', t: 'narwal', x: -40, z: -1100, a: 3 },
+  { b: 'snow', t: 'narwal', x: 40, z: 150, a: 0.5 }, { b: 'snow', t: 'zeeleeuw', x: -50, z: 140, a: 0.2 }, { b: 'snow', t: 'orka', x: 90, z: -150, a: 2 },
+  { b: 'jungle', t: 'langnek', x: 60, z: 150, a: 0.4 }, { b: 'volcano', t: 'langnek', x: -90, z: 150, a: 0.2 }, { b: 'pirate', t: 'haai', x: 120, z: 90, a: 1 }, { b: 'pirate', t: 'rog', x: -110, z: 100, a: 5 },
+  { b: 'atlantis', t: 'rog', x: 60, z: 130, a: 0.4 }, { b: 'atlantis', t: 'zeeschildpad', x: -70, z: 120, a: 5.8 }, { b: 'japan', t: 'walvis', x: 80, z: 150, a: 0.5 }, { b: 'japan', t: 'dolfijn', x: -80, z: 130, a: 5.6 }, { b: 'snoep', t: 'dolfijn', x: 70, z: 130, a: 0.5 }, { b: 'farm', t: 'zeeleeuw', x: 80, z: 120, a: 0.6 }, { b: 'ghost', t: 'rog', x: 80, z: 110, a: 0.7 }, { b: 'tropic', t: 'rog', x: 905, z: 590, a: 0.6 },
   { b: 'tropic', t: 'dolfijn', x: 860, z: 560, a: 0.4 }, { b: 'tropic', t: 'zeeschildpad', x: 760, z: 545, a: 2 },
   { b: 'zoo', t: 'heli', x: -650, z: 830, a: 0, c: '#2a9d8f' }, { b: 'zoo', t: 'speedboat', x: -725, z: 1080, a: Math.PI, c: '#6ab04c' },
   { b: 'tropic', t: 'jetski', x: 784, z: 528, a: Math.PI, c: '#ff6fb5' }, { b: 'tropic', t: 'jetski', x: 816, z: 528, a: Math.PI, c: '#2a9d8f' }, { b: 'tropic', t: 'speedboat', x: 830, z: 505, a: Math.PI, c: '#ffd23f' },
@@ -8524,7 +8685,7 @@ function bumpCars(a, b, dt) {
   if (o <= 0) return;
   const rel = Math.max(0, (a.vx - b.vx) * nx + (a.vz - b.vz) * nz);   // how fast they come together
   const cr = A.crush && Math.abs(a.speed) > 4 ? a : B.crush && Math.abs(b.speed) > 4 ? b : null, vic = cr === a ? b : a;
-  if (cr && cr.role !== 'cop' && !vic.T.crush && vic.role !== 'me' && vic.role !== 'remote' && vic.kind !== 'tank' && vic.kind !== 'heli' && vic.kind !== 'plane') { damageV(vic, 999); if (vic.role === 'traffic') crime(3); return; }
+  if (cr && cr.role !== 'cop' && !(cr.wild && cr !== pc) && !vic.T.crush && vic.role !== 'me' && vic.role !== 'remote' && vic.kind !== 'tank' && vic.kind !== 'heli' && vic.kind !== 'plane') { damageV(vic, 999); if (vic.role === 'traffic') crime(3); return; }
   const im = v => v.role === 'remote' ? 0 : 1 / (v.T.mass * (v === pc ? 2.2 : 1)), ia = im(a), ib = im(b), sum = ia + ib || 1;
   const push = Math.min(o, rel * dt * 1.5 + 0.25 + o * 0.3);
   a.x -= nx * push * ia / sum; a.z -= nz * push * ia / sum; b.x += nx * push * ib / sum; b.z += nz * push * ib / sum;
@@ -8563,7 +8724,7 @@ function bumpCars(a, b, dt) {
   if (rel > 12 && mine && mine.role === 'traffic') crime(2);
 }
 const reachable = () => ped ? !ped.swim && !ped.air && realm !== 'space' : pc && pc.ry === undefined && (isGround(pc.kind) || (pc.kind === 'rocket' && pc.ph === 'pad') || (pc.kind === 'plane' && !pc.air) || (pc.kind === 'hover' && !isWaterAt(pc.x, pc.z)) || (pc.kind === 'heli' && !pc.air));
-const hidden = () => PU.ghost > 0 || DEC.length > 0 || (ped && ped.dep > 1.5) || (pc && pc.kind === 'sub' && pc.depth > (pc.type === 'zeepaard' ? 4 : 1.5)) || (pc && pc.type === 'spook');
+const hidden = () => PU.ghost > 0 || DEC.length > 0 || (ped && ped.dep > 1.5) || (pc && pc.kind === 'sub' && pc.depth > (pc.T.duik ? 4 : 1.5)) || (pc && pc.type === 'spook');
 const isCop = c => c.role === 'cop' || c.role === 'copheli' || c.role === 'copboat' || c.role === 'copjet';
 function cityWaypoint(c, tx, tz) {
   const nx = clamp(kOf(c.x), KMIN, KMAX) * PER + 6, nz = clamp(kOf(c.z), KMIN, KMAX) * PER + 6;
@@ -8723,7 +8884,7 @@ const EYE = {
   sport: [0.36, 1.95, 0], sedan: [0.4, 2.3, 0.1], van: [0.45, 2.75, 0.75], pickup: [0.42, 2.6, 0.45], jeep: [0.42, 2.32, -0.12, 0, 0.26], police: [0.4, 2.3, 0.1], armyjeep: [0.42, 2.32, -0.12, 0, 0.26], f1: [0, 1.75, -0.35], motor: [0, 2.6, -0.95, 0.1], bus: [0.6, 2.55, 4.45], monster: [0.4, 3.9, 0.1], tank: [0, 4.0, 0.4, 0.04],
   jetski: [0, 2.5, -0.75, 0.14], laserbike: [0, 2.7, -0.6, 0.08], boat: [0, 4, 0.35, 0.1], copboat: [0, 2.75, 0.75, 0.05], sub: [0, 4.7, -0.6, 0.16], heli: [0, 2.7, 1.3, 0.04], copheli: [0, 2.7, 1.3, 0.04], armyheli: [0, 2.7, 1.3, 0.04], mech: [0, 7.1, 1.9, 0.08], piraat: [0, 5.4, 5.6, 0.03], giraf: [0, 9.3, -0.4, 0.08], struisvogel: [0, 6.0, -0.7, 0.08], kangoeroe: [0, 5.4, -1.3, 0.1], yeti: [0, 8.0, -1.2, 0.08],
   olifant: [0, 6.9, -1.0, 0.08], neushoorn: [0, 5.0, -0.8, 0.1], leeuw: [0, 4.5, -0.9, 0.08], tijger: [0, 4.3, -0.9, 0.08], zebra: [0, 5.2, -0.7, 0.08], paard: [0, 5.2, -0.7, 0.08], nijlpaard: [0, 4.5, -1.0, 0.1], ijsbeer: [0, 4.3, -0.9, 0.08], spook: [0.4, 2.45, 0.1], trex: [0, 8.6, -0.3, 0.08],
-  zeepaard: [0, 5.35, -1.0, 0.1], snoepauto: [0.42, 2.45, 0.1], vos: [0, 4.95, -0.75, 0.08], loco: [0.9, 4.24, -2.6], eenhoorn: [0, 5.35, -0.8, 0.08], bezem: [0, 3.9, -0.25, 0.1], dolfijn: [0, 2.1, -1.3, 0.16], haai: [0, 2.9, -1.9, 0.16], orka: [0, 4.0, -2.2, 0.14], walvis: [0, 4.0, -1.2, 0.1], zeeschildpad: [0, 2.3, -1.1, 0.12], pufo: [0, 4, 1.2, 0.06],
+  zeepaard: [0, 5.35, -1.0, 0.1], snoepauto: [0.42, 2.45, 0.1], vos: [0, 4.95, -0.75, 0.08], loco: [0.9, 4.24, -2.6], eenhoorn: [0, 5.35, -0.8, 0.08], bezem: [0, 3.9, -0.25, 0.1], dolfijn: [0, 2.1, -1.3, 0.16], haai: [0, 2.9, -1.9, 0.16], orka: [0, 4.0, -2.2, 0.14], narwal: [0, 3.0, -1.7, 0.15], rog: [0, 2.7, -1.2, 0.15], zeeleeuw: [0, 3.05, -1.35, 0.14], langnek: [0, 4.35, -1.5, 0.1], walvis: [0, 4.0, -1.2, 0.1], zeeschildpad: [0, 2.3, -1.1, 0.12], pufo: [0, 4, 1.2, 0.06],
 };
 EYE.jet = [0, 3.52, 2];
 Object.assign(EYE, PITS.OOG);
@@ -8767,7 +8928,7 @@ function fpSky(dt) {
   const U = SKYD.userData.u, f = scene.fog, p = cam3.position, m = me(); SKYD.position.copy(p); U.uW.value += dt; let top = '#000000', hor = '#000000', near = 1e6, far = 2e6, cl = 0, st = 0;
   if (realm === 'earth') {
     const h = Math.max(0, p.y - Math.max(groundY(p.x, p.z), WATER) - 4);
-    if (p.y < WATER) { const k = clamp((WATER - p.y) / 17, 0, 1), q = clamp((WATER - p.y - 16) / 24, 0, 1); top = SEAC.set('#1583a8').lerp(SEAC2.set('#0a4c6e'), k).lerp(SEAC2.set('#05202f'), q).getStyle(); hor = SEAC.set('#0f6a8c').lerp(SEAC2.set('#083f5e'), k).lerp(SEAC2.set('#03141f'), q).getStyle(); near = 2; far = (TOUCH ? 60 : 74) - q * 16; const e = clamp((WATER - p.y - 44) / 30, 0, 1); if (e > 0) { top = SEAC.set(top).lerp(SEAC2.set('#010b14'), e * 0.75).getStyle(); hor = SEAC.set(hor).lerp(SEAC2.set('#021420'), e * 0.75).getStyle(); } }
+    if (p.y < WATER) { const k = clamp((WATER - p.y) / 17, 0, 1), q = clamp((WATER - p.y - 16) / 24, 0, 1); top = SEAC.set('#1583a8').lerp(SEAC2.set('#0a4c6e'), k).lerp(SEAC2.set('#05202f'), q).getStyle(); hor = SEAC.set('#0f6a8c').lerp(SEAC2.set('#083f5e'), k).lerp(SEAC2.set('#03141f'), q).getStyle(); near = 2; far = (TOUCH ? 60 : 74) - q * 16 + (inKuil(p, 1.1) ? 62 * clamp((WATER - p.y - 26) / 30, 0, 1) : 0); const e = clamp((WATER - p.y - 44) / 30, 0, 1); if (e > 0) { top = SEAC.set(top).lerp(SEAC2.set('#010b14'), e * 0.75).getStyle(); hor = SEAC.set(hor).lerp(SEAC2.set('#021420'), e * 0.75).getStyle(); } }
     else { [top, hor] = SKYC[TH.th] || SKYC.summer; near = 60 + h * 1.2; far = FP.cell * 1.27 + Math.min(330, h * 7) + (isWaterAt(m.x, m.z) && h < 6 ? 150 : 0); cl = 1; }
   } else if (inBad() && p.y < wLevel()) { top = hor = '#1f93ba'; near = 1; far = 44; }
   else if (HOUSE) { const L = HOUSE.R.light; hor = L.bg; top = HOUSE.R.lucht && !HOUSE.R.neon ? SEAC.set(L.bg).multiplyScalar(0.72).getStyle() : L.bg; }
@@ -8841,6 +9002,15 @@ function jetScreens() {
   // right: engine and missiles
   txt('MOTOR', 640, 24); const th = clamp(Math.abs(pc.speed) / pc.T.max, 0, 1); for (const [x, k] of [[556, 0], [604, 1]]) { c.strokeRect(x, 46, 30, 120); const q = 114 * clamp(th + Math.sin(t0 * 7 + k * 2) * 0.012, 0, 1); c.fillRect(x + 3, 163 - q, 24, q); } txt(Math.round(th * 100) + '%', 595, 184, 'center', 18);
   for (let k = 0; k < 4; k++) { const x = 668 + k * 20; c.globalAlpha = k === 0 && fireT > 0 ? 0.25 : 1; c.beginPath(); c.moveTo(x, 58); c.lineTo(x + 5, 72); c.lineTo(x + 5, 128); c.lineTo(x + 10, 140); c.lineTo(x - 10, 140); c.lineTo(x - 5, 128); c.lineTo(x - 5, 72); c.closePath(); c.fill(); } c.globalAlpha = 1; txt('RAKET', 698, 164, 'center', 16); txt(fireT > 0 ? 'LADEN' : 'KLAAR', 698, 184, 'center', 16); bar(540, 218, 200, 18, 1 - clamp(fireT / FIRECD.missile, 0, 1)); JP.D.needsUpdate = true;
+}
+// ---------- mirrors: a second, small picture that looks back from your rear bumper
+const MIR = { rt: new THREE.WebGLRenderTarget(TOUCH ? 576 : 768, TOUCH ? 192 : 256, { minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, generateMipmaps: false }), cam: new THREE.PerspectiveCamera(29.5, 3, 0.25, 200), t: 0, n: 0 };
+MIR.rt.texture.encoding = THREE.sRGBEncoding; PITS.spiegel(MIR.rt.texture);
+function mirrorFrame(dt) {
+  const p = PT.p; if (!FP.on || !p || !p.echt || !pc || pc.dead || !p.g.visible || CAM !== cam3) { MIR.t = 0; return false; }
+  PITS.hoek(p, cam3.aspect, FP.fov); if ((MIR.t -= dt) > 0 || Math.abs(FP.off) > 1.9) return false; MIR.t = Q.ms > 48 ? 0.34 : Q.ms > 33 ? 0.16 : TOUCH ? 0.085 : 0.045;   // a slow device looks back less often
+  const c = MIR.cam, g = pc.g, E = eyeOf(pc), l = pc.T.L / 2 - 0.1, s = Math.sin(pc.a), k = Math.cos(pc.a), far = Math.min(TOUCH ? 130 : 190, scene.fog.far + 12); c.position.set(pc.x - s * l, g.position.y + Math.min(E[1] * 0.9, 3.4), pc.z - k * l); c.rotation.set(-0.06 + g.rotation.x, pc.a, g.rotation.z * 0.5, 'YXZ'); if (Math.abs(c.far - far) > 8) { c.far = far; c.updateProjectionMatrix(); }
+  const sh = renderer.shadowMap, sky = SKYD.scale.x; p.g.visible = false; sh.autoUpdate = false; SKYD.scale.setScalar(far * 0.6); SKYD.position.copy(c.position); renderer.setRenderTarget(MIR.rt); renderer.render(scene, c); renderer.setRenderTarget(null); sh.autoUpdate = true; p.g.visible = true; SKYD.scale.setScalar(sky); SKYD.position.copy(cam3.position); MIR.n++; return true;
 }
 // ---------- the inside of your vehicle (pit.js): dashboard, wheel, screens and dangling things, all moving along
 const GUNN = { shell: 'GRANAAT', missile: 'RAKET', laser: 'LASER', fireball: 'VUUR', acid: 'GIF' }, FMS = { stad: ['Stad FM', '98.4'], zand: ['Radio Oase', '101.7'], spook: ['Griezel FM', '66.6'], ridder: ['Ridder Radio', '94.2'], piraat: ['Piratenzender', '89.9'], winter: ['Sneeuw FM', '95.1'], ruimte: ['Ruimte FM', '3000'], zon: ['Zomer FM', '100.7'], japan: ['Radio Sakura', '88.8'], west: ['Cowboy FM', '97.3'], snoep: ['Zoete Golf', '102.2'], sprook: ['Radio Elfje', '93.7'], atlantis: ['Diepzee FM', '104.9'], jacht: ['Politieradio', '112.0'] };
@@ -8998,6 +9168,7 @@ function updateVehicleIdle(v, dt) {
   else if (v.kind === 'heli') controlHeli(v, { m: 0 }, dt, false);
   else if (v.kind === 'plane') controlPlane(v, { m: 0 }, dt, false);
   else if (v.coast) coastStep(v, dt);
+  else if (v.wild && !mpOn()) wildSwim(v, dt);
   else if (v.T.animal) { if (!hunt(v, dt)) animalWander(v, dt); }
   else moveSurface(v, 0, 0, dt);
 }
@@ -9185,11 +9356,11 @@ function playerFire() {
 function toggleDive() {
   if (ped) return pedDive();
   if (!pc || pc.kind !== 'sub' || state !== 'play' || paused) return;
-  if (pc.type === 'zeepaard') {
-    if (pc.diveT > 0) { pc.diveT = 0; flash('Naar boven', 900); SND.sfx('lucht'); return; } if (pc.uitT) { flash('Je zeepaard is nog moe, wacht even', 1300); return; } if (zeeRoom(pc) < 3.4) { flash('Hier is het te ondiep om te duiken', 1400); return; }
-    pc.diveT = FP.on ? 7 : 11; SND.sfx('onder'); burst(pc.x, WATER, pc.z, 18, ['#ffffff', '#dff6ff'], 10, 0.8, 0.9, 'smoke'); flash(pc.told ? 'Duiken!' : FP.on ? 'Duiken! Kijk omhoog of omlaag om te stijgen of te dalen' : 'Duiken! Op een zeepaard kun je onder water ademen', 2400); pc.told = true; return;
+  if (pc.T.duik) {
+    if (pc.diveT > 0) { pc.diveT = 0; flash('Naar boven', 900); SND.sfx('lucht'); return; } if (pc.uitT) { flash('Je ' + pc.T.name.toLowerCase() + ' is nog moe, wacht even', 1300); return; } if (zeeRoom(pc) < 3.4) { flash('Hier is het te ondiep om te duiken', 1400); return; }
+    pc.diveT = FP.on ? 7 : 11; SND.sfx('onder'); burst(pc.x, WATER, pc.z, 18, ['#ffffff', '#dff6ff'], 10, 0.8, 0.9, 'smoke'); flash(pc.told ? 'Duiken!' : FP.on ? 'Duiken! Kijk omhoog of omlaag om te stijgen of te dalen' : 'Duiken! Op een dier kun je onder water ademen', 2400); pc.told = true; return;
   }
-  if (subKan(pc)) { pc.diveT = FP.on ? 12 : 90; SND.sfx('duik'); flash(FP.on ? 'Dieper! Kijk omhoog of omlaag om te stijgen of te dalen' : 'Dieper! Nog een keer (Q) en je gaat naar boven', 2200); return; }
+  if (subKan(pc)) { pc.diveT = FP.on ? 12 : 150; SND.sfx('duik'); flash(FP.on ? 'Dieper! Kijk omhoog of omlaag om te stijgen of te dalen' : 'Dieper! Nog een keer (Q) en je gaat naar boven', 2200); return; }
   if (pc.diveT > 0) { pc.diveT = 0; flash('Bovenkomen'); SND.sfx('boven'); return; }
   if (gh(pc.x, pc.z) > -6) { flash('Te ondiep om te duiken'); return; }
   pc.diveT = 4.5; flash(FP.on ? 'Duiken! Je kijkt door de periscoop' : zeeRoom(pc) > 8 ? 'Duiken! Nog een keer (Q) en je gaat dieper' : 'Duiken! Aan de periscoop zie je waar je bent', 2200); SND.sfx('duik');
@@ -9204,14 +9375,14 @@ function nearCar() {
   if (!ped) return null; let b = null, bd = 7.5;
   for (const c of cars) {
     if (c.role === 'me' || c.role === 'remote' || isCop(c) || c.role === 'drop' || c.dead || c.air || c.sinking >= 0) continue;
-    const d = c.dragon ? dist(c, ped) - c.T.r - 3 : boxGap(c, ped.x, ped.z) + 1.8; if (d < bd && Math.abs(c.y - ped.y) < 4) { b = c; bd = d; }
+    const d = c.dragon ? dist(c, ped) - c.T.r - 3 : boxGap(c, ped.x, ped.z) + 1.8; if (d < bd && Math.abs(c.y - ped.y) < (c.T.duik && ped.swim ? FP.on ? 7 : 40 : 4)) { b = c; bd = d; }
   }
   return b;
 }
 function action() {
   if (state !== 'play' || paused) return;
   if (pc) {
-    if (pc.kind === 'sub' && pc.depth > 0.3) { flash('Kom eerst boven (Q)'); return; }
+    if (pc.kind === 'sub' && pc.depth > 0.3 && !(pc.T.duik && pc.depth > 2)) { flash('Kom eerst boven (Q)'); return; }
     if (pc.ry !== undefined && pc.ry > groundY(pc.x, pc.z) + 1.5) { flash('Nog even! De regenboog brengt je naar de grond', 1400); return; }
     if (pc.kind === 'rocket') {
       if (pc.ph === 'lift' || pc.ph === 'land') { flash('Wacht tot de raket stilstaat!', 1200); return; }
@@ -9238,6 +9409,7 @@ function action() {
       movePed(ped, 0, 0, 0, 0.016);
       v.coast = Math.abs(v.speed) > 1; v.ct = 0;   // the vehicle rolls / sails on for a few seconds
     }
+    if (v.T.duik) { const d = v.depth || 0; v.diveT = 0; v.wacht = 25; v.wd = d > 2 ? d : 0; v.speed *= 0.2; v.vx *= 0.2; v.vz *= 0.2; v.coast = false; if (d > 2 && isWaterAt(ped.x, ped.z)) { ped.dep = Math.min(d, Math.max(0, diveRoom(ped))); ped.dive = true; ped.goal = FP.on ? ped.dep : null; stam = Math.max(stam, 80); movePed(ped, 0, 0, 0, 0.016); } }   // off its back under water: you swim on, it waits for you
     if (v.T.animal || v.dragon) { v.calm = v.dragon ? 9 : 7; v.bx = v.x; v.bz = v.z; v.wt = 0; v.hunting = false; v.mt = 6; v.ft = 0; v.md = 'rust'; }
     v.role = 'parked'; pc = null; SND.sfx(v.T.animal || v.rug ? 'land' : 'deur');
   } else {
@@ -9254,7 +9426,7 @@ function action() {
     const seen = cars.some(k => isCop(k) && dist(k, ped) < 60) || officers.some(o => dist(o, ped) < 40);
     if (!seen && stars > 0 && c.role !== 'traffic') { heat = dropHeat(); flash('Ongezien gewisseld! −1 ★'); }
     else flash(c.T.name);
-    scene.remove(ped.g); ped = null; c.role = 'me'; c.steerS = 0; c.landing = false; c.coast = false; c.abandoned = false; pc = c;
+    scene.remove(ped.g); ped = null; c.role = 'me'; c.steerS = 0; c.landing = false; c.coast = false; c.abandoned = false; pc = c; if (c.T.duik) { c.diveT = c.depth > 2 ? Math.max(4, c.depth) : 0; if (!c.told) setTimeout(() => { if (pc === c && !c.told && state === 'play' && !c.uitT) flash('Tik op Duiken (Q): je ' + c.T.name.toLowerCase() + ' neemt je mee onder water', 2600); }, 1500); }
     if (c.kind === 'hover' && !c.found) { c.found = true; flash('Geheim voertuig: X-1 Zweefwagen! Rijdt over land én water', 2600); }
     if (c.type === 'mech' && !c.found) { c.found = true; flash('Geheim voertuig: Mech! Schiet lasers (F) en vliegt met zijn jetpack (L)', 2800); }
     if (c.kind === 'rocket') boardRocket(c);
@@ -9579,7 +9751,7 @@ function seaFrame(dt, t) {
   for (const T of UW.T.values()) if (T.k === 'kelp' && T.n) { for (let k = 0; k < T.n; k++) seaPut(T, k, T.it[k], t); for (const m of T.m) m.instanceMatrix.needsUpdate = true; }
   UW.air = false; if (state === 'play') for (const s of UW.spec.values()) seaTake(s, dt, t);
   if (p.under && (UW.br -= dt) <= 0) { UW.br = p.suit ? 2.2 + Math.random() : 1.6 + Math.random() * 1.2; const c = FP.on ? cam3.position : null, x = c ? c.x + F.x * 0.9 : p.x + Math.sin(p.a) * 1.7, y = c ? c.y - 0.5 : p.y + 0.3, z = c ? c.z + F.z * 0.9 : p.z + Math.cos(p.a) * 1.7; for (let k = 0; k < (p.suit ? 9 : 5); k++) bubble(x + rn(0.5), y - Math.random() * 0.5, z + rn(0.5), 0.05 + Math.random() * 0.12); SND.sfx('bel', { v: 0.4 }); }
-  { const q = p === ped && !FP.on ? sm(6, 22, p.dep) * UW.k : 0; if (q && !UW.lp) { const c = document.createElement('canvas'); c.width = c.height = 64; const x = c.getContext('2d'), g = x.createRadialGradient(32, 32, 2, 32, 32, 31); g.addColorStop(0, 'rgba(255,250,220,.9)'); g.addColorStop(0.16, 'rgba(255,244,190,.42)'); g.addColorStop(0.55, 'rgba(150,235,255,.2)'); g.addColorStop(1, 'rgba(120,220,255,0)'); x.fillStyle = g; x.fillRect(0, 0, 64, 64); UW.lp = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), blending: THREE.AdditiveBlending, depthTest: false, depthWrite: false, transparent: true, fog: false })); UW.lp.renderOrder = 9; SEAG.add(UW.lp); } if (UW.lp) { UW.lp.visible = q > 0.01; UW.lp.position.set(p.x + Math.sin(p.a) * 0.8, p.y + 1.2, p.z + Math.cos(p.a) * 0.8); UW.lp.scale.setScalar(13); UW.lp.material.opacity = 0.7 * q; } }   // a lamp, so that you can find yourself in the dark
+  { const q = (p === ped || p.T && p.T.duik) && !FP.on ? sm(p === ped ? 6 : 3, p === ped ? 22 : 14, p.dep) * UW.k : 0; if (q && !UW.lp) { const c = document.createElement('canvas'); c.width = c.height = 64; const x = c.getContext('2d'), g = x.createRadialGradient(32, 32, 2, 32, 32, 31); g.addColorStop(0, 'rgba(255,250,220,.9)'); g.addColorStop(0.16, 'rgba(255,244,190,.42)'); g.addColorStop(0.55, 'rgba(150,235,255,.2)'); g.addColorStop(1, 'rgba(120,220,255,0)'); x.fillStyle = g; x.fillRect(0, 0, 64, 64); UW.lp = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), blending: THREE.AdditiveBlending, depthTest: false, depthWrite: false, transparent: true, fog: false })); UW.lp.renderOrder = 9; SEAG.add(UW.lp); } if (UW.lp) { UW.lp.visible = q > 0.01; UW.lp.position.set(p.x + Math.sin(p.a) * 0.8, p.y + 1.2, p.z + Math.cos(p.a) * 0.8); UW.lp.scale.setScalar(p === ped ? 13 : 17 + p.T.r * 2.5); UW.lp.material.opacity = 0.7 * q; } }   // a lamp, so that you can find yourself in the dark
   bubStep(dt, t); fishStep(dt, t); if ((UW.ht -= dt) <= 0) { UW.ht = 1; seaHint(); }
   if (UWF.visible !== fp) UWF.visible = fp; if (!fp) return;
   if (!UW.sf) { UW.sf = ZEE.surface(); UW.ry = ZEE.rays(); UW.sn = ZEE.snow(); UW.am = [-1, 1].map(s => { const a = new THREE.Group(); a.rotation.order = 'YXZ'; for (const k of [0, 1]) { const q = new THREE.Group(); ART.inst(q, 'duikarm' + s + k, b => ZEE.arm(b, s, !!k)); a.add(q); } return a; }); UW.ag = new THREE.Group(); UW.ag.rotation.order = 'YXZ'; UW.ag.add(...UW.am); UWF.add(UW.sf, UW.ry, UW.sn, UW.ag); UW.ag.traverse(o => { if (o.isMesh) o.castShadow = o.receiveShadow = false; }); }
@@ -9683,19 +9855,21 @@ function step(dt, play) {
     if (v.sinking >= 0) { sinkStep(v, dt); continue; }
     if (v.type === 'mech') mechFuel(v, dt); if (v.rider && v.role !== 'remote') v.rider.visible = v.role === 'me' || v.role === 'traffic';
     if (v.kind === 'heli' || v.kind === 'plane' || v.role === 'remote' || v.fly || (v.ph && v.type === 'pufo') || (v.kind === 'rocket' && v.ph !== 'pad' && v.ph !== 'count')) continue;
-    if (v.type === 'zeepaard') {
-      const pd = v.depth || 0, r = zeeRoom(v); let go = v.diveT || 0; if (go > 0 && FP.on && v === pc && pd > 3) go = v.diveT = clamp(go - Math.sin(FP.pit) * Math.abs(v.speed) * 0.7 * dt, 3.2, 40); else if (go > 0 && !(FP.on && v === pc)) go = clamp(r, 11, 40);
-      if (v === pc && play) { v.moe = clamp((v.moe || 0) + (pd > 1.5 ? dt / 26 : -dt / 13), 0, 1); if (v.moe >= 1 && go > 0) { v.diveT = go = 0; v.uitT = 1; flash('Je zeepaard is moe en moet even naar boven', 2000); SND.sfx('lucht'); } if (v.moe < 0.5) v.uitT = 0; }   // it cannot stay down for ever
+    if (v.T.duik) {
+      const pd = v.depth || 0, r = zeeRoom(v), mine = v === pc, mx = v.T.diep || 40; let go = mine ? v.diveT || 0 : v.role === 'parked' ? v.wd || 0 : v.diveT || 0; if (go > 0 && FP.on && mine && pd > 3) go = v.diveT = clamp(go - Math.sin(FP.pit) * Math.abs(v.speed) * 0.7 * dt, 3.2, mx); else if (go > 0 && mine && !FP.on) go = clamp(r, 11, mx);
+      if (mine && play) { const T0 = v.T.duik, m0 = v.moe || 0; v.moe = clamp(m0 + (pd > 1.5 ? dt / T0 : -dt / T0 * 2), 0, 1); if (go > 0 && m0 < 0.8 && v.moe >= 0.8) flash('Je ' + v.T.name.toLowerCase() + ' wordt moe', 1300); if (v.moe >= 1 && go > 0) { v.diveT = go = 0; v.uitT = 1; flash('Je ' + v.T.name.toLowerCase() + ' is moe en moet even naar boven', 2000); SND.sfx('lucht'); } if (v.moe < 0.5) v.uitT = 0; }   // it cannot stay down for ever
+      else if (!mine) { v.moe = Math.max(0, (v.moe || 0) - dt / v.T.duik * 2); if (v.moe < 0.5) v.uitT = 0; if (v.wacht > 0) { v.wacht -= dt; if (ped && ped.dive && ped.dep > 2 && dist(v, ped) < 60) v.wd = clamp(ped.dep, 2.5, mx); else if (ped && !ped.dive && !v.wild) v.wd = 0; if (v.wacht <= 0 && !v.wild) v.wd = 0; } }
       if (go > 0 && r < 2.6) { v.diveT = go = 0; if (v === pc) flash('Hier is het te ondiep', 1200); } v.depth = Math.min(pd + clamp(Math.min(go, r) - pd, -8 * dt, 7 * dt), Math.max(0, r + 1.2));
     } else if (v.kind === 'sub') {
       const pd = v.depth || 0, r = zeeRoom(v); let go = v.diveT || 0;
-      if (go > 5) { if (r < 5.5) { go = v.diveT = 4.5; if (v === pc && play) flash('Hier is het minder diep', 1200); } else if (FP.on && v === pc) { if (pd > 6.5) go = v.diveT = clamp(go > 80 ? pd : go - Math.sin(FP.pit) * Math.abs(v.speed) * 0.7 * dt, 7, 90); } else if (v === pc) { v.diveT = 90; go = r; } }
-      const w = go > 5 || pd > 5 ? 6.5 : 2; v.depth = pd + clamp(Math.min(go, Math.max(4.5, r)) - pd, -w * dt, w * dt); v.depth = Math.min(v.depth, Math.max(1.6, r + 3)); if (pd > 5) v.depth = Math.min(v.depth, Math.max(4.5, r + 1.2)); v.dep = v.depth; if (v.depth > 0.5 && v.depth < 6.5 && !(v === pc && UW.k > 0.4) && Math.random() < dt * 8) burst(v.x, WATER - 0.2, v.z, 1, ['#dff6ff'], 1, 0.3, 0.5, 'smoke');
+      if (go > 5) { if (r < 5.5) { go = v.diveT = 4.5; if (v === pc && play) flash('Hier is het minder diep', 1200); } else if (FP.on && v === pc) { if (pd > 6.5) go = v.diveT = clamp(go > 140 ? pd : go - Math.sin(FP.pit) * Math.abs(v.speed) * 0.7 * dt, 7, 140); } else if (v === pc) { v.diveT = 150; go = r; } }
+      const w = go > 5 || pd > 5 ? 6.5 + Math.min(5, Math.max(0, r - 60) * 0.08) : 2; v.depth = pd + clamp(Math.min(go, Math.max(4.5, r)) - pd, -w * dt, w * dt); v.depth = Math.min(v.depth, Math.max(1.6, r + 3)); if (pd > 5) v.depth = Math.min(v.depth, Math.max(4.5, r + 1.2)); v.dep = v.depth; if (v.depth > 0.5 && v.depth < 6.5 && !(v === pc && UW.k > 0.4) && Math.random() < dt * 8) burst(v.x, WATER - 0.2, v.z, 1, ['#dff6ff'], 1, 0.3, 0.5, 'smoke');
     }
     v.y = surfY(v);
   }
   // spawns
   if (play && !mpOn()) {
+    wildStep(dt);
     const onLand = reachable();
     const wantCops = onLand ? [0, 1, 2, 4, 7, 10][stars] : 0, nCops = cars.filter(c => c.role === 'cop').length;
     spawnT -= dt; if (nCops < wantCops && spawnT <= 0) { spawnCop(); spawnT = 2.6 - stars * 0.32; }
@@ -10327,7 +10501,7 @@ function krakenStep(dt) { for (const K of KRS) krakenStep1(K, dt); }
 
 // ================= sea serpents and leviathans =================
 // a serpent swims round you and then snaps: turn away in time. A leviathan comes straight up from below where the water foams
-const SEAM = [...ZEE.SLANG.map(k => ['slang', k]), ...ZEE.LEV.map(k => ['lev', k]), ['lev', 'koning'], ['mega', 'mega'], ['hydra', 'hydra'], ['vis', 'vis'], ['krab', 'krab'], ['kwal', 'kwal'], ['kwal', 'kwal'], ['kolk', 'kolk'], ['ijs', 'ijs'], ['schild', 'schild'], ['worm', 'worm']].map(([t, k], i) => ({ t, k, i, gr: 1, n0: MO.NAAM[k] || ZEE.naam(k), n: MO.NAAM[k] || ZEE.naam(k), x: 1e5, y: -14, z: 1e5, D: new THREE.Vector3(0, 0, 1), up: new THREE.Vector3(0, 1, 0), st: 'roam', tm: 0, goal: null, tr: [], m: null, P: null, jaw: 0, hump: 0, neck: 1, lk: 0, la: 0, s: 0, no: 0, hit: 0, lost: 0 }));
+const SEAM = [...ZEE.SLANG.map(k => ['slang', k]), ...ZEE.LEV.map(k => ['lev', k]), ['lev', 'koning'], ['mega', 'mega'], ['hydra', 'hydra'], ['vis', 'vis'], ['krab', 'krab'], ['kwal', 'kwal'], ['kwal', 'kwal'], ['kolk', 'kolk'], ['ijs', 'ijs'], ['schild', 'schild'], ['worm', 'worm'], ['kolos', 'kolos']].map(([t, k], i) => ({ t, k, i, gr: 1, n0: MO.NAAM[k] || ZEE.naam(k), n: MO.NAAM[k] || ZEE.naam(k), x: 1e5, y: -14, z: 1e5, D: new THREE.Vector3(0, 0, 1), up: new THREE.Vector3(0, 1, 0), st: 'roam', tm: 0, goal: null, tr: [], m: null, P: null, jaw: 0, hump: 0, neck: 1, lk: 0, la: 0, s: 0, no: 0, hit: 0, lost: 0 }));
 const MON = { cool: 14, at: 0, m: null, t: 0, told: new Set(), gez: {}, trog: false }, monV = new THREE.Vector3(), monU = new THREE.Vector3(), monR = new THREE.Vector3();
 const monShort = M => M.n.replace(/^De (\S+ )?(?=\S+$)/, ''), hunts = M => M.st !== 'roam' && M.st !== 'weg';
 function seaPrey() { if (mpOn() || state !== 'play' || PU.ghost > 0 || realm !== 'earth' || HOUSE) return null; if (ped) return ped.swim && ped.deep && !ped.ride && !ped.air ? ped : null; return onSea(pc) && !pc.held ? pc : null; }
@@ -10336,11 +10510,12 @@ function seaCover(p) {   // between the kelp, at a wreck or in a hiding place th
   let n = 0; for (const T of UW.T.values()) if (T.k === 'kelp') for (let k = 0; k < T.n; k++) { const o = T.it[k]; if (Math.abs(o.x - p.x) < 5 && Math.abs(o.z - p.z) < 5 && ++n > 1) return 'in het wier'; } return false;
 }
 function monTrail(M) { M.tr.length = 0; for (let k = 0; k < 4; k++) M.tr.push([M.x - M.D.x * k * 30, M.y - M.D.y * k * 30, M.z - M.D.z * k * 30]); }
-function monReset() { MON.cool = 14; MON.at = 0; MON.m = null; MON.trog = MON.put = false; gifOff(); ijsWeg(); bliksemStep(9); if (waterU) waterU.uK.value.w = 0; for (const M of SEAM) { const p = M.k === 'koning' && TROGS.length ? pick(TROGS) : ['hydra', 'vis', 'krab', 'kolk', 'schild', 'worm'].includes(M.t) ? { x: 1e5, z: 1e5 } : krakenGoal({ x: 900, z: 900, k: M.i % 3 }); Object.assign(M, { gr: 1, n: M.n0, R: 0, laad: 0, x: p.x, z: p.z, y: WATER - 12, st: 'roam', tm: 0, goal: null, jaw: 0, hump: 0, no: 0, hit: 0 }); M.D.set(0, 0, 1); M.up.set(0, 1, 0); monTrail(M); if (M.m) M.m.root.visible = false; } }
+function monReset() { MON.cool = 14; MON.at = 0; MON.m = null; MON.trog = MON.put = MON.kuil = false; gifOff(); ijsWeg(); bliksemStep(9); if (waterU) waterU.uK.value.w = 0; for (const M of SEAM) { const p = M.t === 'kolos' ? KUIL.R ? { x: KUIL.x + KUIL.R * 0.4, z: KUIL.z } : { x: 1e5, z: 1e5 } : M.k === 'koning' && TROGS.length ? trogN() : ['hydra', 'vis', 'krab', 'kolk', 'schild', 'worm'].includes(M.t) ? { x: 1e5, z: 1e5 } : krakenGoal({ x: 900, z: 900, k: M.i % 3 }); Object.assign(M, { gr: 1, n: M.n0, R: 0, laad: 0, x: p.x, z: p.z, y: WATER - 12, st: 'roam', tm: 0, goal: null, jaw: 0, hump: 0, no: 0, hit: 0 }); if (M.t === 'kolos') M.y = KUIL.h + 26; M.D.set(0, 0, 1); M.up.set(0, 1, 0); monTrail(M); if (M.m) M.m.root.visible = false; } }
+const trogN = () => { const L = TROGS.filter(T => !T.kolos); return pick(L.length ? L : TROGS); };
 function monQuit(M, tx) { M.st = 'weg'; M.tm = 0; MON.m = null; MON.cool = 30 + Math.random() * 28; if (tx) flash(tx, 1900); }
 function monWake(p) {   // one of them has noticed you
   const L = SEAM.filter(M => monKan(M, p)); if (!L.length) { MON.cool = 4; return; } const id = M => M.k === 'koning' ? M.k : M.t, B = [...new Set(L.map(id))].sort((a, b) => (MON.gez[a] || 0) - (MON.gez[b] || 0) + (Math.random() - 0.5) * 0.9)[0], M = pick(L.filter(o => id(o) === B)), tr = gh(p.x, p.z) < -27;   // the ones you have not met for the longest time come first
-  if (!['hydra', 'krab', 'kolk', 'schild', 'worm'].includes(M.t)) { M.gr = !tr || M.k === 'koning' ? 1 : M.t === 'mega' ? 1.35 : 1.5; M.n = M.gr > 1 ? 'De reuzen' + M.n0.replace(/^De (\S+ )?(?=\S+$)/, '').replace(/^reuzen/, '') : M.n0; }   // deep down they are bigger
+  if (!['hydra', 'krab', 'kolk', 'schild', 'worm', 'kolos'].includes(M.t)) { M.gr = !tr || M.k === 'koning' ? 1 : M.t === 'mega' ? 1.35 : 1.5; M.n = M.gr > 1 ? 'De reuzen' + M.n0.replace(/^De (\S+ )?(?=\S+$)/, '').replace(/^reuzen/, '') : M.n0; }   // deep down they are bigger
   M.no = M.hit = M.lost = 0; if (NMW[M.t]) { const st = M.st; M.st = 'kom'; M.tm = 0; if (NMW[M.t](M, p) === false) { M.st = st; MON.cool = 3; MON.gez[B] = (MON.gez[B] || 0) + 0.3; return; } MON.m = M; MON.gez[B] = (MON.gez[B] || 0) + 1; return; }
   const d0 = Math.hypot(M.x - p.x, M.z - p.z);
   if (d0 > 125) { let ok = false; for (let k = 0; k < 24 && !ok; k++) { const a = Math.random() * 6.28, d = 92 + Math.random() * 28, x = p.x + Math.sin(a) * d, z = p.z + Math.cos(a) * d; ok = deepAt(x, z, -8) && deepAt((x + p.x) / 2, (z + p.z) / 2, -7) && deepAt(x * 0.75 + p.x * 0.25, z * 0.75 + p.z * 0.25, -7); if (ok) { M.x = x; M.z = z; M.y = Math.max(gh(x, z) + 5, WATER - 11); M.D.set(p.x - x, 0, p.z - z).normalize(); monTrail(M); } } if (!ok) { MON.cool = 5; return; } }
@@ -10376,7 +10551,7 @@ function monAI(M, p, dt) {
   }
   const sp0 = p ? Math.hypot(p.vx || 0, p.vz || 0) : 0, up = p ? preyY(p) : WATER - 0.9, diver = p && p.dep > 2.2;
   if (M.st === 'roam') {
-    if (!M.goal || Math.hypot(M.goal.x - M.x, M.goal.z - M.z) < 16 || T > 40) { M.tm = 0; if (M.k === 'koning' && TROGS.length && gh(M.x, M.z) > -27) M.goal = pick(TROGS); else for (let k = 0; k < 12; k++) { const a = Math.random() * 6.28, d = 60 + Math.random() * 190, x = M.x + Math.sin(a) * d, z = M.z + Math.cos(a) * d; if (Math.abs(x) < 2050 && Math.abs(z) < 2050 && deepAt(x, z, M.k === 'koning' ? -27 : -9)) { M.goal = { x, z }; break; } } if (!M.goal) M.goal = krakenGoal({ x: M.x, z: M.z, k: M.i % 3 }); }
+    if (!M.goal || Math.hypot(M.goal.x - M.x, M.goal.z - M.z) < 16 || T > 40) { M.tm = 0; if (M.k === 'koning' && TROGS.length && gh(M.x, M.z) > -27) M.goal = trogN(); else for (let k = 0; k < 12; k++) { const a = Math.random() * 6.28, d = 60 + Math.random() * 190, x = M.x + Math.sin(a) * d, z = M.z + Math.cos(a) * d; if (Math.abs(x) < 2050 && Math.abs(z) < 2050 && deepAt(x, z, M.k === 'koning' ? -27 : -9)) { M.goal = { x, z }; break; } } if (!M.goal) M.goal = krakenGoal({ x: M.x, z: M.z, k: M.i % 3 }); }
     const top = slang && Math.sin(MON.t * 0.21 + M.i * 2) > 0; hump = top && M.y > WATER - 2.4 ? 1 : 0; monGo(M, M.goal.x, top ? WATER - 0.9 : Math.max(fl + (slang ? 5 : 7.5) * g, WATER - 22), M.goal.z, slang ? 10 : 8, slang ? 1 : 0.5, slang ? 0.5 : 0.18, dt);
   } else if (M.st === 'weg') {
     const a = m ? Math.atan2(M.x - m.x, M.z - m.z) : 0; monGo(M, M.x + Math.sin(a) * 60, Math.max(fl + 4, WATER - 13), M.z + Math.cos(a) * 60, slang ? 30 : 24, 1.6, 0.25, dt); if (T > 6) { M.st = 'roam'; M.tm = 0; M.goal = null; }
@@ -10419,34 +10594,38 @@ function monAI(M, p, dt) {
 }
 function monStep(dt) {
   const p = seaPrey(); MON.t += dt; MON.cool -= dt; MON.at = p ? Math.min(60, MON.at + dt) : Math.max(0, MON.at - dt * 3); if (MON.m && !hunts(MON.m)) MON.m = null;
-  gifStep(dt); bliksemStep(dt); ijsStep(dt); if (p && !MON.put && gh(p.x, p.z) < -56) { MON.put = MON.trog = true; flash('De afgrond! Dit is het diepste stuk van de zee', 2600); SND.sfx('diep'); } if (p && !MON.trog && gh(p.x, p.z) < -29) { MON.trog = true; flash('Een diepzeetrog! Hier leven de grootste monsters', 2400); SND.sfx('diep'); }
+  if (p && !MON.kuil && inKuil(p, 0.8)) { MON.kuil = MON.put = MON.trog = true; flash('De put van de Kolos! Dit is het allerdiepste deel van de zee', 3000); SND.sfx('kolos', { v: 0.5 }); } if (p && !MON.m && isDown(p) && inKuil(p, 0.8) && WATER - p.y > 22 && MON.kr !== 1) { MON.kr = 1; MON.cool = Math.min(MON.cool, 3.5); } else if (!inKuil(p, 1.2)) MON.kr = 0;   // go down in it and it notices you soon
+  gifStep(dt); bliksemStep(dt); ijsStep(dt); if (p && !MON.put && gh(p.x, p.z) < -56) { MON.put = MON.trog = true; flash('De afgrond! Hier is de zee heel diep', 2600); SND.sfx('diep'); } if (p && !MON.trog && gh(p.x, p.z) < -29) { MON.trog = true; flash('Een diepzeetrog! Hier leven de grootste monsters', 2400); SND.sfx('diep'); }
   if (!MON.m && p && MON.cool <= 0 && MON.at > 12 && gh(p.x, p.z) < -3.2 && !seaCover(p) && !KRS.some(K => (K.st === 'hunt' || K.st === 'grab') && K.prey === p)) monWake(p);
-  const m = me(); for (const M of SEAM) if (M === MON.m || M.st === 'weg' || (m && Math.hypot(M.x - m.x, M.z - m.z) < 420)) monAI(M, M === MON.m ? p : null, dt);
+  const m = me(); for (const M of SEAM) if (M === MON.m || M.st === 'weg' || (m && Math.hypot(M.x - m.x, M.z - m.z) < (M.t === 'kolos' ? 480 : 420))) monAI(M, M === MON.m ? p : null, dt);
 }
 function monShock(x, y, z) { const M = MON.m; if (!M || M.t === 'kolk' || M.st === 'lok') return;
   if (M.t === 'hydra') { if (M.st !== 'vecht' || Math.hypot(M.x - x, M.z - z) > 19) return; const L = [0, 1, 2].filter(k => M.kop[k]), k = pick(L); M.kop[k] = 0; if (M.lad && M.lad.k === k) M.lad = null; if (M.bij && M.bij.k === k) M.bij = null; SND.sfx('brulgroot', { x, z }); if (L.length > 1) flash(`Raak! Nog ${L.length - 1} ${L.length > 2 ? 'koppen' : 'kop'}`, 1500); else monWin(M, 'De hydra is verslagen!', 60); return; }
+  if (M.t === 'kolos') { if (M.st === 'onder' || M.st === 'slok' || !M.tr.some((q, k) => k % 6 === 0 && Math.hypot(q[0] - x, (q[1] - y) * 0.8, q[2] - z) < 25)) return; M.lv--; SND.sfx('kolos', { x: M.x, z: M.z }); shake = Math.max(shake, 0.6); if (M.lv > 0) { flash(`Raak! Nog ${M.lv} keer`, 1500); if (M.st !== 'rijs') { M.st = 'rust'; M.tm = 0; } } else monWin(M, 'De Kolos is verslagen!', 150); return; }
   if (M.st !== 'onder' && Math.hypot(M.x - x, M.z - z) < 15 && Math.abs(M.y - y) < 14) { monQuit(M, 'Raak! De ' + monShort(M) + ' slaat op de vlucht'); SND.sfx('brulgroot', { x, z }); } }
 function monText() {
   const M = MON.m, m = me(); if (!M || !m || M.st === 'kom' && M.t !== 'krab' || M.st === 'lok') return ''; const w = seaPijl(m, M), zw = m === ped ? 'Zwem' : 'Vaar';
   if (M.t === 'kolk') return M.st === 'groei' || Math.hypot(M.x - m.x, M.z - m.z) < M.R + 4 ? `${zw} weg van het midden! ${seaPijl(M, m)}` : ''; if (M.st === 'onder') return 'Weg uit het schuim!'; if (M.st === 'zink' || M.st === 'sprong') return 'Hij springt: weg uit de ring!'; if (M.st === 'laad') return 'Hij laadt zich op: ga weg!'; if (M.st === 'hef') return 'Weg bij zijn schaar!'; if (M.t === 'ijs' && (M.st === 'richt' || M.st === 'adem')) return 'Uit de blauwe straal!'; if (M.t === 'schild' && (M.st === 'rek' || M.st === 'jaag')) return `${zw} achter hem langs! ${w}`; if (M.st === 'tril') return 'Het zand trilt: zwem opzij!';
+  if (M.t === 'kolos') { if (M.st === 'zuig') return `${zw} weg van zijn bek! ${seaPijl(M, m)}`; if (M.st === 'slok') return 'Opgeslokt!'; if (M.st === 'rijs' || M.st === 'richt' || M.st === 'hap') return 'Opzij! ' + w; }
   const h = UW.p === ped && ped && ped.dep > 1.5 && UW.hide[0]; return `Pas op: ${monShort(M)} ${w}` + (h && h.d < 110 ? ` · schuilplek ${Math.round(h.d / 5) * 5} m ${seaPijl(ped, h)}` : '');
 }
 function monDraw(dt, t) {
   const m = me();
   for (const M of SEAM) {
-    const d = m && realm === 'earth' && !HOUSE && state !== 'loading' ? Math.hypot(M.x - m.x, M.z - m.z) : 1e9, see = d < 200 && M.st !== 'onder' && !(ND[M.t] && M.t !== 'kwal' && M.st === 'roam') && (M.t === 'kolk' ? M.R > 0.5 : M.t === 'hydra' ? M.y > WATER - 18.5 : M.t === 'vis' || M.t === 'worm' ? UW.k > 0.05 : UW.k > 0.05 || M.y > WATER - 6 * M.gr || M.st === 'rijs' || M.st === 'sprong'); if (M.t === 'kolk' && waterU) waterU.uK.value.set(M.x, M.z, Math.max(0.01, (M.R || 0) * 0.93), see ? 1 : 0); if (M.m && M.m.root.visible !== see) M.m.root.visible = see; if (!see) continue; if (ND[M.t]) { const n = !M.m; ND[M.t](M, dt, t); if (n) { scene.add(M.m.root); if (M.t === 'krab') M.m.pose(M, gh, M.A, t, 1e-4); } continue; }
-    if (!M.m) { M.m = M.t === 'slang' ? ZEE.serpent(M.k) : M.t === 'mega' ? MO.megalodon() : M.k === 'koning' ? MO.koning() : M.t === 'ijs' ? MO.ijsdraak() : ZEE.leviathan(M.k); scene.add(M.m.root); M.P = Array.from({ length: M.m.n }, () => [0, 0, 0]); }
+    const d = m && realm === 'earth' && !HOUSE && state !== 'loading' ? Math.hypot(M.x - m.x, M.z - m.z) : 1e9, see = d < (M.t === 'kolos' ? 330 : 200) && M.st !== 'onder' && !(ND[M.t] && M.t !== 'kwal' && M.st === 'roam') && (M.t === 'kolk' ? M.R > 0.5 : M.t === 'hydra' ? M.y > WATER - 18.5 : M.t === 'vis' || M.t === 'worm' ? UW.k > 0.05 : UW.k > 0.05 || M.y > WATER - 6 * M.gr || M.st === 'rijs' || M.st === 'sprong'); if (M.t === 'kolk' && waterU) waterU.uK.value.set(M.x, M.z, Math.max(0.01, (M.R || 0) * 0.93), see ? 1 : 0); if (M.m && M.m.root.visible !== see) M.m.root.visible = see; if (!see) continue; if (ND[M.t]) { const n = !M.m; ND[M.t](M, dt, t); if (n) { scene.add(M.m.root); if (M.t === 'krab') M.m.pose(M, gh, M.A, t, 1e-4); } continue; }
+    if (!M.m) { M.m = M.t === 'slang' ? ZEE.serpent(M.k) : M.t === 'mega' ? MO.megalodon() : M.k === 'koning' ? MO.koning() : M.t === 'kolos' ? MO.kolos() : M.t === 'ijs' ? MO.ijsdraak() : ZEE.leviathan(M.k); scene.add(M.m.root); M.P = Array.from({ length: M.m.n }, () => [0, 0, 0]); }
     const E = M.m, P = M.P, n = E.n, g = M.gr, sp = E.len / (n - 1) * g, slang = M.t === 'slang', mega = M.t === 'mega'; let px = M.x, py = M.y, pz = M.z, c = 0, i = 1, ux = -M.D.x, uy = -M.D.y, uz = -M.D.z; P[0][0] = P[0][1] = P[0][2] = 0;
     for (const q of M.tr) { const ax = q[0] - px, ay = q[1] - py, az = q[2] - pz, l = Math.hypot(ax, ay, az); if (l < 1e-4) continue; ux = ax / l; uy = ay / l; uz = az / l; while (i < n && c + l >= i * sp) { const f = i * sp - c; P[i][0] = px + ux * f - M.x; P[i][1] = py + uy * f - M.y; P[i][2] = pz + uz * f - M.z; i++; } c += l; px = q[0]; py = q[1]; pz = q[2]; if (i >= n) break; }
     for (; i < n; i++) { const f = i * sp - c; P[i][0] = px + ux * f - M.x; P[i][1] = py + uy * f - M.y; P[i][2] = pz + uz * f - M.z; }
     for (let q = slang ? 9 : 7; q > 0; q--) { let ax = P[0][0], ay = P[0][1], az = P[0][2]; for (let k = 1; k < n - 1; k++) { const o = P[k], e = P[k + 1], x = o[0], y = o[1], z = o[2]; o[0] = x * 0.5 + (ax + e[0]) * 0.25; o[1] = y * 0.5 + (ay + e[1]) * 0.25; o[2] = z * 0.5 + (az + e[2]) * 0.25; ax = x; ay = y; az = z; } }   // no sharp bends
     if (M.lk > 0.01) { const lx = Math.sin(M.la), lz = Math.cos(M.la); for (let k = 0; k < 11; k++) { const w = M.lk * (1 - sm(2, 11, k)), o = P[k]; o[0] += (-lx * k * sp * 0.8 - o[0]) * w; o[2] += (-lz * k * sp * 0.8 - o[2]) * w; } }   // the head turns to you
+    if (M.t === 'kolos') for (let k = 1; k < 17; k++) { const w = 1 - sm(3, 17, k), o = P[k], l = -k * sp; o[0] += (M.D.x * l - o[0]) * w; o[1] += (M.D.y * l - o[1]) * w; o[2] += (M.D.z * l - o[2]) * w; }   // its head always points where it looks
     if (slang && M.hump > 0.01) for (let k = 0; k < n; k++) P[k][1] += g * M.hump * (3.1 * M.neck * (1 - sm(2, 11, k)) + Math.sin((M.s - k * sp) * 0.46 / g + t * 0.9) * 2.5 * sm(5, 15, k) * (1 - 0.35 * k / n) - 0.5 * sm(5, 15, k));
     else if (mega) { const q = Math.hypot(M.D.x, M.D.z) || 1, ax = M.D.z / q, az = -M.D.x / q; M.ph = (M.ph || 0) + dt * (3 + 3 * (M.wild || 1)); for (let k = 3; k < n; k++) { const w = Math.sin(M.ph - k * 0.24) * 2.1 * g * ((k - 3) / n) ** 1.6; P[k][0] += ax * w; P[k][2] += az * w; } }
     else if (!slang && M.st !== 'rijs') for (let k = 0; k < n; k++) P[k][1] += Math.sin(t * 1.5 - k * 0.2) * 1.5 * g * sm(4, 40, k);
-    monU.copy(M.up); if (Math.abs(M.D.y) < 0.75) monU.lerp(monR.set(0, 1, 0), Math.min(1, dt * 4)); monU.addScaledVector(M.D, -monU.dot(M.D)); if (monU.lengthSq() < 0.01) monU.set(0, 1, 0.01); M.up.copy(monU.normalize());
+    monU.copy(M.up); if (Math.abs(M.D.y) < 0.75) monU.lerp(monR.set(0, 1, 0), Math.min(1, dt * 4)); if (monU.y < 0.1) { monU.x += M.D.z * dt * 6; monU.z -= M.D.x * dt * 6; } monU.addScaledVector(M.D, -monU.dot(M.D)); if (monU.lengthSq() < 0.01) monU.set(0, 1, 0.01); M.up.copy(monU.normalize());
     if (g !== 1) for (const q of P) { q[0] /= g; q[1] /= g; q[2] /= g; } E.root.scale.setScalar(g);
-    E.root.position.set(M.x, M.y, M.z); E.set(P, M.up); E.head(E.headG, P); E.jaw.rotation.x = 0.06 + M.jaw * (slang ? 0.68 : mega ? 0.58 : M.k === 'koning' ? 0.7 : 0.86) + Math.sin(t * 1.6 + M.i) * 0.03;
+    E.root.position.set(M.x, M.y, M.z); E.set(P, M.up); E.head(E.headG, P); E.jaw.rotation.x = 0.06 + M.jaw * (slang ? 0.68 : mega ? 0.58 : M.k === 'koning' ? 0.7 : M.t === 'kolos' ? 0.62 : 0.86) + Math.sin(t * 1.6 + M.i) * 0.03;
     if (E.vinnen) E.vinnen(mega ? M.ph - n * 0.24 : t * 3, 1); else if (E.fins) for (const f of E.fins) { f.g.matrix.copy(E.mark[f.i]); f.h.rotation.set(0.12 * Math.sin(t * 1.3), 0, f.s * (-0.28 + Math.sin(t * 1.7 - f.i * 0.1) * 0.3)); }
     if (!(UW.k > 0.05) || !FP.on) for (let k = 0; k < 3; k++) { const q = Math.floor(Math.random() * n), y = M.y + P[q][1] * g; if (Math.abs(y - WATER) < (slang ? 1.2 : 3.5) * g && Math.random() < dt * 45) fx.add({ kind: 'spray', x: M.x + P[q][0] * g + rn(E.r * 2), y: WATER + 0.2, z: M.z + P[q][2] * g + rn(E.r * 2), vx: rn(3), vy: 1 + Math.random() * 3, vz: rn(3), s0: 0.6, s1: 1.8, life: 0.6, c: '#ffffff', g: 6, floor: WATER + 0.1 }); }
   }
@@ -10513,6 +10692,46 @@ const NM = {
       if (T > 0.6 && M.y < WATER - 12) { M.no++; M.goal = null; if (!deepAt(M.x, M.z, -5.5) || M.hit >= 2) monQuit(M); else if (M.no >= 3) M.hit ? monQuit(M, M.n + ' geeft het op') : monWin(M, 'Drie keer ontweken!', 15); else { M.st = 'rond'; M.tm = -0.7; M.an = Math.atan2(M.x - p.x, M.z - p.z); } }
     }
     M.jaw += (jaw - M.jaw) * Math.min(1, dt * 9); M.wild = (M.wild || 1) + (wild - (M.wild || 1)) * Math.min(1, dt * 3); if (M.st !== 'sprong') M.y = Math.max(M.y, gh(M.x, M.z) + 3.4 * g); monPush(M);
+  },
+  // the Kolos: swims in circles in the deepest pit. It sucks you in or strikes; from below it comes up under a boat. Outside its pit it leaves you alone
+  kolos(M, p, dt) {
+    const T = M.tm += dt, K = KUIL, far = p ? Math.hypot(p.x - M.x, p.z - M.z) : 1e9, diver = isDown(p), up = p ? preyY(p) : 0, hoog = y => clamp(y, K.h + 17, WATER - 15); let jaw = 0;
+    const kring = (sp, y) => { const a = Math.atan2(M.x - K.x, M.z - K.z) + (M.sd || 1) * 0.6, r = K.R * 0.41; monGo(M, K.x + Math.sin(a) * r, hoog(y), K.z + Math.cos(a) * r, sp, sp > 12 ? 1.1 : 0.55, 0.05, dt); }, kijk = k => { M.D.lerp(monV.set(p.x - M.x, up - M.y, p.z - M.z).normalize(), Math.min(1, dt * k)).normalize(); };
+    const klaar = () => { M.no++; if (M.hit >= 2) monQuit(M, 'De Kolos heeft genoeg gehad en laat je gaan'); else if (M.no >= 4) M.hit ? monQuit(M, 'De Kolos geeft het op') : monWin(M, 'Vier keer ontweken! De Kolos laat je gaan.', 75); else { M.st = 'rust'; M.tm = 0; } };
+    if (M.st === 'roam') kring(8, K.h + 27 + Math.sin(MON.t * 0.13) * 9);
+    else if (M.st === 'weg') { kring(21, K.h + 22); if (T > 6) { M.st = 'roam'; M.tm = 0; } }
+    else {
+      if (M.st !== 'rijs' && M.st !== 'slok') { if (p && !inKuil(p, 1.08)) { monQuit(M, 'Je bent uit de put! De Kolos blijft in het diepste deel'); return; } if (M.st !== 'hap' && monLost(M, p, dt, () => true, 420)) return; } if (!p) { kring(12, M.y); }
+      else if (M.st === 'kom') {
+        if (!diver) { if (T > 1.2) { M.st = 'onder'; M.tm = 0; M.sp = null; flash(M.told ? 'De Kolos komt omhoog! Weg uit het schuim!' : 'De Kolos, het grootste monster van de zee, komt omhoog! Weg uit het schuim!', M.told ? 1900 : 3200); M.told = 1; } else kring(20, K.h + 25); }
+        else { const a = Math.atan2(M.x - p.x, M.z - p.z), R = 66; monGo(M, p.x + Math.sin(a) * R, hoog(up), p.z + Math.cos(a) * R, 32, 1.7, 0.06, dt); if (far < 94 && T > 1) { M.st = 'loer'; M.tm = M.told ? 0.6 : 0; SND.sfx('kolos', { x: M.x, z: M.z }); shake = Math.max(shake, 0.7); const zw = p === ped ? 'Zwem' : 'Vaar'; flash(M.told ? `De Kolos! ${zw} opzij, of weg uit zijn put` : `De Kolos! Het grootste monster van de zee. ${zw} opzij als hij toehapt, of vlucht uit zijn put!`, M.told ? 2200 : 4200); M.told = 1; } else if (T > 14) { monQuit(M); return; } }
+      } else if (M.st === 'loer') {   // it looks at you with all its eyes
+        if (!diver) { M.st = 'kom'; M.tm = 0; return; } jaw = 0.18 + 0.1 * Math.sin(T * 5); kijk(2.6); const a = Math.atan2(M.x - p.x, M.z - p.z), g = clamp(62 - far, -20, 26); M.x += Math.sin(a) * g * dt * 0.8; M.z += Math.cos(a) * g * dt * 0.8; M.y += (hoog(up) - M.y) * Math.min(1, dt); if (T > 2.1) { M.st = M.beurt++ % 2 ? 'richt' : 'zuig'; M.tm = 0; M.mk = null; SND.sfx(M.st === 'zuig' ? 'zuig' : 'brulgroot', { x: M.x, z: M.z }); }
+      } else if (M.st === 'zuig') {   // breathes in: everything flows to its mouth
+        jaw = Math.min(1, T * 1.8); kijk(1.1); const mx = M.x + M.D.x * 21, my = M.y + M.D.y * 21, mz = M.z + M.D.z * 21, dx = mx - p.x, dy = my - p.y, dz = mz - p.z, l = Math.hypot(dx, dy, dz) || 1, kr = sm(0.4, 1.3, T) * (1 - sm(3.6, 4.2, T)); if (far > 34) { M.x += M.D.x * 6 * dt; M.z += M.D.z * 6 * dt; }
+        if (kr > 0) { const v = kr * (p === ped ? 10.5 : 12.5) * clamp(1.35 - l / 150, 0.5, 1.15) * (cos3(M, p) > 0.35 ? 1 : 0.25) * dt / l; sleur(p, dx * v, dy * v, dz * v); shake = Math.max(shake, 0.12); for (let n = dt * 60 + Math.random(); n >= 1; n--) { const u = 12 + Math.random() * 62, w = u * 0.42, x = mx + M.D.x * u + rn(w), y = Math.min(WATER - 1, my + M.D.y * u + rn(w)), z = mz + M.D.z * u + rn(w), q = Math.hypot(mx - x, my - y, mz - z) || 1, s = 46; fx.add({ kind: 'smoke', x, y, z, vx: (mx - x) / q * s, vy: (my - y) / q * s, vz: (mz - z) / q * s, s0: 0.34, s1: 0.12, life: Math.min(1.1, q / s), c: Math.random() < 0.3 ? '#ffd9a0' : '#d8f4ff', a: 0.75 }); } }
+        fx.glow(mx - M.D.x * 12, my - M.D.y * 12, mz - M.D.z * 12, 30 * jaw, '#ff7a2a', 0.4 * jaw); if (T > 1 && l < 9.5 + preyR(p) * 0.6) { M.hit++; M.st = 'slok'; M.tm = 0; SND.sfx('hap', { x: M.x, z: M.z }); shake = 1; } else if (T > 4.3) klaar();
+      } else if (M.st === 'slok') {   // swallowed: a moment in the dark, and out you come again
+        const q = PU.shield > 0; jaw = T < 0.12 || T > 0.95 ? 1 : 0; p.x = M.x + M.D.x * 9; p.z = M.z + M.D.z * 9; if (p === ped) { p.dep = clamp(WATER - 1.85 - (M.y + 1), 0, Math.max(0, diveRoom(p))); p.vx = p.vz = 0; } else { p.depth = Math.max(5, WATER - 0.4 - M.y); p.speed = 0; p.vx = p.vz = 0; }
+        if (T > 1.1) { const f = 34; p.x = M.x + M.D.x * f; p.z = M.z + M.D.z * f; if (p === ped) { p.vx = M.D.x * 46; p.vz = M.D.z * 46; } hitFlash(); shake = 1; SND.sfx('plak', { x: p.x, z: p.z }); for (let k = 0; k < 26; k++) bubble(p.x + rn(5), p.y + rn(4), p.z + rn(5), 0.1 + Math.random() * 0.3); if (q) flash('Je schild smaakt hem niet: hij spuugt je weer uit!', 2000); else { if (p === ped) hurtPed(230, true); else p.hp -= p.T.hp * 0.36; if (hp > 0) flash(`Opgeslokt… en weer uitgespuugd! ${p === ped ? 'Zwem' : 'Vaar'} weg!`, 2200); } klaar(); }
+      } else if (M.st === 'richt') { jaw = Math.min(1, T * 1.7); const q = monMik(M, p, 50, 1.4, T, 0.7); if (T < 0.75) kijk(3); if (T > 0.7 && !M.nu) { M.nu = 1; flash('Nu opzij!', 800); } if (T > 1.05) { M.nu = 0; M.D.set(q[0] - M.x, up - M.y, q[1] - M.z).normalize(); M.st = 'hap'; M.tm = 0; } }
+      else if (M.st === 'hap') { jaw = 1; monGo(M, M.x + M.D.x * 60, M.y + M.D.y * 60, M.z + M.D.z * 60, 52, 0, 0, dt); M.y = hoog(M.y); fx.glow(M.x + M.D.x * 9, M.y, M.z + M.D.z * 9, 26, '#ff7a2a', 0.35); const mx = M.x + M.D.x * 16, my = M.y + M.D.y * 16, mz = M.z + M.D.z * 16; if (Math.hypot(p.x - mx, p.y - my, p.z - mz) < 12.5 + preyR(p) * 0.6) { monBite(M, p, 0.33, 190); if (p === ped) { p.vx += M.D.z * 20; p.vz -= M.D.x * 20; } M.tm = 9; } if (M.tm > 2.6 || (p.x - M.x) * M.D.x + (p.z - M.z) * M.D.z < -14) klaar(); }
+      else if (M.st === 'rust') { kring(19, up); if (T > 2.4 && (far < 96 || T > 7)) { M.st = 'kom'; M.tm = 0; if (far < 96 && diver) { M.st = 'loer'; M.tm = 0.4; } } }
+      else if (M.st === 'onder') {   // the sea begins to boil under the boat
+        if (diver) { M.st = 'kom'; M.tm = 0; return; } const vt = p === ped, tl = vt ? 1.7 : 1.9, tr = vt ? 3.2 : 2.45, rf = vt ? 10 : 15; if (T < tl || !M.sp) { const f = vt ? 1.7 : 1.1; M.sp = M.sp || { x: p.x, z: p.z }; const k = Math.min(1, dt * 5); M.sp.x += (p.x + (p.vx || 0) * f - M.sp.x) * k; M.sp.z += (p.z + (p.vz || 0) * f - M.sp.z) * k; }
+        if (T > 0) { monFoam(M, M.sp.x, M.sp.z, rf, T < tl ? 2 : 5); shake = Math.max(shake, 0.1 + 0.05 * T); fx.glow(M.sp.x, WATER + 0.4, M.sp.z, rf * 2.4, '#ff7a2a', 0.1 + 0.09 * T); if (T > 0.6 && !M.rm) { M.rm = 1; SND.sfx('kolos', { x: M.sp.x, z: M.sp.z }); } if (T >= tl && M.rm === 1) { M.rm = 2; flash('Nu opzij!', 800); } }
+        if (T > tr) { const a = p.a || 0; M.st = 'rijs'; M.tm = 0; M.rm = 0; M.vy = 78; M.ha = a; M.x = M.sp.x - Math.sin(a) * 7; M.z = M.sp.z - Math.cos(a) * 7; M.y = WATER - 56; M.D.set(Math.sin(a) * 0.14, 1, Math.cos(a) * 0.14).normalize(); M.up.set(-Math.sin(a), 0, -Math.cos(a)); monTrail(M); M.ate = false; }
+        else kring(12, K.h + 25);
+      } else if (M.st === 'rijs') {
+        M.vy -= 43 * dt; const y0 = M.y, hx = Math.sin(M.ha) * 13, hz = Math.cos(M.ha) * 13; M.x += hx * dt; M.z += hz * dt; M.y += M.vy * dt; M.D.set(hx, M.vy, hz).normalize(); jaw = M.vy > 4 && !M.ate ? 1 : 0.1; const kop = M.y + 24;
+        if (y0 + 24 < WATER && kop >= WATER) { monPlons(M.x, M.z, 15, 60); SND.sfx('brulgroot', { x: M.x, z: M.z }); shake = 1.4; } if (y0 > WATER && M.y <= WATER) { monPlons(M.x, M.z, 18, 60); shake = 1.2; }
+        if (M.vy > 0 && kop > WATER - 6 && M.y < WATER + 8) { for (const c of cars) if (c !== pc && c.role === 'copboat' && !c.dead && Math.hypot(c.x - M.x, c.z - M.z) < 15) monSwallow(M, c); if (!M.ate && !diver && Math.hypot(p.x - M.x, p.z - M.z) < (p === ped ? 10 : 12.5) + preyR(p) * 0.4) { M.ate = true; M.hit++; if (PU.shield > 0) { flash('Je schild is te hard om door te slikken!', 1600); SND.sfx('hap'); } else if (p === pc) monSwallow(M, p); else { hurtPed(300, true); SND.sfx('hap'); hitFlash(); p.x += Math.sin(M.ha + 1.6) * 24; p.z += Math.cos(M.ha + 1.6) * 24; if (hp > 0) flash('Opgeslokt… en weer uitgespuugd! Zwem weg!', 2200); } } }
+        if (M.vy < 0 && M.y < WATER - 48) { M.sp = null; M.no++; if (M.ate || M.hit) monQuit(M, M.ate ? '' : 'De Kolos zakt terug naar de diepte'); else if (M.no >= 2) monWin(M, 'Mis! De Kolos zakt terug naar de diepte.', 60); else { M.st = 'onder'; M.tm = -1.8; flash('Mis! Vaar weg uit zijn put, hij komt terug', 1900); } }
+      }
+    }
+    M.jaw += (jaw - M.jaw) * Math.min(1, dt * 7); if (M.st !== 'rijs') M.y = Math.max(M.y, gh(M.x, M.z) + 14.5);
+    while (M.tr.length > 3 && (M.tr[0][0] - M.x) * M.D.x + (M.tr[0][1] - M.y) * M.D.y + (M.tr[0][2] - M.z) * M.D.z > 0.2) M.tr.shift();   // when it backs off its body does not end up in front of it
+    const q = M.tr[0]; if (!q || (q[0] - M.x) ** 2 + (q[1] - M.y) ** 2 + (q[2] - M.z) ** 2 > 3) { M.tr.unshift([M.x, M.y, M.z]); if (M.tr.length > 130) M.tr.length = 130; }
   },
   // the hydra: comes up ahead of you and spits poison with every head in turn. An explosion knocks a head out
   hydra(M, p, dt) {
@@ -10667,9 +10886,14 @@ const NM = {
     if (p && !isDown(p)) { const d = trek(p, p === ped ? 0.24 : 1); if (d < hap + (p === ped ? 0 : 1)) { const a = Math.random() * 6.28; M.hit++; SND.sfx('hap'); hitFlash(); if (PU.shield > 0) flash('Je schild is te hard om door te slikken!', 1600); else if (p === pc) { M.D.set(Math.sin(a), 0, Math.cos(a)); monSwallow(M, p); } else { hurtPed(270, true); if (hp > 0) flash('Opgeslokt… en weer uitgespuugd!', 2000); } const q = me(); if (q) { const r = M.R + 9; for (let k = 0; k < 12; k++) { const e = a + k * 0.52, x = M.x + Math.sin(e) * r, z = M.z + Math.cos(e) * r; if (gh(x, z) < -3) { q.x = x; q.z = z; q.y = WATER - 0.5; q.vx = Math.sin(e) * 16; q.vz = Math.cos(e) * 16; break; } } monPlons(q.x, q.z, 4, 20); } monQuit(M); } }
   },
 };
+const cos3 = (M, p) => { const x = p.x - M.x, y = p.y - M.y, z = p.z - M.z; return (x * M.D.x + y * M.D.y + z * M.D.z) / (Math.hypot(x, y, z) || 1); };   // 1 = straight in front of its nose
+function sleur(p, dx, dy, dz) {   // a current that takes you along under water
+  if (gh(p.x + dx, p.z + dz) < p.y - 1.5) { p.x += dx; p.z += dz; } if (p === ped) p.dep = clamp((p.dep || 0) - dy, 0, Math.max(0, diveRoom(p))); else p.depth = clamp((p.depth || 0) - dy, 5, Math.max(5, zeeRoom(p)));
+}
 const NMV = new THREE.Vector3(), YAS = new THREE.Vector3(0, 1, 0), BLK = [];
 // where and how each of them turns up; false = it cannot be done here
 const NMW = {
+  kolos(M, p) { if (!KUIL.R) return false; if (Math.hypot(M.x - KUIL.x, M.z - KUIL.z) > KUIL.R) { const a = Math.atan2(KUIL.x - p.x, KUIL.z - p.z); M.x = KUIL.x + Math.sin(a) * KUIL.R * 0.4; M.z = KUIL.z + Math.cos(a) * KUIL.R * 0.4; M.y = KUIL.h + 26; M.D.set(-Math.cos(a), 0, Math.sin(a)); monTrail(M); } M.lv = 3; M.beurt = Math.random() < 0.5 ? 0 : 1; M.sd = Math.random() < 0.5 ? 1 : -1; M.sp = null; M.rm = M.nu = 0; SND.sfx('kolos', { x: M.x, z: M.z }); shake = Math.max(shake, 0.4); },
   hydra(M, p) { const s = monSpot(p, monWay(p), 0.7, ...ver(p, 32, 38, 3.5), h => h < -10); if (!s) return false; [M.x, M.z] = s; M.y = WATER - 20; M.a = Math.atan2(p.x - M.x, p.z - M.z); M.kop = [1, 1, 1]; M.lad = M.bij = null; SND.sfx('diep'); },
   vis(M, p) { const s = monSpot(p, monWay(p), 1.4, 40, 50, h => h < -9); if (!s) return false; [M.x, M.z] = s; M.y = Math.max(gh(M.x, M.z) + 5 * M.gr, Math.min(p.y - 2, WATER - 9)); M.D.set(p.x - M.x, 0, p.z - M.z).normalize(); M.zicht = 0; M.jaw = 0; M.st = 'lok'; },
   krab(M, p) { const s = monSpot(p, Math.random() * 6.28, 6.28, 40, 62, h => h < -3 && h > -11); if (!s) return false; [M.x, M.z] = s; M.a = Math.atan2(p.x - M.x, p.z - M.z); M.zak = 6; M.y = WATER - 6; M.zei = M.vast = 0; M.sd = Math.random() < 0.5 ? 1 : -1; M.vx = M.vz = 0; },
@@ -10680,6 +10904,7 @@ const NMW = {
 };
 // which kinds can come for you here? In a trench only the big ones
 function monKan(M, p) {
+  const kz = inKuil(p); if (M.t === 'kolos') return kz; if (kz) return false;   // nothing else dares to come into the pit of the Kolos
   const h = gh(p.x, p.z), dn = isDown(p), tr = h < -27; if (M.k === 'koning') return tr; if (M.t === 'schild') return h < -9.5 && !dn; if (M.t === 'worm') return dn && h < -11 && p.y - h < 20; if (tr) return ['slang', 'lev', 'mega', 'kwal', 'ijs'].includes(M.t) || (M.t === 'vis' && dn);
   return M.t === 'krab' ? h > -10.5 && h < -3.2 && !onDeck(p.x, p.z) : M.t === 'hydra' ? h < -10 && !dn : M.t === 'vis' ? dn && h < -9 : M.t === 'kolk' ? h < -13 && !dn : h < (M.t === 'mega' || M.t === 'kwal' ? -9.5 : -7);
 }
@@ -11253,7 +11478,7 @@ $('pow').addEventListener('click', e => { usePower(); e.currentTarget.blur(); })
 // ================= render loop =================
 const look = new THREE.Vector3(6, 0, 30);
 let prev = performance.now(), zoomT = 1, lastFt = '', lastAct = '', lastVeh = '';
-const HN = { jeep: 'Jeep', police: 'Politie', monster: 'Monster', boat: 'Visboot', jet: 'Jet', hover: 'Zweefwagen', copheli: 'Heli', copboat: 'Boot', struisvogel: 'Struis', zeeschildpad: 'Schildpad', piraat: 'Piraten', gouden: 'Bolide', pufo: 'Ufo', tapijt: 'Tapijt', bezem: 'Bezem', zeepaard: 'Zeepaard', vos: 'Vos', loco: 'Stoomloc' };   // short names beside the bar
+const HN = { jeep: 'Jeep', police: 'Politie', monster: 'Monster', boat: 'Visboot', jet: 'Jet', hover: 'Zweefwagen', copheli: 'Heli', copboat: 'Boot', struisvogel: 'Struis', zeeschildpad: 'Schildpad', piraat: 'Piraten', gouden: 'Bolide', pufo: 'Ufo', tapijt: 'Tapijt', bezem: 'Bezem', zeepaard: 'Zeepaard', rog: 'Rog', vos: 'Vos', loco: 'Stoomloc' };   // short names beside the bar
 const PUTC = {}; function put(id, t) { if (PUTC[id] !== t) { PUTC[id] = t; $(id).textContent = t; } }
 const SV = new THREE.Vector3();
 // ================= inside the houses =================
@@ -11764,7 +11989,7 @@ function frame(now) {
       pitch = -Math.abs(c.speed) / c.T.max * 0.12 + Math.sin(T2 * 2 + c.t) * 0.04; roll = Math.sin(T2 * 1.6 + c.t) * 0.05 - c.steerS * 0.08;
       c.g.position.y = WATER + Math.sin(T2 * 2.2 + c.t) * 0.12;
       if (Math.abs(c.speed) > 6 && Math.random() < dt * 20) burst(c.x - Math.sin(c.a) * c.T.L / 2, WATER + 0.3, c.z - Math.cos(c.a) * c.T.L / 2, 1, ['#ffffff'], 3, 0.6, 0.6, 'smoke');
-    } else if (c.type === 'zeepaard') [pitch, roll] = zeeFrame(c, dt, T2);
+    } else if (c.T.duik) [pitch, roll] = zeeFrame(c, dt, T2);
     else if (c.kind === 'sub') {
       c.g.position.y = c.y + (c.depth < 0.5 ? Math.sin(T2 * 2 + c.t) * 0.1 : 0); roll = -c.steerS * 0.06; pitch = clamp(((c.diveT || 0) - (c.depth || 0)) * 0.08, -0.25, 0.25);
       const dp = WATER - 0.4 - c.y, up = dp > 0.3, own = FP.on && c === pc, pv = up && !own && dp < 7; c.dep = c.depth || 0; c.under = c.dep > 1.1; { const f = up && dp < 7, z = up && !(c === pc && UW.k > 0.35); if (c.foam.visible !== f) c.foam.visible = f; if (c.subSh.visible !== z) c.subSh.visible = z; }
@@ -11787,11 +12012,11 @@ function frame(now) {
     if (c.ry !== undefined) { pitch = -Math.atan2(c.rv || 0, Math.max(10, Math.abs(c.speed))) * 0.9; roll = -clamp(c.steerS * c.speed / 150, -0.2, 0.2); }
     c.g.rotation.set(pitch + (c.tumble || 0), c.a, roll); if (c.dragon) dragonFrame(c, dt, T2); if (c.tails || c.fin || c.rods) extraFrame(c, dt, T2);
     if (c.burn) { const on = c.speed > 20 || c.air; for (const f of c.burn) { f.visible = on; if (on) { const l = 2.6 + Math.min(3.4, c.speed * 0.04) * (0.8 + Math.random() * 0.4); f.scale.set(0.42, l, 0.42); f.position.z = -5.6 - l / 2; } } }
-    if (c.legs && !(c.air && c.fly)) { c.ph = (c.ph || 0) + Math.max(Math.abs(c.speed), c.kind === 'boat' ? 2 : 0) * dt * 0.8; const amp = Math.min(1, Math.max(Math.abs(c.speed), c.kind === 'boat' ? 2 : 0) / 4) * (c.kind === 'boat' ? 0.35 : 0.6); for (const l of c.legs) { const q = c.ph + l.userData.ph, k = l.userData.kn; l.rotation.x = Math.sin(q) * amp; if (k) k.rotation.x = l.userData.kb + Math.max(0, -Math.cos(q)) * amp * 1.3; } if (c.arms) for (const a of c.arms) a.rotation.x = Math.sin(c.ph + a.userData.ph) * amp * 0.8; }
+    if (c.legs && !(c.air && c.fly)) { const zw = c.T.duik; c.ph = (c.ph || 0) + Math.min(zw ? 16 : 1e9, Math.max(Math.abs(c.speed), zw ? 2 : 0)) * dt * 0.8; const amp = Math.min(1, Math.max(Math.abs(c.speed), zw ? 2 : 0) / 4) * (zw ? 0.35 : 0.6); for (const l of c.legs) { const q = c.ph + l.userData.ph, k = l.userData.kn; l.rotation.x = Math.sin(q) * amp; if (k) k.rotation.x = l.userData.kb + Math.max(0, -Math.cos(q)) * amp * 1.3; } if (c.arms) for (const a of c.arms) a.rotation.x = Math.sin(c.ph + a.userData.ph) * amp * 0.8; }
     if (c.tail) c.tail.rotation.y = Math.sin(T2 * 1.7 + c.t) * 0.13 - c.steerS * 0.3; if (c.jaw) c.jaw.rotation.x += ((c.roar > 0 || c.lunge > 0.1 ? 0.78 + Math.sin(T2 * 40) * 0.05 : 0.07 + Math.sin(T2 * 1.3 + c.t) * 0.04) - c.jaw.rotation.x) * Math.min(1, dtF * 12);
     if (c.lunge > 0) { c.lunge -= dt; if (!c.dragon) { const q = Math.sin(clamp(c.lunge / 0.34, 0, 1) * Math.PI); c.g.rotation.x += q * 0.16; c.g.translateZ(q * 1.1); } }
     if (c.T.hop) c.g.position.y += Math.abs(Math.sin(c.ph)) * Math.min(1, Math.abs(c.speed) / 4) * 1.1;
-    if (c.spout && Math.random() < dt * 0.4) burst(c.x + Math.sin(c.a) * 1.8, WATER + 2.6, c.z + Math.cos(c.a) * 1.8, 8, ['#ffffff', '#dff6ff'], 5, 0.5, 0.9, 'smoke');
+    if (c.spout && !((c.depth || 0) > 0.5) && Math.random() < dt * 0.4) burst(c.x + Math.sin(c.a) * 1.8, WATER + 2.6, c.z + Math.cos(c.a) * 1.8, 8, ['#ffffff', '#dff6ff'], 5, 0.5, 0.9, 'smoke');
     const spinning = c.kind === 'plane' ? (c === pc || c.air ? 1 : 0) : c.kind === 'heli' ? (c.role === 'copheli' || c.air || c === pc ? 1 : (c.spinRate || 0)) : 0;
     for (const s of c.spin) s.o.rotation[s.ax] += dt * 30 * s.k * spinning;
     if (c.lights && !(c.stun > 0 && c.how !== 'gas')) { const on = Math.floor((c.t += dt) * 6) % 2; c.lights[0].material = glow(on ? '#ff3030' : '#4a0a0a'); c.lights[1].material = glow(on ? '#0a1a4a' : '#2463ff'); }
@@ -11863,7 +12088,7 @@ function frame(now) {
     if (act !== lastAct) { lastAct = act; $('act').textContent = noKey(act); $('act').style.display = act ? 'block' : 'none'; }
     if (!paused) drawMinimap(); else if (!shopOpen && Math.floor(T2 * 4) !== frame.bm) { frame.bm = Math.floor(T2 * 4); drawBigMap(); }
   }
-  renderer.render(scene, CAM);
+  mirrorFrame(dt); renderer.render(scene, CAM);
   requestAnimationFrame(frame);
 }
 // ================= multiplayer: boef vs politie, elk op een eigen scherm =================
@@ -12267,7 +12492,12 @@ window.claude?.hot?.ready ? window.claude.hot.ready(boot) : boot(window.claude?.
 // keep the whole game on this phone, so that it also starts without internet
 { const t = document.getElementById('offt'), app = navigator.standalone || matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches;
   const say = x => { t.textContent = x; };
-  if ('serviceWorker' in navigator) { say('Even wachten: het spel wordt op je telefoon bewaard…');
+  if ('serviceWorker' in navigator) { const had = !!navigator.serviceWorker.controller, B = document.getElementById('nieuw'); let vraag = 0;
+    // a newer game has arrived in the background: one tap in the menu starts it (never in the middle of a game)
+    B.onclick = () => location.reload(); navigator.serviceWorker.addEventListener('controllerchange', () => { if (!had) return; B.style.display = 'inline-block'; fetch('./').then(r => r.text()).then(x => { const m = /id="vers">(Versie \d+)/.exec(x); if (m) B.textContent = m[1] + ' is klaar: tik hier'; }).catch(() => {}); });
+    const kijk = () => { if (!navigator.onLine || Date.now() - vraag < 60000) return; vraag = Date.now(); navigator.serviceWorker.getRegistration().then(g => g && g.update()).catch(() => {}); };
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) kijk(); }); addEventListener('online', kijk); if (had) setTimeout(kijk, 1500);
+    say('Even wachten: het spel wordt op je telefoon bewaard…');
     navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.ready).then(() => say(app ? 'Klaar: je kunt ook zonder internet spelen.' : 'Bewaard! Tik in Safari op Deel en dan op Zet op beginscherm. Daarna speel je ook zonder internet.')).catch(() => say(navigator.onLine ? 'Bewaren lukt niet in deze browser. Open deze pagina in Safari.' : '')); }
   else say('Bewaren lukt niet in deze browser. Open deze pagina in Safari.'); }
 </script>
