@@ -238,7 +238,7 @@ body.slim #map{width:84px;height:84px}body.slim .bars{width:126px}body.slim .bar
 </div></div>
 <div id="ov"><div id="card">
   <h1 id="title">Blokken&shy;bende</h1>
-  <p id="vers">Versie 69 · 26 december 2026</p>
+  <p id="vers">Versie 70 · 26 december 2026</p>
   <p id="sub">Steel auto's, tanks, draken en ufo's, ontdek 23 eilanden en blijf uit handen van de politie.</p>
   <button id="nieuw">Nieuwe versie laden</button>
   <div id="big"></div>
@@ -271,7 +271,8 @@ body.slim #map{width:84px;height:84px}body.slim .bars{width:126px}body.slim .bar
     <dt>Muziek en geluid</dt><dd>Tik op de muzieknoot of de luidspreker om ze los van elkaar aan of uit te zetten.</dd></dl>
   </details>
   <details><summary>Geheime voertuigen en hun krachten</summary>
-    <dl><dt>Rode draak</dt><dd>Vuuradem: een vuurstraal die alles in de fik zet. Hij woont op het vulkaaneiland.</dd>
+    <dl><dt>Manta</dt><dd>Sidderslag: een stroomstoot legt iedereen om je heen lam, ook onder water. Hij rijdt, vliegt én duikt, is razendsnel en kan heel veel hebben. Schieten kan altijd: lasers op het land, raketten in de lucht en torpedo's in zee. Vliegen en landen doe je met L, duiken en bovenkomen met Q. Rijd je de zee in, dan vaart hij vanzelf verder. Hij staat elk spel verstopt op de legerbasis, het circuit, het woestijneiland of in de bergen. Kraakt je radio? Volg dan de piepjes.</dd>
+    <dt>Rode draak</dt><dd>Vuuradem: een vuurstraal die alles in de fik zet. Hij woont op het vulkaaneiland.</dd>
     <dt>Groene draak</dt><dd>Gifwolk: politie raakt de weg kwijt. Zijn nest ligt in het Ridderrijk.</dd>
     <dt>Mech</dt><dd>Raketregen: tien raketten zoeken zelf hun doel. Staat in het lab.</dd>
     <dt>Zweefwagen</dt><dd>Tijdrem: alles om je heen gaat in slow motion. Staat in de bunker.</dd>
@@ -4354,7 +4355,7 @@ const schedel = (b, x, y, z, r, c = '#efe8d6', a = 0) => b.at(x, y, z, () => { b
 const gem = (b, x, y, z, r, c) => { b.ball(x, y, z, r, r * 0.9, r * 0.7, c, 'plain', { u: 6, w: 4, flat: true, f: 's' }); };
 
 // ================= one inside =================
-const ROND = new Set(['klok', 'toeren', 'leven', 'hoogte', 'stijg', 'kompas', 'horizon']), SPEC = {}, OOG = { tapijt: [0, 2.75, -0.35, 0.1], gouden: [0.36, 1.95, 0], ijsracer: [0.36, 1.92, 0.05], hover: [0, 2.2, 0.2], tank: [0.62, 4.15, -0.75], armytank: [0.62, 4.15, -0.75], mech: [0, 8.15, 2.6], rocket: [0, 9.0, 0.3], speedboat: [0.55, 2.0, -0.35], boat: [0, 2.35, 0.6], copboat: [0.3, 2.05, -0.2], plane: [0, 3.08, 0.1], pufo: [0, 3.0, 0.75], ufo: [0, 3.0, 0.75], alienbuggy: [0, 2.3, 0.2], tractor: [0, 2.95, -0.75], jeep: [0.42, 2.42, -0.12], armyjeep: [0.42, 2.42, -0.12] };   // the drawings, and where your eye is in the vehicle when that differs
+const ROND = new Set(['klok', 'toeren', 'leven', 'hoogte', 'stijg', 'kompas', 'horizon']), SPEC = {}, OOG = { tapijt: [0, 2.75, -0.35, 0.1], gouden: [0.36, 1.95, 0], ijsracer: [0.36, 1.92, 0.05], manta: [0, 2.02, 0.15], hover: [0, 2.2, 0.2], tank: [0.62, 4.15, -0.75], armytank: [0.62, 4.15, -0.75], mech: [0, 8.15, 2.6], rocket: [0, 9.0, 0.3], speedboat: [0.55, 2.0, -0.35], boat: [0, 2.35, 0.6], copboat: [0.3, 2.05, -0.2], plane: [0, 3.08, 0.1], pufo: [0, 3.0, 0.75], ufo: [0, 3.0, 0.75], alienbuggy: [0, 2.3, 0.2], tractor: [0, 2.95, -0.75], jeep: [0.42, 2.42, -0.12], armyjeep: [0.42, 2.42, -0.12] };   // the drawings, and where your eye is in the vehicle when that differs
 function make(type, col, E) {
   screens(); const g = new THREE.Group(); g.rotation.order = 'YXZ'; const b = new MB(); b.cast = false;
   const p = { g, type, col, E, b, parts: [], scr: [], sw: 0, sv: 0, sl: 0, lv: 0, v0: 0, acc: 0, tm: 0, off: [0, 0, 0] };
@@ -4987,6 +4988,27 @@ SPEC.bezem = D((p, b) => {
   b.at(0.42, -0.86, 0.98, () => { b.ry(-0.3); cbox(b, 0, 0, 0, 0.3, 0.22, 0.16, 0.04, '#5a3a24', 'brush'); b.box(0, 0.12, -0.085, 0.3, 0.09, 0.012, '#6b4a30', 'brush'); orb(b, 0, 0.12, -0.095, 0.016, '#d9b04a', 's'); b.at(-0.07, 0.17, 0.01, () => { b.rz(0.16); cbox(b, 0, 0, 0, 0.13, 0.2, 0.05, 0.01, '#6a1a7a', 'brush'); b.box(0, 0.1, -0.028, 0.05, 0.05, 0.004, '#ffd23f', 'plain', { f: 'g' }); }); b.cyl(0.08, 0.17, 0, 0.034, 0.034, 0.09, 12, '#7dff72', 'plain', { f: 'g' }); b.cyl(0.08, 0.26, 0, 0.016, 0.014, 0.05, 10, '#dff6e8', 'plain', { f: 's' }); b.cyl(0.08, 0.305, 0, 0.017, 0.019, 0.025, 9, '#b98a55'); });
   p.part('wip', 0.5, -0.53, 0.98, q => { for (const [x, y, r] of [[0, 0, 0.012], [0.02, 0.05, 0.016], [-0.01, 0.1, 0.02]]) q.ball(x, y, 0, r, r, r, '#b4ffa8', 'plain', { u: 7, w: 5, f: 'g' }); }, { s: 3, a: 0.05, tw: 0.8 }); p.scherm('B', 'kompas', -0.42, -0.7, 0.98, 0.2, 0.2, 0.5, 0.2, { bg: '#2a1f3f', fg: '#e8d8ff', rim: '#d9b04a' }); b.at(-0.42, -0.7, 0.98, () => { b.ry(0.2); b.rx(0.5); ring(b, 0, 0, -0.004, 0.103, 0.013, '#d9b04a'); });
 });
+// glass bubble of a ray: a sonar for the sea, a radar for the sky, and lamps that show its shape
+SPEC.manta = (p, b) => {
+  const N = '#3ff6ff', w = '#dfe8ee', d = '#10233a', c = '#1c3f66', c2 = '#2c6796', A = { arc: 0.32 }, V = { land: ['RIJDEN', '#ffd23f'], lucht: ['VLIEGEN', '#b9f5ff'], zee: ['ONDER WATER', '#4dff9a'] }; b.box(0, -1.5, 0, 2.1, 0.05, 3, d);
+  for (const s of [-1, 1]) {
+    b.tube([[s * 0.98, -0.46, 1.08], [s * 0.9, 0.08, 0.98], [s * 0.52, 0.46, 0.8], [s * 0.2, 0.58, 0.62]], [0.06, 0.042, 0.034, 0.034], 8, c, 'plain', { f: 's' }); b.tube([[s * 1.0, -0.46, 1.08], [s * 1.06, -0.45, 0], [s * 0.98, -0.45, -1.2]], 0.085, 9, c, 'plain', { f: 's' }); b.tube([[s * 0.95, -0.39, 1.04], [s * 0.985, -0.385, 0], [s * 0.91, -0.385, -1.2]], 0.013, 5, N, 'plain', { f: 'g' }); b.box(s * 1.04, -1.5, -0.1, 0.05, 1.05, 2.5, d);
+    // gills in the side, and a lamp of the deep sea on a stalk
+    for (let k = 0; k < 4; k++) b.at(s * 0.99, -0.72 - k * 0.11, 0.6 - k * 0.05, () => { b.rz(s * 0.25); b.box(0, 0, 0, 0.03, 0.035, 0.42, c2, 'plain', { f: 's' }); });
+    b.tube([[s * 0.9, -0.42, 0.95], [s * 0.86, -0.18, 0.99], [s * 0.76, -0.1, 0.96]], [0.018, 0.014, 0.01], 6, w, 'plain', { f: 's' }); b.ball(s * 0.74, -0.115, 0.95, 0.032, 0.032, 0.032, '#fff2b0', 'plain', { u: 10, w: 7, f: 'g' });
+  }
+  b.tube([[-0.2, 0.58, 0.62], [0, 0.6, 0.6], [0.2, 0.58, 0.62]], 0.034, 8, c, 'plain', { f: 's' }); b.tube([[0, 0.6, 0.6], [0, 0.64, 0], [0, 0.62, -0.8]], 0.045, 8, c, 'plain', { f: 's' });
+  strook(b, 0.98, -0.98, [[1.95, -0.66], [1.55, -0.53], [1.25, -0.475], [1.1, -0.5]], c, 'plain', { ...A, f: 's' }); strook(b, 0.98, -0.98, [[1.1, -0.5], [1.08, -0.515]], N, 'plain', { ...A, f: 'g' }); strook(b, 0.98, -0.98, [[1.08, -0.515], [1.02, -0.63], [1.12, -0.9], [1.22, -1.4]], d, 'plain', A);
+  p.scherm('A', 'radar', 0.5, -0.37, 0.95, 0.28, 0.28, 0.2, 0.44, { rand: w, rf: 's', fg: N, bg: '#041820', t: 'LUCHT' }); p.scherm('B', 'sonar', -0.5, -0.37, 0.95, 0.28, 0.28, 0.2, -0.44, { rand: w, rf: 's' });
+  p.scherm('C', 'klok', 0, -0.41, 1.02, 0.25, 0.25, 0.28, 0, { bg: '#04182a', fg: '#dff8ff', nd: N }); b.at(0, -0.41, 1.02, () => { b.rx(0.28); ring(b, 0, 0, -0.006, 0.125, 0.013, N, 'g'); drum(b, 0, 0, 0.07, 0.14, 0.12, c, 'z', { n: 22, f: 's' }); });
+  p.scherm('E', 'tekst', 0, -0.585, 0.955, 0.44, 0.12, 0.1, 0, { rand: w, rf: 's', every: 3, bg: '#04182a', fg: N, ns: 34, l: S => { const v = V[S.vorm] || V.land; return [S.vorm === 'zee' ? S.diep > 1 ? 'DIEPTE ' + Math.round(S.diep * 1.5) + ' m' : 'OP HET WATER' : S.vorm === 'lucht' ? 'HOOGTE ' + Math.round(S.alt / 5) + ' m' : v[0]]; } });
+  // three lamps: wheels, wings, fins
+  ['land', 'lucht', 'zee'].forEach((k, i) => { const x = 0.24 - i * 0.24, y = -0.2 - (i % 2 ? -0.02 : 0); b.at(x, y, 1.09, () => { cbox(b, 0, -0.045, 0, 0.17, 0.09, 0.05, 0.02, d, 'plain', { f: 's' }); }); const vorm = q => { if (i === 0) for (const e of [-1, 1]) q.ball(e * 0.035, 0, -0.03, 0.021, 0.021, 0.006, V[k][1], 'plain', { u: 9, w: 5, f: 'g' }); else if (i === 1) q.poly([[-0.065, 0.008, -0.031], [0, 0.028, -0.031], [0.065, 0.008, -0.031], [0, -0.012, -0.031]], V[k][1], 'plain', { f: 'g' }); else for (const e of [-1, 0, 1]) q.ball(e * 0.042, e ? -0.006 : 0.008, -0.03, 0.024, 0.009, 0.006, V[k][1], 'plain', { u: 9, w: 5, f: 'g' }); }; p.part('als', x, y, 1.09, vorm, { w: S => S.vorm === k }); });
+  // the wheel has the shape of a ray, with your hands on the wings
+  p.part('stuur', 0, -0.64, 0.74, q => { cbox(q, 0, -0.07, 0, 0.22, 0.14, 0.07, 0.03, c2, 'plain', { f: 's' }); for (const s of [-1, 1]) { q.tube([[s * 0.09, 0.0, 0], [s * 0.2, 0.045, -0.01], [s * 0.3, 0.1, -0.03], [s * 0.28, 0.19, -0.045]], [0.036, 0.034, 0.034, 0.024], 9, c, 'plain', { f: 's' }); q.tube([[s * 0.12, 0.036, -0.03], [s * 0.22, 0.08, -0.04]], 0.007, 5, N, 'plain', { f: 'g' }); q.ball(s * 0.05, 0.03, -0.04, 0.014, 0.014, 0.008, N, 'plain', { u: 8, w: 5, f: 'g' }); vuist(q, s * 0.3, 0.1, -0.035, { s, r: 0.068, d: [s * 0.16, -0.56, -0.4] }); } q.tube([[0, -0.07, 0], [0, -0.16, 0.01], [0.02, -0.24, 0.02]], [0.02, 0.014, 0.004], 6, c, 'plain', { f: 's' }); }, { r: [0.35, 0, 0], s: 0.9 });
+  // a small ray hangs from the roof
+  p.part('hang', 0, 0.56, 0.72, q => { koord(q, [[0, 0, 0], [0, -0.1, 0]], 0.004, w); q.at(0, -0.15, 0, () => { q.poly([[0, 0.055, 0], [-0.11, 0, 0.012], [0, -0.045, 0]], c2, 'plain', { f: 's' }); q.poly([[0, 0.055, 0], [0, -0.045, 0], [0.11, 0, 0.012]], c2, 'plain', { f: 's' }); q.poly([[0, 0.055, 0.002], [0, -0.045, 0.002], [-0.11, 0, 0.014]], w, 'plain', { f: 's' }); q.poly([[0, 0.055, 0.002], [0.11, 0, 0.014], [0, -0.045, 0.002]], w, 'plain', { f: 's' }); q.tube([[0, -0.04, 0], [0, -0.13, 0.01]], [0.005, 0.002], 5, c2); for (const s of [-1, 1]) q.ball(s * 0.022, 0.03, -0.004, 0.007, 0.007, 0.005, '#0d1420', 'plain', { u: 6, w: 4 }); }); }, { s: 1.4, tw: 0.8 });
+};
 SPEC.ijsracer = (p, b) => {
   const c = '#9fe2f8', c2 = '#e2f8ff', d = '#123a5c', L = 0.8, R = -1.56, A = { arc: 0.15 }, N = { bg: '#04182a', fg: '#dff8ff', nd: '#3ff6ff', rim: c, out: d };
   cabine(b, { L, R, top: 0.48, ws: 1.35, wt: 0.56, sill: -0.42, back: -1.15, c, in1: d, in2: '#0c2a44', hl: '#1b4d73', st: '#dff4fb', st2: '#ffffff', fl: '#0c2a44', bench: false, inn: 0.18, k: 'plain' });
@@ -5192,6 +5214,9 @@ window.BBSound = (() => {
     ster(d, t) { I.crash(d, t, 0.7); for (const m of [52, 59, 64, 67]) I.brass(d, t, m, 0.4, 0.75); I.drum(d, t, 0.9); for (const [k, f] of [[0.1, 700], [0.32, 700]]) { const g = gain(0, d), o = osc('triangle', f, t + k, t + k + 0.3, filt('lowpass', 1800, 1, g)); o.frequency.linearRampToValueAtTime(1350, t + k + 0.18); env(g.gain, t + k, 0.02, 0.14, 0.22); } },
     vrij(d, t) { for (const [m, k] of [[57, 0], [64, 0.04], [69, 0.08], [73, 0.12], [76, 0.16]]) I.pluck(d, t + k, m, 1.4, 0.42); I.bell(d, t + 0.3, 88, 1, 0.4); },
     kristal(d, t, o) { const n = o.n || 84; I.bell(d, t, n, 1.8, 0.5); I.bell(d, t + 0.05, n + 12, 1.1, 0.2); I.bell(d, t + 0.11, n + 19, 0.8, 0.1); d.connect(gain(0.6, rev)); },
+    piep(d, t, o) { const f = 880 + 700 * (o.k || 0); for (const [e, g] of [[0, 0.16], [0.075, 0.1]]) { T(d, t + e, 0.05, 'triangle', f, f, g, 0.003); } N(d, t, 0.05, 'bandpass', 2400, 2400, 2, 0.05, 0.002); d.connect(gain(0.35, rev)); },
+    toon(d, t, o) { const n = o.n || 60; I.bell(d, t, n, 0.9, 0.5); I.pluck(d, t, n, 0.7, 0.5); d.connect(gain(0.35, rev)); },
+    manta(d, t, o) { const up = o.k === 'lucht', z = o.k === 'zee'; for (const [e, f0, f1] of up ? [[0, 90, 420], [0.05, 180, 640]] : z ? [[0, 420, 110], [0.05, 260, 80]] : [[0, 320, 150], [0.05, 200, 120]]) T(d, t + e, 0.45, 'sawtooth', f0, f1, 0.1, 0.03); for (let k = 0; k < 4; k++) N(d, t + k * 0.07, 0.05, 'bandpass', 2100 + k * 260, 1500, 4, 0.3, 0.002); N(d, t + 0.1, 0.5, 'bandpass', up ? 500 : 1800, up ? 2600 : 500, 0.9, 0.28, 0.06); },
     ontdek(d, t) { [57, 60, 64, 69, 72, 76, 81, 84].forEach((m, i) => I.pluck(d, t + i * 0.055, m, 1.2, 0.34)); I.bell(d, t + 0.5, 88, 1.5, 0.45); for (const m of [45, 52, 57]) I.pad(d, t, m, 1.4, 0.9); d.connect(gain(0.5, rev)); },
     ronde(d, t) { chime(d, t, [79, 84, 91], 0.09, 0.5); },
     alarm(d, t) { for (const k of [0, 0.62, 1.24]) { const g = gain(0, d), f = filt('bandpass', 760, 1.2, g); for (const x of [392, 397, 588]) osc('sawtooth', x, t + k, t + k + 0.5, f); env(g.gain, t + k, 0.02, 0.4, 0.3, 0.9, 0.38); } },
@@ -6978,6 +7003,138 @@ return { mist, RAPT, race, KRC, IJS };
 
 </script>
 <script>
+// manta.js: the Manta, one vehicle for land, sky and sea. Its parts, the hiding place it stands in and the hall below (used by game.js)
+// Models look along +z, y is up. On land the wings lie folded on its back, in the air and under water they open.
+(() => {
+'use strict';
+window.BBManta = function (THREE, ART, RO, EIL) {
+const { rgb, mix, shade, quiet, rnd, fus, lathe, drum, cbox } = ART, { T } = EIL, PI = Math.PI, TAU = PI * 2, H90 = PI / 2, G = { f: 'g' }, SH = { f: 's' };
+const lerp = (a, b, t) => a + (b - a) * t, NV = '#1c3f66', NV2 = '#2c6796', BUIK = '#dfe8ee', CY = '#3ff6ff', DK = '#141b26', ST = '#8d99a6';
+
+// ---------- the body
+function lijf(b) {
+  const U = 20, S = [[-3.0, 0.16, 0.1, 1.16], [-2.6, 0.62, 0.3, 1.12], [-1.8, 1.08, 0.5, 1.06], [-0.6, 1.3, 0.6, 1.02], [0.6, 1.3, 0.58, 0.98], [1.6, 1.12, 0.47, 0.92], [2.3, 0.86, 0.32, 0.86], [2.75, 0.66, 0.17, 0.82], [2.92, 0.5, 0.07, 0.81]];
+  const kl = (r, q) => { const s = Math.sin(q / U * TAU); return s < -0.12 ? BUIK : s > 0.8 ? mix(rgb(NV), rgb(NV2), 0.55) : NV; }, R = fus(b, S, kl, { u: U }), top = (z, x) => { const s = ART.secAt(R, z), k = Math.min(0.98, Math.abs(x) / s[1]); return s[3] + s[2] * Math.sqrt(1 - k * k); };
+  // canopy: dark glass with a frame, and a narrow strip of light around it
+  fus(b, [[-0.75, 0.2, 0.1, 1.5], [-0.2, 0.62, 0.42, 1.42], [0.5, 0.74, 0.6, 1.32], [1.15, 0.62, 0.46, 1.2], [1.75, 0.24, 0.12, 1.14]], '#0c2436', { u: 16 });
+  quiet(b, () => {
+    for (const z of [-0.12, 0.72]) { const P = [], k = z < 0 ? [0.66, 0.45, 1.41] : [0.76, 0.6, 1.29]; for (let i = 0; i <= 12; i++) { const a = PI * i / 12; P.push([Math.cos(a) * k[0], k[2] + Math.sin(a) * k[1], z]); } b.tube(P, 0.045, 6, ST, 'plain', SH); }
+    b.tube([[0, 1.97, 0.5], [0, 1.85, 0.95], [0, 1.62, 1.35]], 0.03, 5, '#bfeaf5', 'plain', SH);
+    // the pattern of a ray: two bows of light on the back, spots behind them
+    for (const s of [-1, 1]) {
+      const P = []; for (let i = 0; i <= 10; i++) { const t = i / 10, x = s * (0.98 - 0.5 * Math.sin(t * PI * 0.5) ** 2), z = 0.5 - t * 2.3; P.push([x, top(z, x) + 0.02, z]); } b.tube(P, 0.05, 5, CY, 'plain', G);
+      for (const [x, z, q] of [[0.42, -1.35, 0.1], [0.62, -0.95, 0.075], [0.3, -1.85, 0.07]]) b.at(s * x, top(z, x) + 0.005, z, () => b.ball(0, 0, 0, q, 0.03, q, '#e9f6fb', 'plain', { u: 9, w: 5, f: 'g' }));
+      // the horns of a manta, with the headlights in them
+      b.tube([[s * 0.62, 0.84, 2.2], [s * 0.82, 0.86, 2.85], [s * 0.8, 0.82, 3.35], [s * 0.62, 0.78, 3.62]], [0.3, 0.24, 0.17, 0.05], 9, NV, 'plain', { f: 's', flat: 0.72 }); b.ball(s * 0.72, 0.82, 3.46, 0.13, 0.09, 0.15, '#f7fdff', 'plain', { u: 10, w: 7, f: 'g' });
+      // eyes on the side, like the animal
+      b.ball(s * 1.1, 1.02, 1.74, 0.13, 0.12, 0.2, DK, 'plain', { u: 10, w: 7, f: 's' }); b.ball(s * 1.2, 1.04, 1.8, 0.05, 0.06, 0.08, CY, 'plain', { u: 8, w: 6, f: 'g' });
+      // guns under the nose, and tubes for torpedoes
+      cbox(b, s * 0.98, 0.5, 1.62, 0.3, 0.26, 0.9, 0.06, DK, 'plain', SH); drum(b, s * 0.98, 0.56, 2.45, 0.075, 1.0, ST, 'z', { n: 10, f: 's' }); drum(b, s * 0.98, 0.56, 2.96, 0.1, 0.16, DK, 'z', { n: 10, f: 's' }); drum(b, s * 0.98, 0.56, 3.05, 0.05, 0.03, CY, 'z', { n: 9, f: 'g' });
+      drum(b, s * 0.36, 0.5, 1.7, 0.17, 1.2, ST, 'z', { n: 12, f: 's' }); drum(b, s * 0.36, 0.5, 2.31, 0.12, 0.04, '#0a0f16', 'z', { n: 12 });
+      // jets at the back
+      b.at(s * 0.52, 1.1, -2.35, () => { b.rx(-H90); lathe(b, [[0.36, -0.7], [0.4, 0.05], [0.34, 0.42], [0.27, 0.42], [0.25, 0.1]], 16, '#3a4654', 'plain', SH); b.cyl(0, 0.12, 0, 0.26, 0.26, 0.02, 14, '#8ff4ff', 'plain', G); });
+      // small fins on the tail
+      b.at(s * 0.86, 1.32, -1.75, () => { b.rz(-s * 0.42); const P = [[0, 0, 0.5], [0, 0.72, -0.35], [0, 0.72, -0.72], [0, 0, -0.62]], w = 0.05; b.poly(P.map(p => [w, p[1], p[2]]), NV2, 'plain', SH); b.poly(P.map(p => [-w, p[1], p[2]]).reverse(), NV2, 'plain', SH); for (let i = 0; i < 4; i++) { const p = P[i], q = P[(i + 1) % 4]; b.poly([[w, p[1], p[2]], [-w, p[1], p[2]], [-w, q[1], q[2]], [w, q[1], q[2]]], i === 1 ? CY : NV, 'plain', { f: i === 1 ? 'g' : 's' }); } });
+      b.box(s * 0.62, 0.98, -2.72, 0.34, 0.06, 0.06, '#ff4a5a', 'plain', G);
+    }
+    // the mouth: a wide slit with a grille of light
+    b.box(0, 0.74, 2.86, 0.86, 0.1, 0.12, '#0a0f16'); for (let k = -3; k <= 3; k++) b.box(k * 0.12, 0.75, 2.93, 0.03, 0.08, 0.02, CY, 'plain', G);
+    // gills on the belly
+    for (const s of [-1, 1]) for (let k = 0; k < 5; k++) b.at(s * (0.42 + k * 0.03), 0.46, 0.55 - k * 0.24, () => { b.ry(s * 0.35); b.box(0, 0, 0, 0.42, 0.03, 0.07, '#8fa3b2'); });
+  });
+}
+// ---------- a wing in two halves. x runs from the body to the tip, SPL = where it folds
+const SPAN = 4.1, SPL = 1.75, voor = x => lerp(1.15, -1.75, Math.pow(x / SPAN, 1.55)), achter = x => -1.75 + 0.55 * Math.sin(PI * Math.min(1, x / SPAN * 1.05)) * 0.8, dik = x => 0.27 * (1 - x / SPAN) + 0.035;
+function vleugel(b, s, deel) {
+  const x0 = deel ? SPL : -0.25, x1 = deel ? SPAN : SPL, n = deel ? 9 : 6, L = [], O = [[0, 0], [0.04, 0.5], [0.16, 0.92], [0.42, 1], [0.75, 0.55], [1, 0.06], [1, -0.06], [0.72, -0.42], [0.4, -0.62], [0.14, -0.56], [0.03, -0.3], [0, 0]], at = (x, u) => { const X = Math.max(0, x); return lerp(voor(X), achter(X), u); };
+  for (let i = 0; i <= n; i++) { const x = lerp(x0, x1, i / n), h = dik(Math.max(0, x)); L.push(O.map(([u, v]) => [s * (x - (deel ? SPL : 0)), v * h, at(x, u)])); }
+  b.grid(L, (r, q) => q > 5 ? BUIK : q === 0 || q === 11 ? NV2 : deel && r > n - 2 ? '#e9f1f5' : NV, 'plain', { f: 's', flip: s > 0, org: true });
+  for (const [r, e] of [[0, 1], [n, -1]]) { const P = L[r].slice(0, -1); b.poly((s * e > 0) ? P : P.slice().reverse(), DK, 'plain', SH); }
+  quiet(b, () => {
+    const lijn = (u, a, c, r) => { const P = []; for (let i = 0; i <= 8; i++) { const x = lerp(x0 + a[0], x1 - a[1], i / 8); P.push([s * (x - (deel ? SPL : 0)), dik(Math.max(0, x)) * (u < 0.1 ? 0.62 : 0.98) + 0.012, at(x, u)]); } b.tube(P, r, 5, c, 'plain', G); };
+    lijn(0.05, [deel ? 0.04 : 0.4, deel ? 0.12 : 0.04], CY, 0.035); if (!deel) lijn(0.62, [0.5, 0.1], '#e9f6fb', 0.02);
+    const x = deel ? SPL + 0.9 : 1.1, X = s * (x - (deel ? SPL : 0)); if (deel) { b.at(X, dik(x) * 0.95 + 0.01, at(x, 0.45), () => { b.ball(0, 0, 0, 0.2, 0.03, 0.2, '#e9f6fb', 'plain', { u: 12, w: 4 }); b.ball(0, 0.02, 0, 0.11, 0.03, 0.11, NV, 'plain', { u: 10, w: 4 }); }); const e = SPAN - 0.06; b.ball(s * (e - SPL), 0.02, at(e, 0.5), 0.09, 0.07, 0.2, s > 0 ? '#ff4a5a' : '#59ff8a', 'plain', { u: 8, w: 6, f: 'g' }); }
+    else { b.cyl(X, -0.17, at(x, 0.5), 0.5, 0.5, 0.33, 18, DK, 'plain', { f: 's', bot: true }); }   // ring for the lift fan
+  });
+}
+// the lift fan in the inner wing: spins in the air and under water
+function waaier(b) { b.cyl(0, 0.13, 0, 0.5, 0.46, 0.05, 20, '#10161f', 'plain', SH); quiet(b, () => { for (let k = 0; k < 6; k++) { b.push(); b.ry(k / 6 * TAU); b.tr(0.24, 0.19, 0); b.rx(0.5); b.box(0, 0, 0, 0.4, 0.02, 0.13, '#b8c6d2', 'plain', SH); b.pop(); } b.cyl(0, 0.17, 0, 0.1, 0.05, 0.08, 10, CY, 'plain', G); const P = []; for (let k = 0; k <= 22; k++) { const a = k / 22 * TAU; P.push([Math.cos(a) * 0.5, 0.18, Math.sin(a) * 0.5]); } b.tube(P, 0.035, 5, ST, 'plain', { f: 's', cap: false }); }); }
+// one piece of the tail; the last one has a sting of light
+function staart(b, k) { const r = 0.15 - k * 0.032, r1 = 0.15 - (k + 1) * 0.032; b.tube([[0, 0, 0.06], [0, 0, -0.42], [0, 0, -0.88]], [r, (r + r1) / 2, r1], 8, k % 2 ? NV2 : NV, 'plain', SH); if (k === 3) quiet(b, () => { b.tube([[0, 0, -0.84], [0, 0.03, -1.1], [0, 0, -1.4]], [0.05, 0.07, 0.008], 6, CY, 'plain', G); }); }
+function poot(b, s) { cbox(b, -s * 0.2, 0, 0, 0.3, 0.16, 0.36, 0.05, DK, 'plain', SH); }
+
+// ================= where it is hidden: a hill that looks like the land around it, with a steel hatch in front =================
+const klomp = (u, sd, n = 0.14) => ({ u, w: 8, n, sd, flat: true });
+function luik(b, z) {   // the hatch
+  b.at(0, 0, z, () => {
+    b.box(0, -0.3, -0.45, 4.2, 4.5, 1.1, '#5b6570', 'plain', SH); b.at(0, 1.95, 0.12, () => { b.rx(H90); b.cyl(0, 0, 0, 1.82, 1.82, 0.12, 30, '#3a434e', 'plain', SH); b.cyl(0, 0.1, 0, 1.6, 1.52, 0.12, 30, '#77838f', 'plain', SH); });
+    quiet(b, () => { for (let k = 0; k < 12; k++) { const a = k / 12 * TAU; b.ball(Math.cos(a) * 1.71, 1.95 + Math.sin(a) * 1.71, 0.26, 0.08, 0.08, 0.06, '#aab4be', 'plain', { u: 8, w: 5, f: 's' }); } const P = []; for (let k = 0; k <= 24; k++) { const a = k / 24 * TAU; P.push([Math.cos(a) * 0.62, 1.95 + Math.sin(a) * 0.62, 0.5]); } b.tube(P, 0.07, 7, '#c9412f', 'plain', { f: 's', cap: false }); for (let k = 0; k < 3; k++) { const a = k / 3 * TAU + 0.5; b.tube([[0, 1.95, 0.42], [Math.cos(a) * 0.62, 1.95 + Math.sin(a) * 0.62, 0.5]], 0.05, 6, '#c9412f', 'plain', SH); }
+      rogje(b, 0, 3.98, 0.12, 0.5); for (const s of [-1, 1]) { b.box(s * 1.98, 0.2, 0.14, 0.12, 3.6, 0.06, '#e2b53a'); for (let k = 0; k < 6; k++) b.box(s * 1.98, 0.35 + k * 0.6, 0.15, 0.12, 0.26, 0.06, '#22262c'); } b.box(0, -0.12, 1.25, 3.8, 0.2, 1.9, '#6b737c', 'plain', SH); });
+  });
+}
+function rogje(b, x, y, z, s) { b.at(x, y, z, () => { b.sc(s); const P = [[0, 0.5], [0.22, 0.34], [0.95, -0.02], [0.36, -0.16], [0.1, -0.3], [0.03, -0.9], [-0.03, -0.9], [-0.1, -0.3], [-0.36, -0.16], [-0.95, -0.02], [-0.22, 0.34]]; b.slab(P.reverse(), 0.06, 0.06, CY, 'plain', G); }); }
+T.mantabult = (b, w) => {
+  const r = rnd(w.length * 7 + 3);
+  if (w === 'mil') {   // an old bunker under grass, with a camouflage net and sandbags
+    b.ball(0, -0.4, -1.4, 7.2, 5.6, 5.3, '#66743f', 'leaf', klomp(18, 2, 0.06)); b.ball(-5, -0.3, 0.6, 3.2, 3, 3.4, '#5a6a38', 'leaf', klomp(12, 5, 0.08)); b.ball(5.2, -0.3, 0.4, 3.1, 2.8, 3.2, '#6d7a45', 'leaf', klomp(12, 8, 0.08)); luik(b, 4.3);
+    quiet(b, () => { const N = []; for (let i = 0; i <= 8; i++) { const row = []; for (let j = 0; j <= 9; j++) { const x = lerp(-4.6, 4.6, j / 9), z = lerp(2.9, -4.8, i / 8), q = Math.max(0, 1 - (x / 7.6) ** 2 - ((z + 1.4) / 5.8) ** 2); row.push([x, -0.2 + 5.72 * Math.sqrt(q) + 0.1 * Math.sin(i * 2 + j * 3), z]); } N.push(row); } b.grid(N, (i, j) => ['#55613a', '#7a7a4a', '#3f4a2c', '#8a7f55'][(i * 3 + j * 5 + (i * j) % 3) % 4], 'camo', { f: 'd' });
+      for (const s of [-1, 1]) for (let q = 0; q < 3; q++) for (let k = 0; k < 4 - q; k++) b.at(s * (2.75 + (k + q * 0.5) * 0.95), 0.2 + q * 0.42, 5.1 + (k % 2) * 0.08, () => { b.rz((r() - 0.5) * 0.12); b.ball(0, 0, 0, 0.54, 0.26, 0.36, k % 2 ? '#b8a678' : '#a8966a', 'fabric' in ART.K ? 'fabric' : 'plain', { u: 10, w: 6, flat: true }); });
+      b.tube([[-1.9, 4.6, -1], [-1.9, 7.4, -1]], 0.07, 6, '#3a4038'); b.ball(-1.9, 7.45, -1, 0.12, 0.12, 0.12, '#ff4a3a', 'plain', { u: 8, w: 6, f: 'g' }); });
+  } else if (w === 'race') {   // a heap of old tyres and straw behind a row of barrels: what is left after a race
+    b.ball(0, -0.6, -1.4, 6.6, 4.8, 5.4, '#7b8a4e', 'leaf', klomp(16, 3, 0.07)); luik(b, 4.1);
+    const band = (x, y, z, k, a = 0, t = 0) => b.at(x, y, z, () => { b.ry(a); b.rx(t); lathe(b, [[0.5, 0.02], [0.86, 0], [0.98, 0.14], [0.98, 0.4], [0.86, 0.54], [0.5, 0.52], [0.5, 0.02]], 14, k % 5 === 2 ? '#c4362a' : k % 5 === 4 ? '#e9e6dc' : '#26282d', 'plain'); });
+    let k = 0; for (const s of [-1, 1]) { for (const [x, z, n] of [[2.95, 4.6, 6], [4.85, 4.1, 5], [3.9, 2.9, 7], [5.7, 2.2, 4], [5.0, 0.4, 5], [6.4, -0.6, 3], [5.4, -2.6, 4]]) for (let q = 0; q < n; q++) band(s * x + (r() - 0.5) * 0.16, q * 0.53 - 0.1, z + (r() - 0.5) * 0.16, k++); for (const [x, z, y] of [[1.4, 1.2, 4.0], [2.9, 0.2, 3.5], [1.0, -1.6, 4.1], [3.2, -2.2, 3.0], [0.3, 2.5, 3.6]]) band(s * x, y, z, k++, r() * 3, 0.25 + r() * 0.3); }
+    quiet(b, () => { for (const [x, y, z, a] of [[-6.6, 0, 4.2, 0.4], [6.8, 0, 4.4, -0.3], [-1.6, 4.35, 0, 0.2]]) b.at(x, y, z, () => { b.ry(a); b.box(0, -0.1, 0, 2.2, 1.0, 1.1, '#dcb65a', 'thatch'); for (const u of [-0.6, 0.6]) b.box(u, -0.11, 0, 0.06, 1.03, 1.13, '#8a5a30'); }); b.at(2.2, 4.4, -0.6, () => { b.rz(-0.25); b.box(0, 0, 0, 0.1, 2.6, 0.1, '#d8dce0', 'plain', SH); for (let i = 0; i < 4; i++) for (let j = 0; j < 3; j++) b.box(0.28 + i * 0.34, 1.55 + j * 0.34, Math.sin(i) * 0.06, 0.34, 0.34, 0.03, (i + j) % 2 ? '#1b1e23' : '#f4f4f0'); }); });
+  } else if (w === 'desert') {   // sandstone with the sand blown up against it
+    b.ball(0, 0.2, -1.0, 6.2, 5.6, 5.0, '#c98f55', 'gravel', klomp(14, 4)); b.ball(-4.4, 0, 0.6, 3.4, 4.0, 3.4, '#b87c46', 'gravel', klomp(11, 6)); b.ball(4.6, 0, 0.2, 3.3, 3.2, 3.4, '#d09a60', 'gravel', klomp(11, 9)); b.ball(1.2, 3.6, -1.4, 3.4, 3.0, 3.0, '#bf8450', 'gravel', klomp(11, 12)); luik(b, 4.2);
+    quiet(b, () => { for (const [x, z, a, h, c] of [[-4.6, 3.6, 3.4, 1.3, 2.6], [4.9, 3.4, 3.2, 1.0, 2.6], [0, -5.4, 6, 1.6, 3], [6.6, -1.6, 2.6, 1.1, 3.2]]) b.ball(x, -0.25, z, a, h, c, '#e3c184', 'gravel', { u: 14, w: 6, flat: true });
+      b.at(-3.5, 0.85, 5.3, () => { b.ry(0.5); b.sc(0.8); fus(b, [[-0.5, 0.3, 0.26, 0.05], [0, 0.42, 0.34, 0.02], [0.5, 0.26, 0.24, -0.08], [1.0, 0.18, 0.13, -0.14]], '#f1e9d6', { u: 10, f: 'm' }); for (const s of [-1, 1]) { b.tube([[s * 0.36, 0.2, -0.2], [s * 0.95, 0.35, -0.2], [s * 1.2, 0.8, -0.1]], [0.13, 0.1, 0.02], 7, '#d8c9a4'); b.ball(s * 0.32, 0.08, 0.2, 0.12, 0.12, 0.1, '#2a221a', 'plain', { u: 8, w: 5 }); } });
+      const cac = (x, z, h) => b.at(x, 0, z, () => { b.tube([[0, -0.2, 0], [0, h * 0.5, 0], [0, h, 0]], [0.36, 0.38, 0.28], 9, '#5f8f4a', 'plain'); b.ball(0, h, 0, 0.28, 0.24, 0.28, '#5f8f4a', 'plain', { u: 9, w: 6 }); for (const s of [-1, 1]) b.tube([[0, h * (0.4 + s * 0.08), 0], [s * 0.85, h * (0.42 + s * 0.08), 0], [s * 0.9, h * (0.72 + s * 0.08), 0]], [0.2, 0.22, 0.17], 8, '#6a9c52'); b.ball(0.08, h + 0.24, 0, 0.16, 0.12, 0.16, '#ff7ab0', 'plain', { u: 8, w: 5 }); }); cac(6.2, 3.6, 3.2); cac(-6.8, 1.6, 2.4); });
+  } else {   // boulders in the mountains, moss and two small firs
+    b.ball(0, 0.3, -1.1, 6.3, 5.8, 5.2, '#7d8178', 'gravel', klomp(14, 7)); b.ball(-4.7, 0, 0.8, 3.4, 3.8, 3.4, '#6e736b', 'gravel', klomp(11, 3)); b.ball(4.7, 0, 0.5, 3.4, 4.3, 3.4, '#888c82', 'gravel', klomp(11, 5)); b.ball(-1.6, 3.8, -1.6, 3.2, 2.8, 2.8, '#747970', 'gravel', klomp(11, 14)); luik(b, 4.3);
+    quiet(b, () => { for (const [x, y, z, a, h, c] of [[-1.6, 6.0, -1.5, 2.3, 0.75, 2.1], [-4.8, 3.2, 0.7, 2.2, 0.75, 2.2], [4.8, 3.7, 0.4, 2.2, 0.75, 2.2], [2.4, 4.6, -0.6, 1.9, 0.75, 1.8]]) b.ball(x, y, z, a, h, c, '#5f8a42', 'leaf', { u: 13, w: 7, n: 0.08, sd: x }); const den = (x, z, h) => b.at(x, 0, z, () => { b.cyl(0, -0.3, 0, 0.2, 0.12, h * 0.6, 7, '#6b4a30', 'bark'); for (let k = 0; k < 4; k++) b.cyl(0, h * (0.2 + k * 0.19), 0, h * (0.26 - k * 0.055), 0.02, h * 0.34, 9, k % 2 ? '#3f6a42' : '#356039', 'leaf'); }); den(6.5, 3.6, 4.6); den(-6.8, 3.0, 3.6); den(5.9, -3.6, 5.2); });
+    b.ball(-3.3, 0, 5.2, 1.1, 0.95, 0.9, '#767b72', 'gravel', klomp(9, 21)); b.ball(3.5, 0, 5.4, 0.9, 0.8, 0.9, '#8b8f86', 'gravel', klomp(9, 23));
+  }
+};
+
+// ================= the hall below: the Manta behind bars of light. Remember the colours, then the bars go away =================
+const KL = ['#ff4a5a', '#ffd23f', '#4dff7a', '#4a9bff'], KN = ['rood', 'geel', 'groen', 'blauw'];
+Object.assign(RO.KIND, { mantahal: { size: [25, 19, 9], dx: 0, name: ['De Manta-basis'], fn(R, v, r, q, w, d) {
+  R.kaal = true; const M = R.hal = { t0: -1, L: [], druk: [-9, -9, -9, -9], vrij: false }; R.light = { ...R.light, bg: '#050d16', sky: '#cfe9f5', gr: '#3f6478', hi: 0.86, sun: '#e6f6ff', si: 0.95 };
+  R.shell({ wall: ['#3b5468', 'plain'], floor: ['#50687a', 'tiles' in ART.K ? 'tiles' : 'plain'], ceil: ['#24384a', 'plain'], skirt: false, cap: '#15222f', out: '#101a24', mat: '#2f8fa8', dc: '#77838f', dh: 4.6, door: false });
+  // pool of light in the middle, with a ring of steps
+  R.b.cyl(0, 0, -0.6, 5.7, 5.5, 0.16, 36, '#2b4254', 'plain', SH); quiet(R.b, () => { R.b.cyl(0, 0.16, -0.6, 5.1, 5.1, 0.03, 36, '#0e3a52', 'plain', SH); R.b.cyl(0, 0.185, -0.6, 4.5, 4.5, 0.02, 36, '#1f9cc0', 'plain', G); R.b.cyl(0, 0.2, -0.6, 4.2, 4.2, 0.02, 36, '#0f4a66', 'plain', SH); for (let k = 0; k < 24; k++) { const a = k / 24 * TAU; R.b.at(Math.cos(a) * 5.4, 0.15, -0.6 + Math.sin(a) * 5.4, () => { R.b.ry(-a); R.b.box(0, 0, 0, 0.26, 0.03, 0.5, k % 2 ? '#e2b53a' : '#1b222b'); }); } });
+  // the bars of light around it
+  const PL = []; for (let k = 0; k < 8; k++) { const a = (k + 0.5) / 8 * TAU; PL.push([Math.cos(a) * 5.05, -0.6 + Math.sin(a) * 5.05, a]); }
+  for (const [x, z, a] of PL) R.put(b => { b.cyl(0, 0, 0, 0.36, 0.28, 0.6, 12, DK, 'plain', SH); quiet(b, () => { b.cyl(0, 0.6, 0, 0.2, 0.2, 0.05, 10, '#ff5a7a', 'plain', G); }); }, x, z, 0, 0.3, 0.3, 1);
+  R.move(b => { for (const [x, z, a] of PL) b.cyl(x, 0, z, 0.035, 0.035, 6.4, 6, '#ff5a7a', 'plain', { f: 'g', noTop: true }); for (const y of [2.1, 4.4]) { const P = []; for (let k = 0; k <= 40; k++) { const a = k / 40 * TAU; P.push([Math.cos(a) * 5.05, y, -0.6 + Math.sin(a) * 5.05]); } b.tube(P, 0.03, 5, '#ff5a7a', 'plain', { f: 'g', cap: false }); } }, 0, 0, 0, 0, (g, t) => { const o = M.vrij ? Math.max(0, 1 - (t - M.vrij) * 1.6) : 1; g.visible = o > 0.02 && !(o < 1 && Math.sin(t * 50) < 0); g.scale.y = Math.max(0.02, o); });
+  R.solid(0, -0.6, 5.1, 3.0, 6); R.solid(0, -0.6, 3.0, 5.1, 6); R.solid(0, -0.6, 4.2, 4.2, 6);
+  // four big lamps on the back wall: they show the colours
+  R.wall('N', 0, b => { b.box(0, 3.1, 0.12, 12.4, 3.5, 0.3, '#1b2733', 'plain', SH); quiet(b, () => { for (const y of [3.0, 6.5]) b.box(0, y, 0.18, 12.7, 0.14, 0.4, ST, 'plain', SH); KL.forEach((c, i) => b.at(-4.35 + i * 2.9, 4.85, 0.3, () => { b.rx(H90); b.cyl(0, 0, 0, 1.18, 1.18, 0.1, 26, '#59656f', 'plain', SH); b.cyl(0, 0.1, 0, 1.0, 0.94, 0.06, 26, mix(rgb(c), rgb('#141d27'), 0.72), 'plain', SH); })); rogje(b, 0, 7.35, 0.12, 0.62); }); });
+  KL.forEach((c, i) => R.move(b => { b.rx(H90); b.cyl(0, 0, 0, 1.0, 0.96, 0.08, 26, c, 'plain', G); b.cyl(0, 0.08, 0, 0.6, 0.56, 0.03, 22, mix(rgb(c), rgb('#ffffff'), 0.55), 'plain', G); }, -4.35 + i * 2.9, 4.85, -d + 0.58, 0, (g, t) => { g.visible = R.mkAan(i, t); }));
+  // which lamp is on now, and the tone that goes with it
+  R.mkAan = (i, t) => { if (M.vrij) return Math.floor((t - M.vrij) * 9) % 4 === i || t - M.vrij > 1.6; if (t - M.druk[i] < 0.42) return true; const u = t - M.t0; if (M.t0 < 0 || u < 0) return false; const k = Math.floor(u / 0.78); if (k >= M.L.length) { if (i === 3) { M.t0 = -1; if (R.mkKlaar) R.mkKlaar(); } return false; } if (i === 0 && M.k !== k) { M.k = k; if (R.mkToon) R.mkToon(M.L[k]); } return M.L[k] === i && u % 0.78 < 0.56; };
+  // four desks with a button, each in its own colour
+  const KP = [-6.6, -2.4, 2.4, 6.6];
+  KL.forEach((c, i) => { const x = KP[i], z = 5.9; R.put(b => { b.cyl(0, 0, 0, 0.72, 0.5, 1.35, 16, '#2c3a47', 'plain', SH); b.at(0, 1.35, 0, () => { b.cyl(0, 0, 0, 0.78, 0.7, 0.12, 20, ST, 'plain', SH); }); quiet(b, () => { b.cyl(0, 0.02, 0, 0.98, 0.98, 0.05, 22, mix(rgb(c), rgb('#141d27'), 0.4), 'plain', SH); b.box(0, 0.5, 0.6, 0.5, 0.42, 0.06, mix(rgb(c), rgb('#141d27'), 0.25)); }); }, x, z, 0, 0.75, 0.75, 1.6);
+    R.move(b => { b.cyl(0, 0, 0, 0.5, 0.44, 0.24, 20, mix(rgb(c), rgb('#20262e'), 0.18), 'plain', SH); quiet(b, () => { b.ball(0, 0.22, 0, 0.42, 0.13, 0.42, c, 'plain', { u: 16, w: 6, f: 'g' }); }); }, x, 1.45, z, 0, (g, t) => { const o = t - M.druk[i]; g.position.y = 1.45 - (o >= 0 && o < 0.3 ? 0.14 * Math.sin(o / 0.3 * PI) : 0); });
+    R.spot('mantaknop', x, z + 1.65, { n: 'Druk op ' + KN[i], kl: i, hx: x, hz: z }); });
+  R.put(b => { cbox(b, 0, 0, 0, 1.7, 1.3, 0.9, 0.1, '#2c3a47', 'plain', SH); quiet(b, () => { b.at(0, 1.3, 0.1, () => { b.rx(-0.5); b.box(0, 0, 0, 1.5, 0.08, 0.8, DK, 'plain', SH); KL.forEach((c, i) => b.box(-0.51 + i * 0.34, 0.09, 0, 0.24, 0.02, 0.4, c, 'plain', G)); }); }); }, 10.9, 7.0, -0.7, 0.8, 0.8, 1.6).spot('mantakijk', 10.0, 8.0, { n: 'Laat de kleuren nog eens zien', hx: 10.9, hz: 7.0 });
+  // workshop along the walls: tools, a spare wing, tanks, screens, a map of land, sky and sea
+  R.L(b => { cbox(b, 0, 0, 0, 5.2, 1.5, 1.1, 0.06, '#36485a', 'plain', SH); quiet(b, () => { b.box(0, 1.5, 0, 5.3, 0.1, 1.2, '#8a6a42', 'planks'); b.at(-1.6, 1.6, 0, () => { b.box(0, 0, 0, 0.8, 0.32, 0.45, '#c9412f', 'plain', SH); b.tube([[-0.25, 0.32, 0], [0, 0.5, 0], [0.25, 0.32, 0]], 0.04, 5, DK); }); drum(b, 0.2, 1.86, 0, 0.26, 0.2, '#26282d', 'z', { n: 16 }); b.tube([[1.0, 1.66, 0.2], [1.9, 1.66, -0.1]], 0.05, 6, ST, 'plain', SH); b.ball(1.95, 1.66, -0.12, 0.12, 0.06, 0.12, ST, 'plain', { u: 9, w: 5, f: 's' }); for (let k = 0; k < 6; k++) b.box(-2 + k * 0.75, 3.0, -0.42, 0.12, 0.9 - (k % 3) * 0.18, 0.08, k % 2 ? '#e2b53a' : ST, 'plain', SH); b.box(0, 3.95, -0.46, 4.8, 0.12, 0.1, '#1b2733'); }); }, -2.2, 2.65, 0.6, 1.6);
+  R.E(b => { for (let k = 0; k < 3; k++) b.at(-1.7 + k * 1.7, 0, 0, () => { b.cyl(0, 0.2, 0, 0.66, 0.66, 2.7, 16, ['#ff9a3a', '#4a9bff', '#e9eef2'][k], 'plain', SH); b.ball(0, 2.9, 0, 0.66, 0.4, 0.66, ['#ff9a3a', '#4a9bff', '#e9eef2'][k], 'plain', { u: 16, w: 6, f: 's' }); quiet(b, () => { b.cyl(0, 3.2, 0, 0.12, 0.12, 0.3, 8, ST, 'plain', SH); b.cyl(0, 1.2, 0, 0.69, 0.69, 0.3, 16, '#ffffff', 'plain', SH); }); }); }, -4.4, 2.6, 0.75, 3.2);
+  R.wall('W', -6.6, b => { b.box(0, 2.6, 0.1, 2.6, 2.2, 0.16, '#0c1722', 'plain', SH); quiet(b, () => { b.box(0, 2.75, 0.19, 2.3, 0.6, 0.02, '#1f7fb0', 'plain', G); b.box(0, 3.35, 0.19, 2.3, 0.45, 0.02, '#c9a45a', 'plain', G); b.box(0, 3.8, 0.19, 2.3, 0.85, 0.02, '#8fd0ff', 'plain', G); for (const y of [3.0, 3.52, 4.2]) rogje(b, y === 3.52 ? 0.6 : -0.5, y, 0.2, 0.26); }); });
+  R.wall('E', 2.6, b => { for (let k = 0; k < 3; k++) { b.box(-1.7 + k * 1.7, 2.7, 0.12, 1.5, 1.1, 0.14, '#0c1722', 'plain', SH); quiet(b, () => { b.box(-1.7 + k * 1.7, 2.8, 0.2, 1.3, 0.9, 0.02, ['#0f4a3a', '#123a5a', '#3a2a5a'][k], 'plain', G); for (let i = 0; i < 5; i++) b.box(-2.2 + k * 1.7 + i * 0.25, 2.9, 0.225, 0.14, 0.15 + ((i * 7 + k * 3) % 5) * 0.12, 0.01, [CY, '#4dff7a', '#ffd23f'][k], 'plain', G); }); } });
+  R.put(b => { quiet(b, () => { for (let k = 0; k < 4; k++) b.box((k % 2) * 1.35 - 0.6, k > 1 ? 1.2 : 0, 0, 1.25, 1.2, 1.25, k % 2 ? '#7a5a36' : '#8a6a42', 'planks'); rogje(b, 0.1, 1.75, 0.63, 0.4); }); b.cast && b.box(0, 0, 0, 0.01, 0.01, 0.01, DK); }, -w + 1.8, d - 1.6, 0.2, 1.5, 0.9, 2.4);
+  for (const [x, z] of [[-7.5, -3], [7.5, -3], [-7.5, 4], [7.5, 4]]) R.hang(b => quiet(b, () => { b.box(0, -0.5, 0, 3.2, 0.14, 0.7, '#1b2733', 'plain', SH); b.box(0, -0.54, 0, 2.9, 0.05, 0.45, '#eafcff', 'plain', G); for (const s of [-1, 1]) b.tube([[s * 1.2, 0, 0], [s * 1.2, -0.4, 0]], 0.03, 4, ST); }), x, z);
+  R.coin(-10.6, 4.6, 10.6, 3.2, 10.4, 0.6, -9.6, 1.6, -8.6, 7.8, 0, 8.2, -6.6, -6.6, 6.6, -6.6);
+} } });
+return { lijf, vleugel, waaier, staart, poot, SPL, KL, KN };
+};
+})();
+
+</script>
+<script>
 // Blokkenbende — open-world chase game on a few islands.
 (() => {
 'use strict';
@@ -7155,7 +7312,7 @@ function reserved(x, z, p = 8) {
   if (TUN && inRect(x, z, TUN.box, 6)) return true;
   for (const q of NESTS) if (Math.hypot(x - q.x, z - q.z) < q.r + p) return true;
   for (const q of PADS) if (Math.hypot(x - q.x, z - q.z) < 11 + p) return true;
-  if (Math.hypot(x - GROT.x, z - GROT.z) < 12 + p) return true;
+  if (Math.hypot(x - GROT.x, z - GROT.z) < 12 + p || Math.hypot(x - HOL.x, z - HOL.z) < 13 + p) return true;
   if (x > 9000 && moonReserved(x, z)) return true;
   for (const q of GATES) if (Math.abs(x - q.x - q.dx * 8) < 15 + p && Math.abs(z - q.z - q.dz * 8) < 15 + p) return true;
   if (Math.abs(x - ZOO.x) < 112 && Math.abs(z - ZOO.z) < 92) return true;
@@ -7194,6 +7351,7 @@ const RO = window.BBRooms(THREE, ART);   // the inside of the houses, see rooms.
 const KA = window.BBKamers(THREE, ART, RO);   // upper floors, secret rooms and things for sale, see kamers.js
 const BA = window.BBBad(THREE, ART, RO, KA);   // the swimming paradise, see bad.js
 const EIL = window.BBEil(THREE, ART, RO, KA); EIL.init({ fbm, sm, hash, th: () => VAR.th });   // the five newest secret islands, see eiland.js
+const MNT = window.BBManta(THREE, ART, RO, EIL);   // the Manta: parts, hiding place and the hall below, see manta.js
 const GH = window.BBGeheim(THREE, ART, RO, EIL, { fbm, sm });   // the island and the cave that are on no map, see geheim.js
 const PITS = window.BBPit(THREE, ART);   // the inside of the vehicles, see pit.js
 const ZEE = window.BBSea(THREE, ART);    // everything under water, see zee.js
@@ -7695,6 +7853,10 @@ function newIslandStatics() {
     brug: (dx, dz) => { for (const [a, b0, c, d, h] of EIL.BRUGP) PLATS.push(Object.assign([x + dx + a, z + dz + b0, x + dx + c, z + dz + d], { h })); },
   }));
   sfBuild();
+  if (HOL.x < 9e4) {
+    const { x, z, b } = HOL, y = gh(x, z), g = new THREE.Group(); EIL.inst(g, 'mantabult', [b], x, y, z); WG.add(g);
+    solid(x, z - 0.7, 5.4, 5.4, y + 5.4, { in: 'mantahal', iv: 0 }); for (const s of [-1, 1]) solid(x + s * 6, z + (b === 'race' ? 0.8 : 0), 2, 3.4, y + 3);
+  }
   if (GROT.x < 9e4) { const y = gh(GROT.x, GROT.z), g = new THREE.Group(); EIL.inst(g, 'ijsheuvel', [], GROT.x, y, GROT.z); WG.add(g); solid(GROT.x, GROT.z - 0.2, 6.3, 5.3, y + 6, { in: 'ijsgrot', iv: 0 }); solid(GROT.x + 1.6, GROT.z - 5.4, 2.8, 1.6, y + 3); }
   for (const n of NESTS) { const g = new THREE.Group(), y = groundY(n.x, n.z); g.position.set(n.x, y, n.z); const k = n.b === 'castle' ? 'groen' : 'rood'; ART.inst(g, 'nest' + k, b => { nestRocks[k] = ART.dragonNest(b, k === 'groen'); }); g.userData.own = true; WG.add(g); for (const [x, z, r] of nestRocks[k]) solid(n.x + x, n.z + z, r * 0.9, r * 0.9, y + r); }
   if (TUN) buildTunnel();
@@ -7796,6 +7958,30 @@ function findGrot() {
   if (!best) return; Object.assign(GROT, best);
   const i0 = Math.floor((best.x - 40 - X0) / STEP), j0 = Math.floor((best.z - 40 - Z0) / STEP);
   for (let j = Math.max(0, j0); j <= Math.min(N - 1, j0 + 9); j++) for (let i = Math.max(0, i0); i <= Math.min(N - 1, i0 + 9); i++) { const o = j * N + i, k = 1 - sm(18, 32, Math.hypot(X0 + i * STEP - best.x, Z0 + j * STEP - best.z)); if (H[o] > -1) H[o] += (best.h - H[o]) * k; }
+}
+// the hall of the Manta: army base, race track, desert or mountains. It is on no map; a radio signal gives it away
+const HOL = { x: 1e5, z: 1e5, h: 0, b: '', t: 0, op: 0, tip: false, tx: '' };
+function findHol() {
+  const R = mulberry(SALT * 53 + 29), L = ['mil', 'race', 'desert', 'mount'], n = Math.floor(R() * 4); let best = null, bv = 1e9;
+  for (let g = 0; g < 4 && bv > 12; g++) {   // the next island when there is no good place on this one
+    const b = L[(n + g) % 4], I = IS[b], Q = SPOTS.filter(s => s.b === b);
+    for (let k = 0; k < 900; k++) {
+      const a = R() * 6.283, d = (0.25 + R() * 0.62) * I.r, x = Math.round(I.x + Math.cos(a) * d * I.sx), z = Math.round(I.z + Math.sin(a) * d * I.sz); let lo = gh(x, z), hi = lo, bad = reserved(x, z, 20) ? 90 : 0; if (lo < -0.2 || biomeAt(x, z) !== b) continue;
+      for (let q = 0; q < 16; q++) { const e = q * 0.3927, r = q % 2 ? 17 : 9, u = x + Math.cos(e) * r, w = z + Math.sin(e) * r, h = gh(u, w); lo = Math.min(lo, h); hi = Math.max(hi, h); if (reserved(u, w, 7)) bad += 16; } for (const s of Q) if (Math.hypot(s.wx - x, s.wz - z) < 34) bad += 40; if (inCity(x, z)) bad += 60; if (Math.hypot(x - TOWN.x, z - TOWN.z) < 120) bad += 60;
+      const v = (hi - lo) * 0.8 + bad + (lo < -0.1 ? 20 - lo * 6 : 0) + g * 3 + R() * 2.5; if (v < bv) { bv = v; best = { x, z, b, h: Math.max(0, lo + (hi - lo) * 0.45) }; }
+    }
+  }
+  if (!best) return; Object.assign(HOL, best);
+  const i0 = Math.floor((best.x - 34 - X0) / STEP), j0 = Math.floor((best.z - 34 - Z0) / STEP);
+  for (let j = Math.max(0, j0); j <= Math.min(N - 1, j0 + 8); j++) for (let i = Math.max(0, i0); i <= Math.min(N - 1, i0 + 8); i++) { const o = j * N + i, k = 1 - sm(17, 27, Math.hypot(X0 + i * STEP - best.x, Z0 + j * STEP - best.z)); if (H[o] > -1) H[o] += (best.h - H[o]) * k; }
+}
+const HOLW = { mil: 'de legerbasis', race: 'het circuit', desert: 'de woestijn', mount: 'de bergen' };
+function holStep(dt) {   // your radio picks up a signal: faster beeps and more bars when you get closer
+  HOL.tx = ''; const m = me(); if (!m || realm !== 'earth' || HOL.x > 9e4 || HOUSE || mpOn() || FOUND.has('manta') || state !== 'play') return;
+  const d = dist(m, HOL), daar = biomeAt(m.x, m.z) === HOL.b && !isWaterAt(m.x, m.z); if (!HOL.tip) { HOL.op = daar || d < 170 ? HOL.op + dt : 0; if (HOL.op > 5) { HOL.tip = true; SND.sfx('radio'); flash('Je radio kraakt… hier ergens zendt iets een geheim signaal uit. Volg de piepjes!', 4600); HOL.t = 2; } return; }
+  if (d > 260 || (m.y || 0) > gh(m.x, m.z) + 60) return; const k = clamp(1 - (d - 14) / 246, 0, 1), n = d < 24 ? 5 : d < 60 ? 4 : d < 110 ? 3 : d < 175 ? 2 : 1; HOL.tx = 'Signaal ' + '●'.repeat(n) + '○'.repeat(5 - n) + (n > 4 ? ' Hier is het! Zoek het luik' : '');
+  if ((HOL.t -= dt) <= 0) { HOL.t = 0.32 + (1 - k) * 2.1; SND.sfx('piep', { k }); }
+  if (d < 60 && Math.random() < dt * 2.2) fx.add({ kind: 'spark', x: HOL.x + rn(9), y: HOL.h + 5 + Math.random() * 2, z: HOL.z - 1 + rn(6), vx: 0, vy: 2.5, vz: 0, s0: 0.2, s1: 1, life: 0.9, c: '#3ff6ff' });
 }
 function grotStep(dt) {   // outside: a twinkle when you are near, and a soft sound of glass from a little further away
   const m = me(); if (!m || realm !== 'earth' || GROT.x > 9e4) return; const d = dist(m, GROT); if (d > 100) return;
@@ -8218,9 +8404,9 @@ function buildWorld(seed) {
   VAR = VARIANTS[seed ? Math.floor(mulberry(seed ^ 0x5bd1e995)() * VARIANTS.length) : nextVariant()]; TH = THEMES[VAR.th];
   SALT = seed ? seed % 9973 : Math.floor(Math.random() * 9973); applyTheme();
   for (const c of cells.values()) scene.remove(c.g); cells.clear(); lastCi = lastCj = 1e9;
-  XPRC = new Set(); TUN = null; NESTS.length = 0; PADS.length = 0; GATES.length = TUBES.length = 0; tubeOff(); FOUND.clear(); SPY.clear(); GEHEIM.dino = false; GROT.x = GROT.z = 1e5;
+  XPRC = new Set(); TUN = null; NESTS.length = 0; PADS.length = 0; GATES.length = TUBES.length = 0; tubeOff(); FOUND.clear(); SPY.clear(); GEHEIM.dino = false; GROT.x = GROT.z = 1e5; Object.assign(HOL, { x: 1e5, z: 1e5, op: 0, tip: false, tx: '' });
   STATIC.length = 0; PLATS.length = 0; PLATN = -1; bunkerFound = labFound = spaceFound = false; lapStart = -1; lapSide = 0;
-  rng = seed ? mulberry(seed) : Math.random; genLayout(); rng = Math.random; buildTerrain(); genFeatures(); flattenRoads(); findTunnel(); buildExpress(); findNests(); findPads(); findGrot(); findTubes(); duikHuts(); digTrogs(); refreshGround(); buildStatics(); buildStatics2(); buildGates(); bakeSites(); buildTrains(); buildWorldMap();
+  rng = seed ? mulberry(seed) : Math.random; genLayout(); rng = Math.random; buildTerrain(); genFeatures(); flattenRoads(); findTunnel(); buildExpress(); findNests(); findPads(); findGrot(); findHol(); findTubes(); duikHuts(); digTrogs(); refreshGround(); buildStatics(); buildStatics2(); buildGates(); bakeSites(); buildTrains(); buildWorldMap();
   const mn = $('mapn'); if (mn) mn.textContent = 'Kaart: ' + VAR.n;
   freshWorld = true;
 }
@@ -8701,6 +8887,7 @@ const VT = {
   spook: { name: 'Spookauto', kind: 'car', L: 5.2, W: 3, max: 40, turn: 3.4, grip: 7, r: 1.8, hp: 500, custom: true, secret: true },
   laserbike: { name: 'Laserfiets', kind: 'car', L: 3.8, W: 1.4, max: 62, turn: 4, grip: 8, r: 1.3, hp: 320, gun: 'laser', custom: true, secret: true },
   ijsracer: { name: 'IJsracer', kind: 'car', L: 5.4, W: 3.1, max: 60, turn: 3.7, grip: 7.5, r: 1.85, hp: 700, custom: true, secret: true, ijs: true },
+  manta: { name: 'Manta', kind: 'car', L: 6.4, W: 3.1, max: 80, turn: 3.5, grip: 8, r: 1.95, hp: 3000, custom: true, secret: true, gun: 'laser', vorm: 'land' },   // drives, flies and dives: see MVT
   raptor: { name: 'Raptor', kind: 'car', animal: true, custom: true, pivot: true, L: 5, W: 1.7, max: 42, turn: 3.5, grip: 10, r: 1.4, hp: 650 },
   gouden: { name: 'Gouden bolide', kind: 'car', L: 5.2, W: 3, max: 66, turn: 3.8, grip: 9, r: 1.8, hp: 450, custom: true, secret: true },
   yeti: { name: 'Yeti', kind: 'car', animal: true, custom: true, pivot: true, crush: true, amph: true, L: 4, W: 2.8, max: 28, turn: 3, grip: 8, r: 2.1, hp: 1500, secret: true },
@@ -8750,6 +8937,8 @@ for (const k in VT) if (!VT[k].pol && k !== 'copheli' && k !== 'copboat' && k !=
 // hit box: half width and half length, a little bigger than what you see; it turns with the vehicle
 const HB = { tapijt: [1.9, 3.5], bezem: [1, 3.3], heli: [2.2, 4.6], copheli: [2.2, 4.6], armyheli: [2.2, 4.6], plane: [3.6, 5], jet: [3.2, 5.8], ufo: [3.8, 3.8], pufo: [3.8, 3.8], mech: [4, 3.8], draak: [4, 8], gdraak: [4, 8], rocket: [2.4, 2.4], trex: [2, 5.4], yeti: [2.3, 2] };
 for (const k in VT) { const T = VT[k], h = HB[k]; T.hw = h ? h[0] : T.W / 2 + 0.3; T.hl = h ? h[1] : T.L / 2 + 0.4; T.mass = T.hw * T.hl * (T.kind === 'tank' ? 3 : T.crush ? 1.8 : 1); }
+// the Manta is three vehicles in one: wheels on land, wings in the air, fins in the sea
+const MVT = { land: VT.manta }; for (const [k, o] of [['lucht', { kind: 'heli', W: 7.6, max: 96, turn: 2.7, grip: 2.4, r: 2.6, gun: 'missile' }], ['zee', { kind: 'sub', W: 5.6, max: 72, turn: 2.7, grip: 4.5, r: 2.3, gun: 'torpedo' }]]) { const T = MVT[k] = Object.assign({}, VT.manta, o, { vorm: k }); T.hw = T.W / 2; T.mass = T.hw * T.hl; }
 // signed gap between two turned boxes (< 0 = they overlap)
 function boxSep(a, b, x, z) {
   const A = a.T, B = b.T, sa = Math.sin(a.a), ca = Math.cos(a.a), sb = Math.sin(b.a), cb = Math.cos(b.a), C1 = Math.abs(sa * sb + ca * cb), S1 = Math.abs(sa * cb - ca * sb);
@@ -9071,6 +9260,16 @@ Object.assign(BUILD, {
     ART.inst(g, 'spookauto', ART.ghostCar); axles(v, g, 'spook', 2.9, -1.65, 1.6, 0.62, 0.42, 0); g.traverse(m => { if (m.isMesh && m.material !== ART.FAM.g) m.material = gm; });
   },
   laserbike(v, g) { ART.inst(g, 'laserfiets', ART.laserBody); for (const z of [1.3, -1.2]) { const q = joint(g, 0, 0.68, z, 'YXZ'); q.userData.r = 0.68; q.userData.st = z > 0 ? 1 : 0; ART.inst(q, 'lichtwiel', b => ART.ringWheel(b, '#3ff6ff')); v.wheels.push(q); } riderOn(v, g, 1.5, -0.5); },
+  manta(v, g) {
+    const M = v.mt = { w: [1.36, -2.75], f: 0, ph: 0, vl: [], wl: [], st: [], vu: [] }; ART.inst(g, 'mantalijf', MNT.lijf);
+    for (const s of [-1, 1]) {
+      const a = joint(g, s * 1.02, 1.12, -0.1), f = joint(a, s * 1.02, 0, -0.35), o = joint(a, s * MNT.SPL, 0, 0); ART.inst(a, 'mantavl0' + s, b => MNT.vleugel(b, s, 0)); ART.inst(f, 'mantawaaier', MNT.waaier); ART.inst(o, 'mantavl1' + s, b => MNT.vleugel(b, s, 1)); M.vl.push([s, a, o, f]);
+      for (const z of [1.55, -1.5]) { const q = joint(g, s * 1.32, 0.62, z, 'YXZ'), r = joint(q, 0, 0, 0); r.scale.setScalar(0.92); ART.inst(r, 'mantawiel', b => ART.ringWheel(b, '#3ff6ff')); M.wl.push([s, q, r, z > 0]); }
+      M.vu.push(ART.flame(g, s * 0.52, 1.1, -4, 0.24, 2.4, 'z'));
+    }
+    let p = g; for (let k = 0; k < 4; k++) { p = joint(p, 0, k ? 0 : 1.16, k ? -0.88 : -2.85); ART.inst(p, 'mantastaart' + k, b => MNT.staart(b, k)); M.st.push(p); }
+    v.vorm = 'land'; mantaPose(v, 1, 0);
+  },
   ijsracer(v, g) { ART.inst(g, 'ijsrace', GH.race); for (const z of [1.66, -1.62]) for (const s of [-1, 1]) { const q = joint(g, s * 1.24, 0.68, z, 'YXZ'); q.userData.r = 0.68; q.userData.st = z > 0 ? 1 : 0; ART.inst(q, 'ijswiel', b => ART.ringWheel(b, '#8ff4ff')); v.wheels.push(q); } },
   raptor(v, g) { ART.inst(g, 'raptor', GH.RAPT.lijf); v.jaw = joint(g, 0, 3.87, 2.1); ART.inst(v.jaw, 'raptorbek', GH.RAPT.bek); v.tail = joint(g, 0, 2.45, -1.55); ART.inst(v.tail, 'raptorstaart', GH.RAPT.staart); legPair(v, g, 0.42, 2.2, -0.35, 'raptorpoot', GH.RAPT.dij, -1.0, 0.4, GH.RAPT.scheen, 0); riderOn(v, g, 2.98, -0.35); },
   gouden(v, g) { ART.inst(g, 'goud', ART.goldBody); axles(v, g, 'goud', 2.76, -1.6, 1.6, 0.62, 0.56, 1); },
@@ -9121,7 +9320,69 @@ function zeeFrame(c, dt, T2) {
   if (dp > 0.5 && UW.k > 0.05 && Math.random() < dt * (3 + q * 12)) bubble(c.x + rn(1.8), c.g.position.y + Math.random() * 3, c.z + rn(1.8), 0.08 + Math.random() * 0.18);
   return [c.dv - q * (c.type === 'zeepaard' ? 0.09 : 0.05) + sp1, -c.steerS * (0.1 + 0.16 * q)];
 }
-function surfY(v) { if (v.ry !== undefined) return v.ry; if (v.T.ijs) return Math.max(groundY(v.x, v.z), WATER + 0.2); if (v.phase) return Math.max(groundY(v.x, v.z), WATER + 0.3) + 0.35; if (v.T.amph && gh(v.x, v.z) < WATER - 0.8 && !onDeck(v.x, v.z)) return WATER - 1.3; return v.kind === 'boat' ? WATER : v.kind === 'sub' ? WATER - (v.T.duik && v.type !== 'zeepaard' ? 0.05 : 0.4) - (v.depth || 0) : v.kind === 'hover' ? Math.max(groundY(v.x, v.z), WATER) + 0.6 : groundY(v.x, v.z); }
+// ---------- the Manta. wings, wheels, tail and jets follow its shape: folded up, spread out, or flapping like a real ray
+function mantaPose(c, dt, T2) {
+  const M = c.mt, vk = c.vorm, q = clamp(Math.abs(c.speed) / c.T.max, 0, 1), k = 1 - Math.exp(-dt * 6.5), zee = vk === 'zee', lu = vk === 'lucht'; M.ph += dt * (zee ? 1.5 + q * 4 : 2.2);
+  const w0 = zee ? Math.sin(M.ph) * (0.26 + q * 0.18) : lu ? 0.05 + Math.sin(M.ph) * 0.03 : 1.36, w1 = zee ? Math.sin(M.ph - 0.9) * (0.28 + q * 0.16) : lu ? 0.17 + Math.sin(M.ph - 0.6) * 0.04 : -2.75; M.w[0] += (w0 - M.w[0]) * k; M.w[1] += (w1 - M.w[1]) * k; M.f += ((vk === 'land' ? 0 : 1) - M.f) * k; const st = clamp(c.steerS || 0, -1, 1);
+  for (const [s, a, o, f] of M.vl) { a.rotation.z = s * M.w[0]; a.rotation.x = zee ? Math.cos(M.ph) * 0.1 : 0; o.rotation.z = s * M.w[1]; if (vk !== 'land') f.rotation.y += dt * (lu ? 26 : 5) * s; }
+  for (const [s, o, r, voor] of M.wl) { o.rotation.z = s * 1.5708 * M.f; o.rotation.y = voor && M.f < 0.3 ? st * 0.42 : 0; r.rotation.x += dt * (vk === 'land' ? c.speed / 0.62 : lu ? 9 * s : 0); r.scale.setScalar(0.92 - 0.22 * M.f); }
+  M.st.forEach((o, i) => { o.rotation.x += ((vk === 'land' ? (i ? 0.28 : 0.45) : zee ? Math.sin(M.ph - 1.2 - i * 0.5) * 0.12 : 0.03) - o.rotation.x) * k; o.rotation.y += (-st * 0.16 + Math.sin(T2 * 1.7 + (c.t || 0) + i * 0.6) * 0.04 - o.rotation.y) * k; });
+  const an = !zee && (lu ? c.air : Math.abs(c.speed) > 30); for (const f of M.vu) { if (f.visible !== an) f.visible = an; if (an) { const l = (lu ? 1.7 + q * 2.6 : 0.6 + q * 2) * (0.8 + Math.random() * 0.4); f.scale.set(0.25, l, 0.25); f.position.z = -2.74 - l / 2; } }
+}
+function mantaFrame(c, dt, T2) {   // returns [pitch, roll]
+  const si = Math.sin(c.a), co = Math.cos(c.a), sp = Math.abs(c.speed), q = clamp(sp / c.T.max, 0, 1); let pitch = 0, roll = 0; mantaPose(c, dt, T2);
+  if (c.yo) { c.yo *= Math.exp(-dt * 5.5); if (Math.abs(c.yo) < 0.02) c.yo = 0; } c.g.position.y = c.y + (c.yo || 0);
+  if (c.vorm === 'land') {
+    const L = c.T.L / 2 - 0.6; pitch = -Math.atan2(groundY(c.x + si * L, c.z + co * L) - groundY(c.x - si * L, c.z - co * L), L * 2); roll = Math.atan2(groundY(c.x + co * 1.5, c.z - si * 1.5) - groundY(c.x - co * 1.5, c.z + si * 1.5), 3) - clamp(c.steerS * c.speed / 160, -0.1, 0.1);
+  } else if (c.vorm === 'lucht') {
+    const fwd = c.vx * si + c.vz * co, side = c.vx * co - c.vz * si; pitch = clamp(fwd / c.T.max * 0.26, -0.26, 0.26) + (c.plons ? 0.55 : 0); roll = clamp(side / c.T.max * 0.9, -0.55, 0.55); c.g.position.y += Math.sin(T2 * 2 + c.t) * 0.12;
+    const h = c.y - topY(c.x, c.z); if (h < 11 && Math.random() < dt * 26) { const wt = isWaterAt(c.x, c.z), a = Math.random() * 6.28; fx.add({ kind: 'smoke', x: c.x + Math.sin(a) * 2, y: topY(c.x, c.z) + 0.4, z: c.z + Math.cos(a) * 2, vx: Math.sin(a) * 9, vy: 0.6, vz: Math.cos(a) * 9, s0: 0.7, s1: 2.4, life: 0.7, c: wt ? '#ffffff' : '#cfc4a8', a: 0.4, drag: 2 }); }
+  } else {
+    const dp = c.dep = c.depth || 0, up = dp < 0.5, vy = (dp - (c.dp0 ?? dp)) / Math.max(dt, 1e-3); c.dp0 = dp; c.under = dp > 1.1; c.dv = (c.dv || 0) + (clamp(vy * 0.045, -0.55, 0.55) - (c.dv || 0)) * Math.min(1, dt * 4); pitch = c.dv - (up ? q * 0.07 : 0); roll = -c.steerS * (0.1 + 0.42 * q);
+    c.g.position.y += Math.sin(T2 * (up ? 2.1 : 1.2) + c.t) * (up ? 0.14 : 0.18);
+    if (up && sp > 5) for (let n = dt * (14 + 60 * q) + Math.random(); n >= 1; n--) { const s = Math.random() < 0.5 ? -1 : 1; fx.add({ kind: 'spray', x: c.x + co * s * 1.6 + si * 1.4, y: WATER + 0.2, z: c.z - si * s * 1.6 + co * 1.4, vx: co * s * (4 + Math.random() * 6) + c.vx * 0.3, vy: 2 + Math.random() * 5 * q, vz: -si * s * (4 + Math.random() * 6) + c.vz * 0.3, s0: 0.5, s1: 1.6, life: 0.6, c: '#ffffff', g: 8, floor: WATER + 0.1 }); }
+    if (dp > 1 && c === pc && UW.k > 0.05) {
+      if (dp > 5) for (const s of [-1, 1]) { fx.glow(c.x + si * 3.6 + co * s * 0.75, c.y + 0.9, c.z + co * 3.6 - si * s * 0.75, 2.2, '#e8fdff', 0.6); if (dp > 9) fx.glow(c.x + si * 9 + co * s * 1.4, c.y + 0.2, c.z + co * 9 - si * s * 1.4, 7.5, '#aef4ff', 0.13); }
+      if (Math.random() < dt * (3 + q * 26)) { const s = Math.random() < 0.5 ? -1 : 1; bubble(c.x - si * 3 + co * s * 0.5 + rn(0.5), c.y + 1 + rn(0.4), c.z - co * 3 - si * s * 0.5 + rn(0.5), 0.08 + Math.random() * 0.17); }
+    }
+  }
+  return [pitch, roll];
+}
+// change shape. Speed and height carry over, and the picture catches up smoothly (yo)
+function mantaVorm(v, k) {
+  const was = v.vorm; if (was === k) return; const y0 = v.y + (v.yo || 0), wet = isWaterAt(v.x, v.z), hoor = v === pc && state === 'play'; v.vorm = k; v.T = MVT[k]; v.kind = v.T.kind; v.landing = v.plons = v.sprong = v.coast = false; v.air = k === 'lucht'; v.depth = v.dep = v.diveT = 0; v.under = false; v.dp0 = 0; v.speed = k === 'lucht' ? Math.hypot(v.vx, v.vz) : v.vx * Math.sin(v.a) + v.vz * Math.cos(v.a);
+  if (k === 'lucht') v.yo = 0; else { v.y = surfY(v); v.yo = clamp(y0 - v.y, -7, 7); }
+  if (wet && (k === 'zee' || was === 'zee')) { splash(v, was === 'land' || k === 'land' ? 10 : 26); if (hoor && was !== 'land' && k !== 'land') { ringFx(v.x, WATER + 0.2, v.z, 13, '#ffffff', 0.8, 0.7); SND.sfx('plonsgroot', { v: 0.6 }); } }
+  if (hoor) { SND.sfx('manta', { k }); lastFt = lastAct = null; if (!v.hint) v.hint = {}; const h = v.hint, n = noKey; if (!h[k] && k === 'zee') { h.zee = 1; flash(n('De Manta vaart! Je kunt duiken (Q) of wegvliegen (L)'), 2800); } else if (!h[k] && k === 'lucht') { h.lucht = 1; flash(n('De Manta vliegt! Landen kan altijd (L), boven zee kun je er zo induiken (Q)'), 3000); } }
+}
+// how deep it can go here. It also looks ahead, so that it glides up over the bottom
+function mantaRuim(v) { const s = Math.sin(v.a), c = Math.cos(v.a), l = 4 + Math.max(0, v.speed) * 0.3; return WATER - 3.4 - Math.max(gh(v.x, v.z), gh(v.x + s * l, v.z + c * l), gh(v.x + s * l * 2, v.z + c * l * 2) - 3, gh(v.x - s * 4, v.z - c * 4) - 0.5); }
+const mantaDek = v => onDeck(v.x, v.z) && deckY(v.x, v.z) > WATER + 2.4;   // a bridge above it
+function mantaDiep(v, dt, play) {
+  const pd = v.depth || 0, r = mantaRuim(v), mine = v === pc; let go = v.diveT || 0;
+  if (go > 0 && r < 1.3) { go = v.diveT = 0; if (mine && play && pd > 1.5) flash('Ondiep: je komt boven', 1200); }
+  if (go > 0 && mine) { if (FP.on) { if (pd > 3) go = v.diveT = clamp((go > 149 ? pd : go) - Math.sin(FP.pit) * Math.max(9, Math.abs(v.speed)) * 0.75 * dt, 3.2, 149); else if (go > 149) go = 12; } else { v.diveT = 150; go = r; } }
+  if (v.valk > 0) v.valk -= dt; const w = v.sprong ? 26 : (v.valk > 0 ? 24 : 11) + clamp((r - 50) * 0.08, 0, 7);
+  v.depth = clamp(pd + clamp(Math.min(go, r) - pd, -w * dt, w * dt), 0, Math.max(0, r + 1.4)); v.dep = v.depth;
+  if (v.sprong && v.depth < 0.4) { if (mantaDek(v)) { v.sprong = false; if (mine) flash('Eerst onder de brug vandaan!', 1200); } else { mantaVorm(v, 'lucht'); return; } }
+  if (gh(v.x, v.z) > -1.5 && !mantaDek(v)) mantaVorm(v, 'land');
+}
+function mantaKnop(v) {   // L: up into the sky, or down again
+  if (v.vorm === 'lucht') { if (v.plons) return; v.landing = !v.landing; flash(v.landing ? isWaterAt(v.x, v.z) ? 'Landen op zee…' : 'Landen…' : 'Landing afgebroken', 1100); return; }
+  if (realm === 'tunnel') { flash('In de tunnel kun je niet vliegen', 1200); return; }
+  if (v.vorm === 'zee') { if (v.sprong) return; if (mantaDek(v)) { flash('Eerst onder de brug vandaan!', 1200); return; } v.diveT = 0; v.sprong = true; if (v.depth > 2) flash('Omhoog, en uit het water springen!', 1400); return; }
+  mantaVorm(v, 'lucht'); SND.sfx('jetpack');
+}
+function mantaDuik(v) {   // Q: under water, and back to the surface
+  if (v.vorm === 'land') { flash('Rijd eerst de zee in, dan kun je duiken', 1500); return; }
+  if (v.vorm === 'lucht') { if (v.plons) return; if (!isWaterAt(v.x, v.z) || onDeck(v.x, v.z) || gh(v.x, v.z) > -7) { flash('Vlieg eerst boven diep water', 1300); return; } v.landing = v.plons = true; flash('Duikvlucht!', 1000); SND.sfx('val'); return; }
+  if (v.sprong) return; if (v.diveT > 0) { v.diveT = 0; flash('Naar boven', 900); SND.sfx('boven'); return; } if (mantaRuim(v) < 1.8) { flash('Hier is het te ondiep om te duiken', 1400); return; }
+  v.diveT = FP.on ? 12 : 150; SND.sfx('onder'); burst(v.x, WATER, v.z, 18, ['#ffffff', '#dff6ff'], 10, 0.8, 0.9, 'smoke'); flash(FP.on ? 'Duiken! Kijk omhoog of omlaag om te stijgen of te dalen' : 'Duiken!', 1800);
+}
+function mantaNeer(v) {   // it touches down after a flight: on its wheels, or in the sea
+  if (isWaterAt(v.x, v.z)) { const dv = v.plons; mantaVorm(v, 'zee'); if (dv && mantaRuim(v) > 1.8) { v.diveT = FP.on ? 14 : 150; v.valk = 0.8; } } else mantaVorm(v, 'land');
+}
+function surfY(v) { if (v.ry !== undefined) return v.ry; if (v.vorm === 'zee') return WATER - 0.55 - (v.depth || 0); if (v.T.ijs) return Math.max(groundY(v.x, v.z), WATER + 0.2); if (v.phase) return Math.max(groundY(v.x, v.z), WATER + 0.3) + 0.35; if (v.T.amph && gh(v.x, v.z) < WATER - 0.8 && !onDeck(v.x, v.z)) return WATER - 1.3; return v.kind === 'boat' ? WATER : v.kind === 'sub' ? WATER - (v.T.duik && v.type !== 'zeepaard' ? 0.05 : 0.4) - (v.depth || 0) : v.kind === 'hover' ? Math.max(groundY(v.x, v.z), WATER) + 0.6 : groundY(v.x, v.z); }
 function place(v, x, z, a) { v.x = x; v.z = z; v.a = a; v.y = surfY(v); return v; }
 
 function drive(o, steer, max, dt, turnMul = 1) {
@@ -9135,7 +9396,7 @@ function drive(o, steer, max, dt, turnMul = 1) {
 }
 // buildings and railings: the middle of the vehicle, and for anything on wheels its nose and tail as well
 function solidHit(v) {
-  const y = v.kind === 'boat' || v.kind === 'sub' ? WATER : v.y; let h = collide(v, v.T.r, y, v.kind); if (!isGround(v.kind) || v.T.animal || v.type === 'mech') return h;
+  const y = v.kind === 'boat' || v.kind === 'sub' ? WATER : v.y; let h = collide(v, v.T.r, y, v.kind); if (!isGround(v.kind) || v.T.animal || v.type === 'mech' || v.vorm === 'zee') return h;
   const r = v.T.W * 0.42, o = v.T.L / 2 - r + 0.15, s = Math.sin(v.a), c = Math.cos(v.a);
   for (const e of [o, -o]) { NOSE.x = v.x + s * e; NOSE.z = v.z + c * e; NOSE.vx = v.vx; NOSE.vz = v.vz; const x = NOSE.x, z = NOSE.z; if (collide(NOSE, r, y, v.kind)) { h = true; v.x += NOSE.x - x; v.z += NOSE.z - z; v.vx = NOSE.vx; v.vz = NOSE.vz; } }
   return h;
@@ -9147,6 +9408,8 @@ function moveSurface(v, steer, max, dt) {
   drive(v, steer, max, dt);
   let bad = false;
   if (v.kind === 'boat') bad = gh(v.x, v.z) > -1.6;
+  else if (v.vorm === 'zee') bad = gh(v.x, v.z) > -1.5 && mantaDek(v);
+  else if (v.vorm === 'land') { if (groundY(v.x, v.z) < WATER - 0.9) { mantaVorm(v, 'zee'); return 0; } }
   else if (v.T.duik) bad = gh(v.x, v.z) > (v.type === 'zeepaard' ? -3.2 : v.T.r > 3 ? -2.4 : -1.6);
   else if (v.kind === 'sub') bad = gh(v.x, v.z) > -2.6 || (v.depth > 1 && gh(v.x, v.z) > -5.5);
   else if (v.T.animal) bad = !v.T.amph && !v.phase && groundY(v.x, v.z) < WATER - 0.9;
@@ -9241,7 +9504,7 @@ function soundFrame(dt) {
     else if (v.vleug && v.air) { gait = 'vleugel'; mv = 9; }
     else if (v.T.animal || v.type === 'trex' || v.type === 'yeti' || v.type === 'paard') gait = v.T.duik || isWaterAt(v.x, v.z) ? 'zwem' : ['trex', 'yeti', 'olifant', 'nijlpaard', 'neushoorn', 'mammoet', 'bizon', 'tricera', 'gorilla'].includes(v.type) ? 'stap' : ZACHT.has(v.type) ? 'voet' : 'hoef';
     else if (v.kind === 'rocket') eng = v.ph === 'pad' || v.ph === 'count' ? null : 'raket';
-    else eng = MOTOR[v.type] || { car: 'auto', tank: 'tank', heli: 'heli', plane: 'prop', boat: 'boot', sub: 'sub', hover: 'zweef' }[v.kind] || 'auto';
+    else eng = v.vorm ? { land: 'zweef', lucht: 'jet', zee: 'sub' }[v.vorm] : MOTOR[v.type] || { car: 'auto', tank: 'tank', heli: 'heli', plane: 'prop', boat: 'boot', sub: 'sub', hover: 'zweef' }[v.kind] || 'auto';
   } else if (m.fly && SUP.id === 'jetpack') eng = 'raket'; else if (!m.air && !m.ride) gait = m.under ? null : m.swim ? 'zwem' : 'voet';
   const q = m.fly && !v ? 0.5 : v ? v.kind === 'heli' && !v.dragon && !v.vleug ? (v.air ? 0.5 + sp / top * 0.5 : 0.35) : Math.abs(v.speed || 0) / top : 0; sndGas += ((q > sndSp - dt * 0.05 && q > 0.04 ? 1 : 0) - sndGas) * Math.min(1, dt * 5); sndSp = q;
   let siren = 0, chop = 0, near = 1e9; if (realm !== 'moon' && realm !== 'space') for (const c of cars) { if (c.dead || c.role === 'me') continue; const d = Math.hypot(c.x - m.x, c.z - m.z); if ((c.role === 'cop' && c.T.pol) || c.role === 'copboat') { near = Math.min(near, d); siren = Math.max(siren, 1 - d / 95); } else if ((c.role === 'copheli' || c.role === 'drop') && c.kind === 'heli') chop = Math.max(chop, 1 - d / 120); }
@@ -10086,7 +10349,7 @@ function pitShow(dt) {
 }
 function pitState(v, tc, dt) {
   const S = PT.S, tr = tc && ped.ride, sp = tc ? tr.v : v.speed || 0, top = tc ? 44 : v.T.max, a = PT.a = tc ? tc.g.rotation.y : v.a, r = tc ? tc.g.rotation : v.g.rotation; S.t += dt; S.sp = sp; S.v = Math.abs(sp) * (tc ? 5 : 13); S.max = top * (tc ? 5 : 13); S.f = Math.min(1.05, Math.abs(sp) / top); S.st = tc ? 0 : clamp(v.steerS || 0, -1, 1); S.km += Math.abs(sp) * dt / 260; S.hp = tc ? 1 : clamp(v.hp / v.T.hp, 0, 1);
-  const gr = Math.min(6, 1 + Math.floor(S.f * 6)); S.gear = sp < -0.5 ? 'R' : gr; const rp = Math.abs(sp) < 1 ? 0.11 : 0.3 + 0.58 * (S.f * 6 - gr + 1); S.rpm += (rp + Math.sin(S.t * 23) * 0.004 - S.rpm) * Math.min(1, dt * 9); S.roll = r.z; S.pitch = -r.x; S.vs += ((v.vy || 0) - S.vs) * Math.min(1, dt * 4); S.alt = Math.max(0, ((v.y || 0) - WATER) * 10); S.hd = ((A0 - a) * 180 / Math.PI % 360 + 360) % 360; S.stars = stars; S.fuel = v.jf ?? 1; S.rl = tc || !v.T.gun ? 1 : clamp(1 - fireT / fireMax(), 0, 1); S.gun = tc ? '' : GUNN[v.T.gun] || '';
+  const gr = Math.min(6, 1 + Math.floor(S.f * 6)); S.gear = sp < -0.5 ? 'R' : gr; const rp = Math.abs(sp) < 1 ? 0.11 : 0.3 + 0.58 * (S.f * 6 - gr + 1); S.rpm += (rp + Math.sin(S.t * 23) * 0.004 - S.rpm) * Math.min(1, dt * 9); S.roll = r.z; S.pitch = -r.x; S.vs += ((v.vy || 0) - S.vs) * Math.min(1, dt * 4); S.alt = Math.max(0, ((v.y || 0) - WATER) * 10); S.hd = ((A0 - a) * 180 / Math.PI % 360 + 360) % 360; S.stars = stars; S.fuel = v.jf ?? 1; S.rl = tc || !v.T.gun ? 1 : clamp(1 - fireT / fireMax(), 0, 1); S.gun = tc ? '' : GUNN[v.T.gun] || ''; S.vorm = v.vorm; S.diep = v.depth || 0;
   S.reis = v.ph === 'space' ? { f: v.spaceT / v.dur, naar: v.dest } : null; S.fase = v.ph === 'count' ? 'START OVER ' + Math.max(1, Math.ceil(v.cd)) : v.ph === 'lift' ? 'LANCERING' : v.ph === 'land' ? 'LANDEN' : realm === 'moon' ? 'OP DE MAAN' : 'OP DE AARDE';
   if ((PT.tb -= dt) > 0) return; PT.tb = 0.12; const x = v.x, z = v.z, fx1 = Math.sin(a), fz1 = Math.cos(a), B = S.blips; B.length = 0; const add1 = (o, k, R) => { const dx = o.x - x, dz = o.z - z; if (dx * dx + dz * dz < R * R) B.push([-dx * fz1 + dz * fx1, dx * fx1 + dz * fz1, k]); };
   for (const c of cars) if (c !== pc && !c.dead && c.g.visible !== false) add1(c, c.police && c.role !== 'parked' ? 'cop' : c.dragon ? 'mon' : 'car', 260); for (const o of officers) if (!o.done) add1(o, 'man', 120); for (const w of walkers) add1(w, 'man', 100);
@@ -10127,7 +10390,7 @@ function joySteer(v, iv) {
 }
 const copBoost = v => {
   if (v !== pc || !mpOn() || MP.role !== 'cop') return 1; const o = MP.other && MP.other.presence, q = o && VT[o.t];
-  if (!q || q.kind === 'rocket' || (q.kind === 'plane' && v.kind !== 'plane')) return 1.25; return clamp(num(o.mx) * 1.08 / (v.T.max * (UP.nitro && isGround(v.kind) ? 1.2 : 1)), 1.25, 2.2);
+  if (!q || q.kind === 'rocket' || (q.kind === 'plane' && v.kind !== 'plane')) return 1.25; return clamp(num(o.mx) * 1.08 / (v.T.max * (UP.nitro && isGround(v.kind) ? 1.2 : 1)), 1.25, o.t === 'manta' ? 3.6 : 2.2);
 };
 function controlSurface(v, iv, dt, demo) {
   const top = copBoost(v) * v.T.max * (UP.nitro && isGround(v.kind) ? 1.2 : 1) * (v !== pc ? 1 : PU.turbo > 0 ? Math.max(1.5, ZON.snel()) : ZON.snel()) * (v.boost || 1), coast = v.speed * 0.9, brake = v.speed > 3 ? 0 : -9;
@@ -10160,14 +10423,15 @@ function controlHeli(v, iv, dt, driver) {
     else { v.a += (keys.l - keys.r) * v.T.turn * dt; const th = keys.u - keys.d * 0.5; tx = Math.sin(v.a) * th; tz = Math.cos(v.a) * th; }
     const hm = v.T.max * copBoost(v) * ZON.snel(); v.vx += (tx * hm - v.vx) * Math.min(1, dt * 1.5); v.vz += (tz * hm - v.vz) * Math.min(1, dt * 1.5);
     const ga = Math.max(g0, groundY(v.x + v.vx * 1.2, v.z + v.vz * 1.2), groundY(v.x + v.vx * 2.5, v.z + v.vz * 2.5));
-    v.ty = v.rug || v.vleug ? Math.max(ga, flyTop(v.x, v.z, 3), flyTop(v.x + v.vx * 0.6, v.z + v.vz * 0.6, 3), flyTop(v.x + v.vx * 1.2, v.z + v.vz * 1.2, 3), flyTop(v.x + v.vx * 1.9, v.z + v.vz * 1.9, 3)) + 7 : ga + 20;   // a carpet flies low, and over the roofs by itself
+    v.ty = v.rug || v.vleug || v.vorm ? Math.max(ga, flyTop(v.x, v.z, 3), flyTop(v.x + v.vx * 0.6, v.z + v.vz * 0.6, 3), flyTop(v.x + v.vx * 1.2, v.z + v.vz * 1.2, 3), flyTop(v.x + v.vx * 1.9, v.z + v.vz * 1.9, 3)) + (v.vorm ? 13 : 7) : ga + 20;   // a carpet flies low, and over the roofs by itself
   } else {
     v.vx *= Math.max(0, 1 - dt * 1.5); v.vz *= Math.max(0, 1 - dt * 1.5); v.ty = g0;
   }
-  v.y += clamp(v.ty - v.y, -7 * dt, (v.dragon ? 15 : v.rug || v.vleug ? 24 : 10) * dt);
+  v.y += clamp(v.ty - v.y, -(v.plons ? 34 : v.vorm ? 12 : 7) * dt, (v.dragon ? 15 : v.vorm ? 34 : v.rug || v.vleug ? 24 : 10) * dt);
   v.x += v.vx * dt; v.z += v.vz * dt; v.speed = Math.hypot(v.vx, v.vz);
   if (v.air && !v.landing && v.speed > 12) { const mn = Math.max(g0, groundY(v.x, v.z)) + 6; if (v.y < mn) v.y += (mn - v.y) * Math.min(1, dt * 6); }
   if (v.air && v.y - g0 < 0.3 && (v.landing || !driver)) {
+    if (v.vorm) { mantaNeer(v); return; }
     if (isWaterAt(v.x, v.z)) { v.landing = false; v.ty = g0 + 20; if (driver) flash('Niet op water landen!'); }
     else { v.air = false; v.landing = false; v.y = g0; }
   }
@@ -10391,7 +10655,7 @@ function playerFire() {
     const mg = pc.T.gun === 'bullet', L = mg || pc.T.gun === 'laser'; fireT = FIRECD[pc.T.gun]; let tg = null, bd = L ? 150 : 90;
     for (const v of cars) { if (v === pc || v.dead || !v.police) continue; const dx = v.x - pc.x, dz = v.z - pc.z, d = Math.hypot(dx, dz); if (d < bd && (dx * dir.x + dz * dir.z) / (d || 1) > 0.75) { bd = d; tg = v; } }
     const big = pc.type === 'mech', mo = pc.dragon && mouth(pc), hy = mo ? mo.y : pc.y + (big ? 5 : 1.5); if (mo) pc.jawT = 0.45;
-    const sides = big ? [-3.7, 3.7] : mg ? [(pc.mgs = -(pc.mgs || 0.7))] : [0];
+    const sides = big ? [-3.7, 3.7] : pc.vorm ? [-0.98, 0.98] : mg ? [(pc.mgs = -(pc.mgs || 0.7))] : [0];
     for (const sd of sides) {
       const ox = mo ? mo.x : pc.x + dir.z * sd + dir.x * (big ? 4 : pc.T.L / 2 + 1), oz = mo ? mo.z : pc.z - dir.x * sd + dir.z * (big ? 4 : pc.T.L / 2 + 1);
       let d2 = dir; if (tg) { const dx = tg.x - ox, dy = tg.y + 1.4 - hy, dz = tg.z - oz, dd = Math.hypot(dx, dy, dz) || 1; d2 = { x: dx / dd, y: dy / dd, z: dz / dd }; }
@@ -10406,13 +10670,14 @@ function playerFire() {
   } else {
     fireT = FIRECD.missile; let best2 = null, bd = 170;
     for (const v of cars) { if (v === pc || v.dead || !(v.police)) continue; const dx = v.x - pc.x, dz = v.z - pc.z, d = Math.hypot(dx, dz); if (d < bd && (dx * dir.x + dz * dir.z) / (d || 1) > 0.6) { bd = d; best2 = v; } }
-    const side = (Math.floor(t * 10) % 2 ? 1 : -1) * 2.5;
+    const side = (Math.floor(t * 10) % 2 ? 1 : -1) * 2.5; if (pc.vorm) dir.y = -Math.min(0.5, (pc.y - topY(pc.x, pc.z)) / 48);   // without a target it still comes down, ahead of you
     shoot('missile', pc.x + dir.z * side + dir.x * 3, pc.y + 1.6, pc.z - dir.x * side + dir.z * 3, 'me', dir, best2);
   }
   crime(1);
 }
 function toggleDive() {
   if (ped) return pedDive();
+  if (pc && pc.vorm && state === 'play' && !paused) { mantaDuik(pc); return; }
   if (!pc || pc.kind !== 'sub' || state !== 'play' || paused) return;
   if (pc.T.duik) {
     if (pc.diveT > 0) { pc.diveT = 0; flash('Naar boven', 900); SND.sfx('lucht'); return; } if (pc.uitT) { flash('Je ' + pc.T.name.toLowerCase() + ' is nog moe, wacht even', 1300); return; } if (zeeRoom(pc) < 3.4) { flash('Hier is het te ondiep om te duiken', 1400); return; }
@@ -10507,7 +10772,7 @@ function action() {
       Object.assign(ped, { x: v.x, z: v.z, a: v.a, vx: v.vx * 0.5, vz: v.vz * 0.5, y: v.y + (jet ? 3 : 1), vy: jet ? 26 : 3, air: true, chuteT: jet ? 0.9 : 0.35 });
       if (jet) { burst(v.x, v.y + 2.5, v.z, 8, ['#ffb02e', '#ff5a1a', '#ffe17a'], 6, 0.9, 0.5, 'fire'); burst(v.x, v.y + 2, v.z, 6, ['#d9d9d9'], 4, 1.2, 1, 'smoke'); SND.sfx('schietstoel'); flash('Schietstoel!', 1400); }
       else { SND.sfx('val'); flash('Gesprongen!', 1000); }
-      v.abandoned = !v.dragon && !v.rug && !v.vleug; v.landing = false; if (v.dragon) flash('Gesprongen! De draak vliegt terug naar zijn nest', 1800);
+      v.abandoned = !v.dragon && !v.rug && !v.vleug && !v.vorm; v.landing = false; if (v.dragon) flash('Gesprongen! De draak vliegt terug naar zijn nest', 1800);
     } else {
       const px = Math.cos(v.a), pz = -Math.sin(v.a), side = v.kind === 'plane' ? 6 : v.T.W / 2 + 1.8;
       Object.assign(ped, { x: v.x + px * side, z: v.z + pz * side, a: v.a, vx: v.vx * 0.2, vz: v.vz * 0.2 });
@@ -10538,11 +10803,12 @@ function board(c) {
     else flash(c.T.name);
     scene.remove(ped.g); ped = null; c.role = 'me'; c.steerS = 0; c.landing = false; c.coast = false; c.abandoned = false; pc = c; if (isSub(c)) c.diveT = c.depth > 5 ? FP.on ? c.depth : 150 : c.depth > 1 ? 4.5 : 0; if (c.T.duik) { c.diveT = c.depth > 2 ? Math.max(4, c.depth) : 0; if (!c.told) setTimeout(() => { if (pc === c && !c.told && state === 'play' && !c.uitT) flash('Tik op Duiken (Q): je ' + c.T.name.toLowerCase() + ' neemt je mee onder water', 2600); }, 1500); }
     if (c.kind === 'hover' && !c.found) { c.found = true; flash('Geheim voertuig: X-1 Zweefwagen! Rijdt over land én water', 2600); }
+    if (c.vorm && !c.found) { c.found = true; flash(noKey('De Manta! Vliegen (L), schieten (F), en rijd zo de zee in om te duiken'), 3600); }
     if (c.type === 'mech' && !c.found) { c.found = true; flash('Geheim voertuig: Mech! Schiet lasers (F) en vliegt met zijn jetpack (L)', 2800); }
     if (c.kind === 'rocket') boardRocket(c);
     if (c.dragon) { c.jawT = 1.2; SND.sfx('brulgroot'); flash(c.T.name + '! Lopen kan meteen. Vliegen: druk op Vliegen (L)', 2800); }
     else if (c.vleug && !vlucht) flash(noKey(c.T.name + '! Lopen kan meteen. Vliegen: druk op Vliegen (L)'), 2800);
-    else if (c.kind === 'heli' && !vlucht) flash(c.T.name + ': ↑ of sleep om op te stijgen', 2200);
+    else if (c.kind === 'heli' && !vlucht && !c.vorm) flash(c.T.name + ': ↑ of sleep om op te stijgen', 2200);
     if (c.kind === 'plane' && !vlucht) flash('Vliegtuig: geef gas over de baan om op te stijgen', 2400);
     SND.sfx(c.T.animal ? 'opzadel' : c.rug ? 'chute' : c.kind === 'sub' ? 'deur' : 'start'); 
     if (gejat) { flash(noKey(c.T.name + ' gestolen!' + (GUNT[c.T.gun] || '')), 2600); lastFt = ''; }
@@ -10551,6 +10817,7 @@ function board(c) {
 }
 
 function landToggle() {
+  if (state === 'play' && !paused && pc && pc.vorm) { mantaKnop(pc); return; }
   if (state === 'play' && !paused && pc && pc.type === 'mech') {
     if (realm === 'tunnel') { flash('In de tunnel kun je niet vliegen', 1200); return; }
     if (pc.fly) { pc.down = true; flash('Mech landt…', 900); }
@@ -10970,7 +11237,8 @@ function step(dt, play) {
     if (v.sinking >= 0) { sinkStep(v, dt); continue; }
     if (v.type === 'mech') mechFuel(v, dt); if (v.rider && v.role !== 'remote') v.rider.visible = v.role === 'me' || v.role === 'traffic'; if (v.agent) v.agent.visible = v.role === 'cop';
     if (v.kind === 'heli' || v.kind === 'plane' || v.role === 'remote' || v.fly || (v.ph && v.type === 'pufo') || (v.kind === 'rocket' && v.ph !== 'pad' && v.ph !== 'count')) continue;
-    if (v.T.duik) {
+    if (v.vorm === 'zee') { mantaDiep(v, dt, play); if (v.kind === 'heli') continue; }
+    else if (v.T.duik) {
       const pd = v.depth || 0, r = zeeRoom(v), mine = v === pc, mx = v.T.diep || 40; let go = mine ? v.diveT || 0 : v.role === 'parked' ? v.wd || 0 : v.diveT || 0; if (go > 0 && FP.on && mine && pd > 3) go = v.diveT = clamp(go - Math.sin(FP.pit) * Math.abs(v.speed) * 0.7 * dt, 3.2, mx); else if (go > 0 && mine && !FP.on) go = clamp(r, 11, mx);
       if (mine && play) { const T0 = v.T.duik, m0 = v.moe || 0; v.moe = clamp(m0 + (pd > 1.5 ? dt / T0 : -dt / T0 * 2), 0, 1); if (go > 0 && m0 < 0.8 && v.moe >= 0.8) flash('Je ' + v.T.name.toLowerCase() + ' wordt moe', 1300); if (v.moe >= 1 && go > 0) { v.diveT = go = 0; v.uitT = 1; flash('Je ' + v.T.name.toLowerCase() + ' is moe en moet even naar boven', 2000); SND.sfx('lucht'); } if (v.moe < 0.5) v.uitT = 0; }   // it cannot stay down for ever
       else if (!mine) { v.moe = Math.max(0, (v.moe || 0) - dt / v.T.duik * 2); if (v.moe < 0.5) v.uitT = 0; if (v.wacht > 0) { v.wacht -= dt; if (ped && ped.dive && ped.dep > 2 && dist(v, ped) < 60) v.wd = clamp(ped.dep, 2.5, mx); else if (ped && !ped.dive && !v.wild) v.wd = 0; if (v.wacht <= 0 && !v.wild) v.wd = 0; } }
@@ -11566,7 +11834,7 @@ function wegenNet() {
   for (const r of ROADS) vul(r, q => { if (k[q] !== 0) k[q] = 2; }, 4); for (const r of [...BRIDGES, ...PIERS]) vul(r, q => { k[q] = k[q] === 0 ? 3 : 2; }, 4); for (const r of BRIDGES) vul(r, q => { D[q] |= r.al ? 1 : 2; }, 1);   // a bridge has a railing: only on and off at its ends
 }
 const KOST = { auto: [16, 1.9, 1, 1, 60, 6, 3.4], voet: [3.2, 1.1, 1, 1, 60, 3, 1.4], boot: [1, 40, 40, 1, 90, 60, 45], amf: [1, 1.1, 1, 1, 60, 5, 1.8] };
-function vaarwijze() { const p = me(); if (!p) return 'voet'; if (p === ped) return ped.fly ? 'lucht' : 'voet'; return p.air || p.fly || p.kind === 'heli' || p.kind === 'plane' || p.kind === 'rocket' ? 'lucht' : p.kind === 'boat' || p.kind === 'sub' ? 'boot' : p.kind === 'hover' || p.T.amph || p.T.ijs || p.T.duik ? 'amf' : 'auto'; }
+function vaarwijze() { const p = me(); if (!p) return 'voet'; if (p === ped) return ped.fly ? 'lucht' : 'voet'; return p.air || p.fly || p.kind === 'heli' || p.kind === 'plane' || p.kind === 'rocket' ? 'lucht' : p.vorm ? 'amf' : p.kind === 'boat' || p.kind === 'sub' ? 'boot' : p.kind === 'hover' || p.T.amph || p.T.ijs || p.T.duik ? 'amf' : 'auto'; }
 function zoekWeg(ax, az, bx, bz, md) {   // A*: the cheapest way over roads, land, bridges, through sea tunnels and if need be over water
   wegenNet(); const n = RG.n, K = RG.k, D = RG.d, leun = md === 'auto' || md === 'voet', G = RG.g, V = RG.van, kst = KOST[md], cel = netCel, A = cel(ax, az), B = cel(bx, bz), bi = B % n, bj = Math.floor(B / n); G.fill(Infinity); V.fill(-1);
   const tun = new Map(); if (md === 'auto' || md === 'voet') for (const T of TUBES) { const a = cel(T.A.x + T.A.dx * 18, T.A.z + T.A.dz * 18), b = cel(T.B.x + T.B.dx * 18, T.B.z + T.B.dz * 18), c = Math.hypot(T.A.x - T.B.x, T.A.z - T.B.z) / C + 4; tun.set(a, [b, c, T.A, T.B]); tun.set(b, [a, c, T.B, T.A]); }
@@ -12611,10 +12879,10 @@ const DIEP = (() => {
     const fp = FP.on && c.depth > 6.5, a = FP.on ? c.a + FP.off : c.a, cp = fp ? Math.cos(FP.pit) : 1, dx = Math.sin(a) * cp, dz = Math.cos(a) * cp, dy = fp ? Math.sin(FP.pit) : 0, y = Math.min(c.y - 0.3, WATER - 1.1); let b = null, bd = 130;
     const kan = (o, x, yy, z) => { const ex = x - c.x, ez = z - c.z, d = Math.hypot(ex, ez) || 1; if (d < bd && (ex * dx + ez * dz) / d / (cp || 1) > 0.7) { bd = d; b = { o, x, y: yy, z }; } };
     for (const u of politie()) kan(u.c || u.o, u.x, u.y, u.z); for (const C of L) kan(C, C.x, C.y, C.z); const M = MON.m; if (M && M.st !== 'onder' && M.t !== 'kolk') kan(M, M.x, M.y, M.z);
-    schiet('torpedo', c.x + Math.sin(a) * 8, y, c.z + Math.cos(a) * 8, c.x + dx * 60, b ? y : y + dy * 60, c.z + dz * 60, 46, { eigen: c, b: b && b.o }); SND.sfx('gif', { x: c.x, z: c.z }); for (let q = 0; q < 12; q++) bubble(c.x + Math.sin(a) * 8 + rn(2), y + rn(1.5), c.z + Math.cos(a) * 8 + rn(2), 0.12 + Math.random() * 0.25);
+    schiet('torpedo', c.x + Math.sin(a) * 8, y, c.z + Math.cos(a) * 8, c.x + dx * 60, b ? y : y + dy * 60, c.z + dz * 60, Math.max(46, Math.hypot(c.vx || 0, c.vz || 0) + 40), { eigen: c, b: b && b.o }); SND.sfx('gif', { x: c.x, z: c.z }); for (let q = 0; q < 12; q++) bubble(c.x + Math.sin(a) * 8 + rn(2), y + rn(1.5), c.z + Math.cos(a) * 8 + rn(2), 0.12 + Math.random() * 0.25);
   }
   function eigen(s, dt) {   // steers to its target; true when it hits something
-    const o = s.b; if (o && !o.dead && !o.done) { const ty = o.d || o.t ? o.y : o.kind === 'sub' && o.depth > 1 ? o.y : o.T ? WATER - 1.1 : o.y + 1.2, dx = o.x - s.x, dy = ty - s.y, dz = o.z - s.z, l = Math.hypot(dx, dy, dz) || 1, k = Math.min(1, dt * 4); s.vx += (dx / l * s.v - s.vx) * k; s.vy += (dy / l * s.v - s.vy) * k; s.vz += (dz / l * s.v - s.vz) * k; }
+    const o = s.b; if (o && !o.dead && !o.done) { const ty = o.d || o.t ? o.y : o.kind === 'sub' && o.depth > 1 ? o.y : o.T ? WATER - 1.1 : o.y + 1.2, dx = o.x - s.x, dy = ty - s.y, dz = o.z - s.z, l = Math.hypot(dx, dy, dz) || 1, k = Math.min(1, dt * 4 * s.v / 46); s.vx += (dx / l * s.v - s.vx) * k; s.vy += (dy / l * s.v - s.vy) * k; s.vz += (dz / l * s.v - s.vz) * k; }
     const M = MON.m; return politie().some(u => Math.hypot(u.x - s.x, (u.y - s.y) * 0.8, u.z - s.z) < u.r + 1.6) || L.some(C => Math.hypot(C.x - s.x, C.y - s.y, C.z - s.z) < C.d.r + 1.5) || !!(M && M.st !== 'onder' && M.t !== 'kolk' && (Math.hypot(M.x - s.x, M.y - s.y, M.z - s.z) < 7 || (M.tr && M.tr.some((q, k) => k % 5 === 0 && Math.hypot(q[0] - s.x, q[1] - s.y, q[2] - s.z) < 5))));
   }
   return { reset, step, draw, shock, solid, bezig, text, hint, kaartKlein, kaartGroot, hud, torpedo, vuur, golf, bewaar, S, L, SCH };
@@ -12933,6 +13201,7 @@ function stunned(v, dt) {
     if (frz) { v.vy = (v.vy || 0) - 26 * dt; v.y += v.vy * dt; if (v.y <= g0 + 0.5) { v.y = g0; thaw(v); damageV(v, 1e6); return; } }
     else { v.a += dt * (v.how === 'gas' ? 2.6 : 4.5); v.y = Math.max(g0 + 7, v.y + (v.how === 'roar' ? 5 : -3) * dt); }
   } else if (frz) moveSurface(v, 0, v.speed * 0.5, dt); else if (v.how === 'gas') moveSurface(v, Math.sin(v.stun * 4 + v.hp), 9, dt); else moveSurface(v, 0, 0, dt);
+  if (v.how === 'stroom' && Math.random() < dt * 12) fx.add({ kind: 'spark', x: v.x + rn(v.T.r * 1.6), y: v.y + 0.6 + Math.random() * 2.4, z: v.z + rn(v.T.r * 1.6), vx: rn(9), vy: 2 + Math.random() * 5, vz: rn(9), s0: 0.9, s1: 0.2, life: 0.35, c: Math.random() < 0.5 ? '#8ff4ff' : '#ffffff', g: 12 });
   if (v.how === 'gas' && Math.random() < dt * 4) fx.add({ kind: 'gas', x: v.x + rn(2), y: v.y + 2, z: v.z + rn(2), s0: 0.8, s1: 2.2, life: 1, c: '#8fcf3f', a: 0.6, up: 2 });
   if (v.stun <= 0) thaw(v);
 }
@@ -13100,6 +13369,7 @@ function spoorStep(dt) {
 }
 function spoorWeg() { SCH.L.length = SCH.P.length = 0; SCH.m.count = SCH.p.count = 0; }
 // n: name, t: what it does, cd: cooldown, dur: how long, mp: false = not against a real player
+const mantaRing = v => { const y = (v.y || 0) + 1; for (const [r, c, l] of [[46, '#3ff6ff', 0.8], [30, '#ffffff', 0.6], [16, '#8ff4ff', 0.5]]) ringFx(v.x, y, v.z, r, c, l); fx.add({ kind: 'glow', x: v.x, y: y + 1, z: v.z, s0: 16, s1: 4, life: 0.35, c: '#bffbff' }); };
 const POW = {
   hover: { n: 'Tijdrem', t: 'alles om je heen gaat in slow motion', cd: 14, dur: 6, mp: false,
     start(v) { ringFx(v.x, v.y + 0.6, v.z, 60, '#3ff6ff', 1.1); ringFx(v.x, v.y + 0.6, v.z, 34, '#bffcff', 0.8); SND.sfx('traagaan'); $('slowfx').classList.add('on'); },
@@ -13126,6 +13396,12 @@ const POW = {
   gouden: { n: 'Midasgolf', t: 'politie wordt goud, ram het voor munten', cd: 13, dur: 0.8,
     start(v) { ringFx(v.x, v.y + 0.6, v.z, 40, '#ffd23f', 0.9); ringFx(v.x, v.y + 0.6, v.z, 28, '#fff2b0', 0.7); for (let k = 0; k < 46; k++) { const a = Math.random() * 6.28, s = 20 + Math.random() * 34; fx.add({ kind: 'spark', x: v.x, y: v.y + 1.5, z: v.z, vx: Math.sin(a) * s, vy: 4 + Math.random() * 10, vz: Math.cos(a) * s, s0: 1.8, s1: 0.4, life: 0.9, c: k % 3 ? '#ffd23f' : '#fff6cf', g: 12, drag: 1 }); }
       for (const o of near(v, 38)) stun(o, 7, 'gold'); for (const o of offNear(v, 38)) stun(o, 7, 'gold'); SND.sfx('goud'); rival(v.x, v.z, 26, 35); } },
+  manta: { n: 'Sidderslag', t: 'een stroomstoot legt iedereen om je heen lam, ook onder water', cd: 11, dur: 1.2,
+    start(v) { const y = (v.y || 0) + 1.4, M = { x: v.x, y, z: v.z }, L = [...near(v, 46), ...offNear(v, 46)]; mantaRing(v); SND.sfx('zap'); setTimeout(() => SND.sfx('zap', { v: 0.6 }), 170); shake = Math.max(shake, 0.6);
+      L.forEach((o, i) => { stun(o, 7, 'stroom'); if (i < 14) bliksem(M, o.x, (o.y || 0) + 1.2, o.z, 1.3); }); for (let k = 0; k < 7; k++) { const a = k / 7 * 6.28 + Math.random(), r = 16 + Math.random() * 12, x = v.x + Math.sin(a) * r, z = v.z + Math.cos(a) * r; bliksem(M, x, v.vorm === 'zee' && v.depth > 2 ? y + rn(6) : topY(x, z) + 0.4, z, 1); }
+      for (const K of KRS) if (K.vic === v) golfFree(K); if (MON.m && Math.hypot(MON.m.x - v.x, MON.m.z - v.z) < 60) monShock(MON.m.x, MON.m.y, MON.m.z); DIEP.golf(v, 46); rival(v.x, v.z, 30, 35); },
+    step(v, dt) { if (Math.random() < dt * 16) { const a = Math.random() * 6.28, r = 7 + Math.random() * 9, x = v.x + Math.sin(a) * r, z = v.z + Math.cos(a) * r; bliksem({ x: v.x, y: v.y + 1.4, z: v.z }, x, v.y + rn(3) + 1, z, 0.8); } },
+    look(v) { if (!v.wv) { v.wv = 1; mantaRing(v); setTimeout(() => { v.wv = 0; }, 3000); } } },
   ijsracer: { n: 'IJspegels', t: 'een rij ijspegels schiet voor je uit de grond. Wie ze raakt, bevriest', cd: 9, dur: 1.3,
     start(v) { v.gx = v.x; v.gz = v.z; v.ga = v.a; v.gd = 7; v.gn = 0; SND.sfx('ijs'); hiss(0.9, 5200, 1500, 0.2); shake = Math.max(shake, 0.4); ringFx(v.x, v.y + 0.5, v.z, 9, '#bff2ff', 0.5); },
     step(v, dt) { v.gd += dt * (44 + Math.max(0, v.speed)); if ((v.gn -= dt) > 0) return; v.gn = 0.045; for (const o of [-0.3, -0.1, 0.1, 0.3]) { const a = v.ga + o, d = v.gd + rn(2), x = v.gx + Math.sin(a) * d, z = v.gz + Math.cos(a) * d, y = topY(x, z); pegelOp(x, y, z); if (Math.random() < 0.5) shards(x, y + 1, z, 2, 8); const p = { x, z }; for (const c of near(p, 4.6)) if (!(c.stun > 0)) stun(c, 6.5, 'ice'); for (const c of offNear(p, 4.6)) if (!(c.stun > 0)) stun(c, 6.5, 'ice'); } rival(v.gx + Math.sin(v.ga) * v.gd, v.gz + Math.cos(v.ga) * v.gd, 9, 30); } },
@@ -13182,7 +13458,7 @@ function endPower() { const v = PWV; if (!v) return; const P = POW[v.type]; PWV 
 function powerStep(dt, play) {
   for (const v of cars) if (v.pcd > 0) v.pcd -= dt;
   if (PWV) { const v = PWV, P = POW[v.type], gone = v !== pc || v.dead || !play; v.pon -= dt; if (gone) endPower(); else if (v.pon <= 0) { if (P.more && P.more(v)) { v.pon = 0.04; P.step(v, dt); } else endPower(); } else if (P.step) P.step(v, dt); }
-  zoneStep(dt); rainStep(dt); trailStep(dt); golfStep(dt); boogStep(dt); sfStep(dt); spoorStep(dt); grotStep(dt); if (ALLY && ALLY.on && !(PWV && PWV.type === 'piraat')) allyLeave(dt);
+  zoneStep(dt); rainStep(dt); trailStep(dt); golfStep(dt); boogStep(dt); sfStep(dt); spoorStep(dt); grotStep(dt); holStep(dt); if (ALLY && ALLY.on && !(PWV && PWV.type === 'piraat')) allyLeave(dt);
   for (const v of cars) {
     if (v.dead) continue; if (v.burnT > 0) { v.burnT -= dt; if (Math.random() < dt * 22) fx.add({ kind: 'fire', x: v.x + rn(v.T.r), y: v.y + 1.6, z: v.z + rn(v.T.r), vx: v.vx * 0.4, vy: 3, vz: v.vz * 0.4, s0: 0.8, s1: 2, life: 0.6, c: '#ff8a1f', up: 6 }); }
     if (v.how === 'gold') { if (Math.random() < dt * 3) fx.add({ kind: 'glow', x: v.x + rn(v.T.r * 1.6), y: v.y + 1 + Math.random() * 1.5, z: v.z + rn(v.T.r * 1.6), s0: 0.9, s1: 0.2, life: 0.4, c: '#fff2b0' }); if (pc && pc !== v && Math.hypot(pc.x - v.x, pc.z - v.z) < pc.T.r + v.T.r + 0.8 && Math.abs(pc.y - v.y) < 3 && Math.abs(pc.speed) > 4) { v.dead = true; scene.remove(v.g); goldCoins(v, 6); if (v.home && v.home.v === v) v.home.v = null; } }
@@ -13192,6 +13468,7 @@ function powerStep(dt, play) {
 function powerReset() { if (PWV) endPower(); SLOW = 1; for (const z of zones) zoneOff(z); for (const g of GOLF) golfOff(g); GOLF.length = 0; spoorWeg(); for (const q of [...DEC]) decOff(q); RGL.length = 0; RGB.set([], 0); zones.length = 0; for (const r of rain) scene.remove(r.g); rain.length = 0; TRL.L.length = 0; TRL.m.set([]); fx.clear(); $('slowfx').className = ''; if (ALLY) { ALLY.on = false; ALLY.vic = null; ALLY.g.visible = ALLY.shadow.visible = false; } }
 function officerStunned(o, dt) {
   o.stun -= dt; o.grab = false; if (o.how === 'roar') { const m = me(), dx = o.x - m.x, dz = o.z - m.z, d = Math.hypot(dx, dz) || 1; movePed(o, dx / d, dz / d, 11, dt); animPed(o, dt); o.arms[0].rotation.x = o.arms[1].rotation.x = -2.7; }
+  else if (o.how === 'stroom') { o.vx = o.vz = 0; animPed(o, dt); o.arms[0].rotation.x = -1.2 + Math.sin(o.stun * 43) * 0.35; o.arms[1].rotation.x = -1.2 - Math.sin(o.stun * 47) * 0.35; o.b.rotation.z = Math.sin(o.stun * 39) * 0.07; if (o.stun <= 0) o.b.rotation.z = 0; if (Math.random() < dt * 7) fx.add({ kind: 'spark', x: o.x + rn(1.2), y: (o.y || 0) + 1 + Math.random() * 2, z: o.z + rn(1.2), vx: rn(5), vy: 3, vz: rn(5), s0: 0.6, s1: 0.2, life: 0.3, c: '#8ff4ff', g: 9 }); }
   else if (o.how === 'gas') { movePed(o, Math.sin(o.stun * 5), Math.cos(o.stun * 4), 3, dt); animPed(o, dt); } else if (o.how === 'gum') { o.vx = o.vz = 0; animPed(o, dt); o.b.rotation.x = Math.sin(o.stun * 6) * 0.16; o.arms.forEach((a, k) => { a.rotation.x = -1.5 + Math.sin(o.stun * 9 + k * 3.1) * 0.9; }); } if (o.stun <= 0) { if (o.how === 'gum') o.b.rotation.x = 0; thaw(o); }
 }
 $('pow').addEventListener('click', e => { usePower(); e.currentTarget.blur(); });
@@ -13200,14 +13477,14 @@ $('zon').addEventListener('click', e => { ZON.golf(); e.currentTarget.blur(); })
 // ================= render loop =================
 const look = new THREE.Vector3(6, 0, 30);
 let prev = performance.now(), zoomT = 1, lastFt = '', lastAct = '', lastVeh = '';
-const HN = { jeep: 'Jeep', ijsracer: 'IJsracer', raptor: 'Raptor', police: 'Politie', polsport: 'Politie', polsuper: 'Intercept.', polmotor: 'Motor', polpick: 'Terrein', polbus: 'ME-bus', schorp: 'Schorpioen', salamander: 'Lavahagedis', spookwolf: 'Wolf', krokodil: 'Krokodil', gombeer: 'Gombeer', robohond: 'Robohond', griffioen: 'Griffioen', ptera: 'Vliegdino', tricera: 'Tricera', steenbok: 'Steenbok', monster: 'Monster', boat: 'Visboot', jet: 'Jet', hover: 'Zweefwagen', copheli: 'Heli', copboat: 'Boot', copsub: 'Duikboot', armyjeep: 'Jeep', armytank: 'Tank', armyheli: 'Heli', alienbuggy: 'Alienkar', struisvogel: 'Struis', zeeschildpad: 'Schildpad', piraat: 'Piraten', gouden: 'Bolide', pufo: 'Ufo', tapijt: 'Tapijt', bezem: 'Bezem', zeepaard: 'Zeepaard', rog: 'Rog', vos: 'Vos', loco: 'Stoomloc' };   // short names beside the bar
+const HN = { jeep: 'Jeep', manta: 'Manta', ijsracer: 'IJsracer', raptor: 'Raptor', police: 'Politie', polsport: 'Politie', polsuper: 'Intercept.', polmotor: 'Motor', polpick: 'Terrein', polbus: 'ME-bus', schorp: 'Schorpioen', salamander: 'Lavahagedis', spookwolf: 'Wolf', krokodil: 'Krokodil', gombeer: 'Gombeer', robohond: 'Robohond', griffioen: 'Griffioen', ptera: 'Vliegdino', tricera: 'Tricera', steenbok: 'Steenbok', monster: 'Monster', boat: 'Visboot', jet: 'Jet', hover: 'Zweefwagen', copheli: 'Heli', copboat: 'Boot', copsub: 'Duikboot', armyjeep: 'Jeep', armytank: 'Tank', armyheli: 'Heli', alienbuggy: 'Alienkar', struisvogel: 'Struis', zeeschildpad: 'Schildpad', piraat: 'Piraten', gouden: 'Bolide', pufo: 'Ufo', tapijt: 'Tapijt', bezem: 'Bezem', zeepaard: 'Zeepaard', rog: 'Rog', vos: 'Vos', loco: 'Stoomloc' };   // short names beside the bar
 const PUTC = {}; function put(id, t) { if (PUTC[id] !== t) { PUTC[id] = t; $(id).textContent = t; } }
 const SV = new THREE.Vector3();
 // ================= inside the houses =================
 // A door can be opened at every building with `in`. The room is built far away from the world and thrown away when you leave;
 // the world outside stands still while you are in.
 const LOOT = new Map(), DOORM = new THREE.Group();
-const HMUS = { troon: 'ridder', toren: 'ridder', vakwerk: 'ridder', spook: 'spook', taverne: 'piraat', tempel: 'spook', neon: 'ruimte', maan: 'ruimte', controle: 'ruimte', strand: 'zon', duikhut: 'zon', rieten: 'zon', leem: 'zand', blokhut: 'winter', atlantis: 'atlantis', snoep: 'snoep', pagode: 'japan', saloon: 'west', paddenstoel: 'sprook', ijsgrot: 'winter' };
+const HMUS = { troon: 'ridder', toren: 'ridder', vakwerk: 'ridder', spook: 'spook', taverne: 'piraat', tempel: 'spook', neon: 'ruimte', maan: 'ruimte', controle: 'ruimte', strand: 'zon', duikhut: 'zon', rieten: 'zon', leem: 'zand', blokhut: 'winter', atlantis: 'atlantis', snoep: 'snoep', pagode: 'japan', saloon: 'west', paddenstoel: 'sprook', ijsgrot: 'winter', mantahal: 'ruimte' };
 const SPOTN = { bed: 'Slapen', eten: 'Eten', bad: 'In bad', piano: 'Piano spelen', gitaar: 'Gitaar spelen', drums: 'Drummen', orgel: 'Orgel spelen', kist: 'Kist openen', kluis: 'Kluis kraken', drank: 'Drinken', koffie: 'Koffie drinken', knop: 'Druk op de knop', beeld: 'Beeld pakken', hack: 'Hacken', podium: 'Op het podium',
   muziek: 'Muziek aan', spel: 'Spelletje spelen', verkleed: 'Verkleden', schat2: 'Doorzoeken', kijker: 'Door de verrekijker', kanon: 'Kanon afvuren', zonsteen: 'Raak de zonnesteen aan', sport: 'Sporten', kroonpas: 'Kroon opzetten', schat: 'Pak de schat', diamant: 'Pak de diamant', boek: 'Lees het toverboek', teleport: 'Teleporteren', ei: 'Aai het drakenei', bubbel: 'In de jacuzzi' };
 // every way to hide: what the button says, what you read, height of your eyes, how far in front of it they are, height of the arrow and of "Sst…", sound, edges of the picture in first person
@@ -13334,7 +13611,7 @@ function roomIn(H, R, key, fl) {
   for (const m of R.models) { const w = newVeh(m.type, m.col); w.g.position.set(m.x, m.y || 0, m.z); w.g.rotation.set(0, m.a, 0); R.g.add(w.g); }
   for (const m of R.people) { const p = makeMan(m.look, 'bw' + lookKey(m.look)); Object.assign(p, { x: HX + m.x, z: HZ + m.z, y: m.y || 0, a: m.a, a0: m.a, line: m.line, baan: m.baan, said: 0, ph: Math.random() * 6 }); if (m.s) { p.g.scale.setScalar(m.s); p.kl = m.s; } H.men.push(p); if (!m.y) R.solid(m.x, m.z, 0.45, 0.45, 4); animPed(p, 0.016); }
   H.nav = roomNav(R); H.nav.from(...startOf(R)); H.want = [...R.spots.map(s => [s.x, s.z]), ...R.coins].map(p => H.nav.near(p[0], p[1])); if (fl !== 'g') H.B = wallsOf(R);
-  if (R.kind === 'ijsgrot') grotIn(H); if (fl === 'b') placeWay(H); placeHides(H); if (fl === 'b') placeSecret(H); if (fl === 'b' && DUIKK.has(R.kind)) placeStand(H, 'duikset'); if (fl !== 'g') placeStand(H);
+  if (R.kind === 'ijsgrot') grotIn(H); if (R.kind === 'mantahal') mantaIn(H); if (fl === 'b') placeWay(H); placeHides(H); if (fl === 'b') placeSecret(H); if (fl === 'b' && DUIKK.has(R.kind)) placeStand(H, 'duikset'); if (fl !== 'g') placeStand(H);
   for (const c of R.coins) { const q = H.nav.near(c[0], c[1]); c[0] = q[0]; c[1] = q[1]; } for (const o of R.spots) { const q = H.nav.near(o.x, o.z); o.x = q[0]; o.z = q[1]; }
   R.coins.forEach(([x, z], i) => { if (got.c.has(i)) return; const g = new THREE.Group(); add(g, COIN, shiny('#ffd23f'), 0, 0, 0).scale.setScalar(0.62); const y = R.floorAt(x, z); g.position.set(HX + x, y + 1.2, HZ + z); scene.add(g); H.coins.push({ g, x: HX + x, z: HZ + z, y, i }); });
   for (let k = 0; k < R.ghosts; k++) { const g = new THREE.Group(); ART.inst(g, 'geest', RO.ghost); scene.add(g); const a = k * 1.7; H.ghosts.push({ g, x: HX - R.W * 0.32 * Math.cos(a), z: HZ - R.D * 0.3 * Math.abs(Math.sin(a + 0.6)), a: 0, w: Math.random() * 6, cd: 3 + k }); }
@@ -13482,6 +13759,7 @@ const WARE = {
   raketten: { n: 'Raketten', p: 14, t: '45 seconden raketten schieten (F)', use() { PU.rockets = Math.max(PU.rockets, 45); SND.sfx('power'); return 'Raketten! Schiet met F, 45 seconden lang'; } },
   omkoop: { n: 'Koffertje met geld', p: 18, t: 'De politie kijkt even weg: 1 ster minder', ok: () => stars > 0 || 'Je hebt geen sterren', use() { heat = dropHeat(); escT = 0; SND.sfx('vrij'); return 'De politie kijkt even weg: −1 ★'; } },
   vermomming: { n: 'Vermomming', p: 28, t: 'Snor en hoed: 2 sterren minder', ok: () => stars > 0 || 'Je hebt geen sterren', use() { heat = stars > 2 ? STH[stars - 2] - 0.001 : 0; escT = 0; PU.ghost = Math.max(PU.ghost, 10); SND.sfx('vrij'); return 'Niemand herkent je nog: −2 ★'; } },
+  manta: veh('manta', 0, 'Rijdt, vliegt, duikt en schiet'),
   ijsracer: veh('ijsracer', 0, 'Rijdt over de zee: het water bevriest onder je wielen'),
   bezem: veh('bezem', 40, 'Een echte heksenbezem! Vlieg over alles heen'),
   drietand: { n: 'Drietand', p: 45, t: 'Druk buiten op G: een vloedgolf spoelt alles weg', ok: () => SUP.id !== 'drietand' || 'Je hebt de drietand al', use() { supGive('drietand'); } },
@@ -13546,7 +13824,28 @@ function grotVrij(H) {
   FOUND.add('ijsracer'); getCoins(50); H.buy.push('ijsracer'); flash('De IJsracer is vrij! Hij staat buiten voor je klaar, en hij rijdt zelfs over de zee', 5200);
   setTimeout(() => { if (HOUSE !== H) return; I.q.visible = false; burst(HX, 1.6, HZ - 0.4, 26, ['#ffffff', '#bff2ff'], 9, 1.3, 1, 'smoke'); SND.sfx('poef'); }, 2600);
 }
+// the hall of the Manta: four lamps light up one after the other. Press the buttons in the same order, and the bars of light go away
+function mantaIn(H) {
+  const R = H.R, M = R.hal, K = H.got.k; if (K.has('vrij') && !cars.some(c => c.type === 'manta' && !c.dead)) K.delete('vrij');   // lost it? then a new one is ready
+  if (K.has('vrij')) { M.vrij = -9; return; }
+  const v = newVeh('manta'); v.vorm = 'lucht'; v.T = MVT.lucht; v.air = true; mantaPose(v, 1, 0); for (const f of v.mt.vu) { f.visible = false; } R.g.add(v.g); v.g.scale.setScalar(0.94); H.mv = v;
+  (R.los || (R.los = [])).push({ g: v.g, tick(g, t, dt) { const o = M.vrij ? Math.max(0, t - M.vrij - 0.7) : 0; v.speed = o * 40; mantaPose(v, dt, t); if (!o) for (const f of v.mt.vu) f.visible = false; g.rotation.set(o * -0.16, 0.6 + t * 0.32 + o * o * 1.5, 0, 'YXZ'); g.position.set(0, 1.0 + Math.sin(t * 1.3) * 0.16 + o * o * 2.4, -0.6); if (o > 1.9 && g.visible) { g.visible = false; burst(HX, 5, HZ - 0.6, 30, ['#3ff6ff', '#ffffff'], 12, 0.9, 1, 'smoke'); SND.sfx('poef'); } } });
+  let a = -1; for (let k = 0; k < 4; k++) { let n; do n = Math.floor(Math.random() * 4); while (n === a); M.L.push(a = n); }
+  M.n = 0; M.k = -1; M.t0 = H.t + 2; R.mkToon = k => SND.sfx('toon', { n: MTOON[k] }); R.mkKlaar = () => { if (HOUSE === H && !M.vrij) flash(noKey('Jouw beurt! Druk de kleuren in dezelfde volgorde (E)'), 2400); };
+  setTimeout(() => { if (HOUSE === H && !M.vrij) flash('Een geheim voertuig achter stralen! Onthoud de volgorde van de lampen', 3200); }, 700);
+}
+const MTOON = [60, 64, 67, 72];
+function mantaVrij(H) {
+  const M = H.R.hal; H.got.k.add('vrij'); M.vrij = H.t; FOUND.add('manta'); getCoins(50); H.buy.push('manta'); SND.sfx('ontdek'); setTimeout(() => { if (HOUSE === H) SND.sfx('manta', { k: 'lucht' }); }, 600); shake = Math.max(shake, 0.7); burst(HX, 2, HZ - 0.6, 30, ['#ff5a7a', '#ffffff', '#3ff6ff'], 12, 0.8, 0.9);
+  flash('De Manta is van jou! Hij staat buiten: rijden, vliegen, duiken en schieten', 5200);
+}
 const SPOTU = {
+  mantaknop(s, x, y, z, H) {
+    const M = H.R.hal; if (M.vrij) return 1; if (M.t0 >= 0) { flash('Kijk eerst goed naar de lampen', 1000); return 0.4; } M.druk[s.kl] = H.t; SND.sfx('toon', { n: MTOON[s.kl] }); burst(HX + s.hx, 2.2, HZ + s.hz, 6, [MNT.KL[s.kl], '#ffffff'], 5, 0.35, 0.6);
+    if (M.L[M.n] === s.kl) { if (++M.n >= M.L.length) setTimeout(() => { if (HOUSE === H && !M.vrij) mantaVrij(H); }, 350); else flash(M.n + ' van de ' + M.L.length + ' goed!', 900); return 0.3; }
+    M.n = 0; M.k = -1; M.t0 = H.t + 1.5; setTimeout(() => { if (HOUSE === H) SND.sfx('toon', { n: 41 }); }, 220); flash('Net niet! Kijk nog een keer goed', 1500); return 0.4;
+  },
+  mantakijk(s, x, y, z, H) { const M = H.R.hal; if (M.vrij) { flash('De Manta is al van jou', 1200); return 1; } M.n = 0; M.k = -1; M.t0 = H.t + 0.6; SND.sfx('klik'); return 3; },
   kristal(s, x, y, z, H) {
     const R = H.R, T = R.krT, c = GH.KRC[s.kr]; SND.sfx('kristal', { n: [79, 83, 86][s.kr] }); burst(HX + s.hx, 3.2, HZ + s.hz, 12, [c, '#ffffff'], 7, 0.5, 0.9); if (T[s.kr] > 1e8) return 0.6;
     T[s.kr] = H.t + 13; const n = T.filter(q => q > H.t).length; if (n > 2) { setTimeout(() => { if (HOUSE === H) for (let k = 0; k < 3; k++) SND.sfx('kristal', { n: [79, 83, 86][k] + 12 }); }, 260); grotVrij(H); return 1; }
@@ -13719,7 +14018,8 @@ function frame(now) {
     if (c.dead) continue; const dt = c === pc ? dtF : dtF * SLOW;
     c.g.position.set(c.x, c.y, c.z);
     let pitch = 0, roll = 0;
-    if (isGround(c.kind) || (c.kind === 'plane' && !c.air)) {
+    if (c.vorm) [pitch, roll] = mantaFrame(c, dt, T2);
+    else if (isGround(c.kind) || (c.kind === 'plane' && !c.air)) {
       const fx = Math.sin(c.a), fz = Math.cos(c.a), rx = Math.cos(c.a), rz = -Math.sin(c.a), L = c.T.L / 2;
       pitch = -Math.atan2(groundY(c.x + fx * L, c.z + fz * L) - groundY(c.x - fx * L, c.z - fz * L), L * 2);
       roll = Math.atan2(groundY(c.x + rx * 1.5, c.z + rz * 1.5) - groundY(c.x - rx * 1.5, c.z - rz * 1.5), 3) - clamp(c.steerS * c.speed / 140, -0.07, 0.07);
@@ -13770,7 +14070,7 @@ function frame(now) {
   if (m) {
     const vx = m.vx || 0, vz = m.vz || 0, lk = pc && pc.air ? 0.8 : 0.35;
     if (!HOUSE) { look.x += (m.x + vx * lk - look.x) * Math.min(1, dt * 5); look.z += (m.z + vz * lk - look.z) * Math.min(1, dt * 5); look.y += ((m.y || 0) - look.y) * Math.min(1, dt * 4); }
-    zoomT = ped ? (ped.fly ? 0.8 : 1.4) : pc.type === 'mech' ? (pc.fly ? 0.5 : 0.8) : pc.kind === 'rocket' ? (pc.ph === 'space' ? 0.6 : pc.ph === 'pad' ? 0.9 : 0.55) : pc.kind === 'plane' && pc.air ? (pc.type === 'jet' ? 0.42 : 0.55) : pc.dragon ? (pc.air ? 0.46 : 0.62) : pc.kind === 'heli' && pc.air ? (pc.rug || pc.vleug ? 0.76 : 0.65) : pc.kind === 'boat' || pc.kind === 'sub' ? 0.85 : pc.type === 'loco' || pc.ry !== undefined ? 0.8 : pc.kind === 'hover' ? 0.85 : pc.type === 'f1' ? 0.8 : 1;
+    zoomT = ped ? (ped.fly ? 0.8 : 1.4) : pc.vorm ? (pc.vorm === 'lucht' ? 0.6 : 0.78) : pc.type === 'mech' ? (pc.fly ? 0.5 : 0.8) : pc.kind === 'rocket' ? (pc.ph === 'space' ? 0.6 : pc.ph === 'pad' ? 0.9 : 0.55) : pc.kind === 'plane' && pc.air ? (pc.type === 'jet' ? 0.42 : 0.55) : pc.dragon ? (pc.air ? 0.46 : 0.62) : pc.kind === 'heli' && pc.air ? (pc.rug || pc.vleug ? 0.76 : 0.65) : pc.kind === 'boat' || pc.kind === 'sub' ? 0.85 : pc.type === 'loco' || pc.ry !== undefined ? 0.8 : pc.kind === 'hover' ? 0.85 : pc.type === 'f1' ? 0.8 : 1;
   }
   if (HOUSE && m) { const q = houseView(), k = Math.min(1, dt * 5); look.x += (q[0] - look.x) * k; look.y += (q[1] - look.y) * k; look.z += (q[2] - look.z) * k; }
   if (Math.abs(cam.zoom - zoomT) > 0.002) { cam.zoom += (zoomT - cam.zoom) * Math.min(1, dt * 2.5); cam.updateProjectionMatrix(); }
@@ -13812,7 +14112,7 @@ function frame(now) {
     $('fire').style.setProperty('--cd', (fireT > 0 ? Math.min(100, fireT / fireMax() * 100) : 0).toFixed(1) + '%');
     if (realm === 'space' && pc && (pc.kind === 'rocket' || pc.type === 'pufo') && pc.ph === 'space') $('spacebar').textContent = (pc.dest === 'moon' ? 'Naar de maan ' : 'Naar de aarde ') + Math.min(100, Math.floor(pc.spaceT / pc.dur * 100)) + '%' + (keys.u ? ' · turbo' : '');
     if (realm === 'tunnel') { const m = me(), T = m && tubeAt(m.x, m.z); if (T) { const al = tubeAl(T, m), fw = Math.abs(angDiff(m.a, Math.atan2(T.ux, T.uz))) < 1.571, tx = `Zeetunnel · nog ${Math.max(0, Math.round((fw ? T.L - al : al) / 10) * 10)} m naar ${isleName(fw ? T.ib : T.ia)}`; if ($('spacebar').textContent !== tx) $('spacebar').textContent = tx; } }
-    if (realm === 'earth') { const mt = state === 'play' ? monText() || DIEP.text() : '', on = mt || (state === 'play' && UW.p && UW.p.under && UW.p === me()), e = $('spacebar'), tx = mt || (on ? seaText() + DIEP.hint(UW.p) : ''); if (tx !== frame.sx) { frame.sx = tx; e.textContent = tx; e.style.display = on ? 'block' : 'none'; } } else frame.sx = null;
+    if (realm === 'earth') { const mt = state === 'play' ? monText() || DIEP.text() || HOL.tx : '', on = mt || (state === 'play' && UW.p && UW.p.under && UW.p === me()), e = $('spacebar'), tx = mt || (on ? seaText() + DIEP.hint(UW.p) : ''); if (tx !== frame.sx) { frame.sx = tx; e.textContent = tx; e.style.display = on ? 'block' : 'none'; } } else frame.sx = null;
     const fv = state === 'play' && playerGun() ? 'block' : 'none'; if ($('fire').style.display !== fv) $('fire').style.display = fv;
     const ft = playerGun() === 'rifle' ? 'Schiet (F)' : pc && pc.T.gun === 'shell' ? 'Vuur (F)' : pc && pc.T.gun === 'bullet' ? 'Schiet (F)' : pc && pc.T.gun === 'torpedo' ? 'Torpedo (F)' : pc && pc.T.gun === 'laser' ? 'Laser (F)' : pc && pc.T.gun === 'fireball' ? 'Vuur (F)' : pc && pc.T.gun === 'acid' ? 'Gif (F)' : 'Raket (F)'; if (ft !== lastFt) { lastFt = ft; $('fire').textContent = noKey(ft); }
     const PW = state === 'play' && pc && POW[pc.type], SD = state === 'play' && ped && !HOUSE && !ped.ride && realm !== 'space' && !mpOn() && SUPD[SUP.id], wv = PW || SD ? 'block' : 'none', wb = $('pow'); if (wb.style.display !== wv) wb.style.display = wv;
@@ -13820,9 +14120,9 @@ function frame(now) {
     if (PW) { const tx = noKey(PW.n + ' (G)'), on = PWV === pc; if (wb.textContent !== tx) wb.textContent = tx; wb.classList.toggle('on', on); wb.style.setProperty('--cd', (on ? 100 - pc.pon / PW.dur * 100 : pc.pcd > 0 ? Math.min(100, pc.pcd / PW.cd * 100) : 0).toFixed(1) + '%'); }
     { const zb = $('zon'), zv = state === 'play' && ZON.lv() && !HOUSE ? 'block' : 'none'; if (zb.style.display !== zv) zb.style.display = zv; if (zv === 'block') zb.style.setProperty('--cd', (ZON.Z.cd / ZON.vol() * 100).toFixed(1) + '%'); }
     const jv = state === 'play' && ped && !(HOUSE && (HOUSE.hide || HOUSE.rit)) && !ped.swim && !ped.ride && !ped.fly && realm !== 'space' && !mpOn() ? 'block' : 'none'; if ($('jump').style.display !== jv) $('jump').style.display = jv;
-    const lv = state === 'play' && pc && (((pc.kind === 'heli' || pc.kind === 'plane') && (pc.air || pc.dragon || pc.vleug) && !pc.ph) || pc.type === 'mech' || (pc.type === 'pufo' && realm === 'moon' && !pc.ph)) ? 'block' : 'none'; if ($('land').style.display !== lv) $('land').style.display = lv;
-    if (lv === 'block') { const tx = noKey(pc.type === 'mech' ? (pc.fly ? 'Landen' : 'Jetpack') + ' ' + Math.floor(pc.jf * 100) + '% (L)' : pc.type === 'pufo' && realm === 'moon' && !pc.air ? 'Naar aarde (L)' : pc.type === 'pufo' && realm === 'moon' ? 'Naar aarde (L)' : (pc.dragon || pc.vleug) && !pc.air ? 'Vliegen (L)' : pc.landing ? 'Niet landen (L)' : 'Landen (L)'); if ($('land').textContent !== tx) $('land').textContent = tx; }
-    const dq = state === 'play' && canDive(ped) && (ped.dive || diveRoom(ped) > 2), dv = dq || (state === 'play' && pc && pc.kind === 'sub') ? 'block' : 'none'; if ($('dive').style.display !== dv) $('dive').style.display = dv;
+    const lv = state === 'play' && pc && (((pc.kind === 'heli' || pc.kind === 'plane') && (pc.air || pc.dragon || pc.vleug) && !pc.ph) || pc.type === 'mech' || (pc.vorm && realm !== 'tunnel') || (pc.type === 'pufo' && realm === 'moon' && !pc.ph)) ? 'block' : 'none'; if ($('land').style.display !== lv) $('land').style.display = lv;
+    if (lv === 'block') { const tx = noKey(pc.type === 'mech' ? (pc.fly ? 'Landen' : 'Jetpack') + ' ' + Math.floor(pc.jf * 100) + '% (L)' : pc.type === 'pufo' && realm === 'moon' && !pc.air ? 'Naar aarde (L)' : pc.type === 'pufo' && realm === 'moon' ? 'Naar aarde (L)' : (pc.dragon || pc.vleug || pc.vorm) && !pc.air ? 'Vliegen (L)' : pc.landing ? 'Niet landen (L)' : 'Landen (L)'); if ($('land').textContent !== tx) $('land').textContent = tx; }
+    const dq = state === 'play' && canDive(ped) && (ped.dive || diveRoom(ped) > 2), dv = dq || (state === 'play' && pc && (pc.kind === 'sub' || (pc.vorm === 'lucht' && isWaterAt(pc.x, pc.z) && gh(pc.x, pc.z) < -7))) ? 'block' : 'none'; if ($('dive').style.display !== dv) $('dive').style.display = dv;
     if (dv === 'block') { const tx = noKey(!dq && subKan(pc) ? 'Dieper (Q)' : (dq ? ped.dive : pc.diveT > 0) ? 'Boven (Q)' : 'Duiken (Q)'); if ($('dive').textContent !== tx) $('dive').textContent = tx; }
     const gw = MP ? agentWant() : null, gv = gw ? 'block' : 'none', gb = $('mpgo'); if (gb.style.display !== gv) gb.style.display = gv;
     if (gw) { const tx = noKey(gw[1] + ' (R)'); if (gb.textContent !== tx) gb.textContent = tx; gb.style.opacity = MP.swT > 0 ? 0.55 : 1; }
@@ -13919,7 +14219,7 @@ function mpSend() {
   const p = { v: 1, code: MP.code, n: MP.n = (MP.n + 1) % 1000, role: MP.role, veh: MP.veh, ready: MP.ready, phase: MP.phase, seed: MP.seed, mid: MP.mid, res: MP.res || null, why: MP.why || null, ft: MP.res ? Math.round(Math.max(0, MP.t - MP_HEAD)) : null };
   if (MP.on) {
     const m = me();
-    if (m) Object.assign(p, { x: +m.x.toFixed(2), y: +(m.y || 0).toFixed(2), z: +m.z.toFixed(2), a: +m.a.toFixed(3), t: pc ? pc.type : 'ped', c: pc ? pc.col || null : null, sw: !!(ped && ped.swim), dv: ped ? +(ped.dep || 0).toFixed(1) : 0, su: ped && ped.suit ? 1 : 0, vx: +(m.vx || 0).toFixed(1), vz: +(m.vz || 0).toFixed(1), gh: PU.ghost > 0 || hidden() ? 1 : 0, tc: MP.tc || 0, mx: pc ? +(pc.T.max * (UP.nitro && isGround(pc.kind) ? 1.2 : 1)).toFixed(1) : 0, xp: MP.xp || 0, sh: MP.sh ? MP.sh.n : 0, sk: MP.sh ? MP.sh.k : null, sa: MP.sh ? MP.sh.a : 0, se: MP.sh ? MP.sh.e : 0, pw: PWV && PWV === pc ? 1 : 0, dmg: Math.round(MP.dmg), hp: Math.round(hp), rl: realm, ds: realm === 'space' && pc ? pc.dest || null : null });
+    if (m) Object.assign(p, { x: +m.x.toFixed(2), y: +(m.y || 0).toFixed(2), z: +m.z.toFixed(2), a: +m.a.toFixed(3), t: pc ? pc.type : 'ped', vf: (pc && pc.vorm) || null, c: pc ? pc.col || null : null, sw: !!(ped && ped.swim), dv: ped ? +(ped.dep || 0).toFixed(1) : 0, su: ped && ped.suit ? 1 : 0, vx: +(m.vx || 0).toFixed(1), vz: +(m.vz || 0).toFixed(1), gh: PU.ghost > 0 || hidden() ? 1 : 0, tc: MP.tc || 0, mx: pc ? +(pc.T.max * (UP.nitro && isGround(pc.kind) ? 1.2 : 1)).toFixed(1) : 0, xp: MP.xp || 0, sh: MP.sh ? MP.sh.n : 0, sk: MP.sh ? MP.sh.k : null, sa: MP.sh ? MP.sh.a : 0, se: MP.sh ? MP.sh.e : 0, pw: PWV && PWV === pc ? 1 : 0, dmg: Math.round(MP.dmg), hp: Math.round(hp), rl: realm, ds: realm === 'space' && pc ? pc.dest || null : null });
   }
   MP.ch.presence(p).catch(() => { });
 }
@@ -14038,7 +14338,7 @@ function mpRemote(dt) {
   if (r.kind === 'rocket') { const sp = o.rl === 'space', fl = sp || r.y - Math.max(groundY(r.x, r.z), WATER) > 2; r.tilt = (r.tilt || 0) + ((sp ? Math.PI / 2 : 0) - (r.tilt || 0)) * Math.min(1, dt * 2); if (r.flame) { r.flame.visible = fl; if (fl) { const l = 5.4 * (0.85 + Math.random() * 0.3); r.flame.scale.set(1.35, l, 1.35); r.flame.position.y = -8 - l / 2; } } }
   const hide = MP.role === 'cop' && o.gh;
   r.g.visible = !hide; mpShots(o, r);
-  if (MP.remote) { const v = MP.remote; v.speed = Math.hypot(v.vx, v.vz); v.air = (v.kind === 'heli' || v.kind === 'plane') && v.y > groundY(v.x, v.z) + 1; if (v.rider) v.rider.visible = true; v.hp = 1e9; const P = o.pw && POW[v.type]; if (P && P.look) P.look(v, dt); else if (v.roar) v.roar = 0; }
+  if (MP.remote) { const v = MP.remote; if (v.vorm && typeof o.vf === 'string' && ['land', 'lucht', 'zee'].includes(o.vf) && o.vf !== v.vorm) { const y = v.y; mantaVorm(v, o.vf); v.y = y; v.yo = 0; } v.speed = Math.hypot(v.vx, v.vz); v.air = (v.kind === 'heli' || v.kind === 'plane') && v.y > groundY(v.x, v.z) + 1; if (v.rider) v.rider.visible = true; v.hp = 1e9; const P = o.pw && POW[v.type]; if (P && P.look) P.look(v, dt); else if (v.roar) v.roar = 0; }
   else { const q = MP.rp; q.swim = !!o.sw; q.deep = q.swim && gh(q.x, q.z) < WATER - 2.4; q.dep = num(o.dv); q.under = q.dep > 1.1; if (q.hero) wear(q, !!o.su); animPed(q, dt); }
 }
 function mpBoem(x, y, z) {   // an explosion on the other screen: here only to see and hear
@@ -14129,7 +14429,7 @@ function agentWant() {   // [vehicle, text on the button] or null
   const has = pc ? pc.type : '', car = agentCar(), dry = !isWaterAt(m.x, m.z), wet = !dry && gh(m.x, m.z) < WATER - 3, r = mpTarget(), d = r ? dist(mapPos(r), m) : 0, up = num(o.y) > Math.max(groundY(num(o.x), num(o.z)), WATER) + 9, sea = o.rl === 'earth' && isWaterAt(num(o.x), num(o.z));
   if (pc && wet && o.t === 'ped' && num(o.dv) > 2 && d < 120) return ['duik', 'Duik erachteraan'];   // the thief is a diver: after them
   const fast = up && VT[o.t] && (VT[o.t].kind === 'plane' || o.t === 'mech' || VT[o.t].max > 48);
-  const L = realm === 'moon' ? [d > 150 || up ? 'copheli' : car, car, 'copheli'] : fast ? ['jet', 'copheli'] : up ? ['copheli'] : wet && num(o.y) < WATER - 1.5 && (o.t === 'ped' ? num(o.dv) > 2 : VT[o.t] && VT[o.t].kind === 'sub') ? ['sub', 'copboat'] : wet ? [sea ? 'copboat' : 'copheli', 'copheli', 'copboat'] : [d > 260 || sea ? 'copheli' : car, car, 'copheli'];
+  const L = realm === 'moon' ? [d > 150 || up ? 'copheli' : car, car, 'copheli'] : fast ? ['jet', 'copheli'] : up ? ['copheli'] : wet && num(o.y) < WATER - 1.5 && (o.t === 'ped' ? num(o.dv) > 2 : VT[o.t] && (VT[o.t].kind === 'sub' || o.t === 'manta')) ? ['sub', 'copboat'] : wet ? [sea ? 'copboat' : 'copheli', 'copheli', 'copboat'] : [d > 260 || sea ? 'copheli' : car, car, 'copheli'];
   const ty = L.find(q => q !== has && (q !== car || dry)); return ty ? [ty, 'Pak ' + AGN[ty]] : null;
 }
 function agentGet(ty, x, z) {
@@ -14225,7 +14525,7 @@ function boot(d) {
     $('load').style.display = 'none'; $('go').style.display = 'inline-block';
   }, 30);
 }
-window.__bb = { GEHEIM, GROT, PIN, KV, zetSpeld, speldWeg, zoekWeg, RG, ZON, HOOK, PILOOT, KAAP, hookCar, nearCar, board, DIEP, RUIN, step, SEAM, MON, TROGS, DUIKH, monWake, BA, poolHouses, ritStart, SUP, supGive, supUse, goFloor, WARE, KOOP, SPY, KA, HK, deliver, UW, seaSpec, SC, wear, get HOUSE() { return HOUSE; }, enterHouse, leaveHouse, nearDoor, useSpot, RO, LOOT, FP, cam3, toggleFp, agentWant, agentGo, agentGet, LANDZ, get SPACEP() { return SPACEP; }, shots, officers, krakenReset, renderer, scene, cam, cells, look, gameOver, SPOTS, PADS, GATES, TUBES, STATIC, tubeAt, get calmT() { return calmT; }, set calmT(v) { calmT = v; }, get realm() { return realm; }, drive(t, air) { const m = me(); if (pc) { pc.dead = true; scene.remove(pc.g); } if (ped) { scene.remove(ped.g); ped = null; } pc = place(newVeh(t), m.x, m.z, m.a || 0); pc.role = 'me'; cars.push(pc); if (air) { pc.air = true; pc.y = Math.max(groundY(pc.x, pc.z), WATER) + 30; pc.speed = pc.T.minAir; } return pc; }, KRS, fx, NESTS, enterSpace, POW, usePower, zones, rain, get ALLY() { return ALLY; }, get PWV() { return PWV; }, get SLOW() { return SLOW; }, cop(ty, dx, dz, a = 0) { const m = me(), v = place(newVeh(ty), m.x + dx, m.z + dz, a); v.role = VT[ty].kind === 'boat' ? 'copboat' : VT[ty].kind === 'heli' ? 'copheli' : 'cop'; if (VT[ty].kind === 'heli') { v.y = (m.y || 0) + 8; v.air = true; } cars.push(v); return v; }, get fireT() { return fireT; }, playerFire, get pc() { return pc; }, get ped() { return ped; }, get cars() { return cars; }, get officers() { return officers; }, setHeat: v => heat = v, action, get world() { return { ISL, ROADS, BRIDGES, PIERS, SPOTS }; }, get state() { return state; }, get walkers() { return walkers; }, get crates() { return crates; }, PU, spawnDrop, get ZOO() { return ZOO; }, get hp() { return hp; }, get stam() { return stam; }, get stars() { return stars; }, get heat() { return heat; }, set wallet(v) { wallet = v; }, get wallet() { return wallet; }, get UP() { return UP; }, landToggle, toggleShop, cycleCtrl, get CTRL() { return CTRL; }, gh, biomeAt, get BUNKER() { return BUNKER; }, get WG() { return WG; }, toggleMap, newGame() { state = 'over'; start(); }, get MP() { return MP; }, mpOpen, get trains() { return trains; }, get VAR() { return VAR; }, KR: KRS[0], get ROUTES() { return ROUTES; }, groundY, deckY, pedJump, get XPR() { return XPR; }, get xtrains() { return xtrains; }, get TUN() { return TUN; }, setRealm: r => setRealm(r), get MOONSPOT() { return MOONSPOT; }, get UFOSPOT() { return UFOSPOT; }, FOUND, teleport(x, z) { const m = me(); m.x = x; m.z = z; m.speed = 0; m.vx = m.vz = 0; look.set(x, 0, z); updateCells(x, z, true); } };
+window.__bb = { HOL, MNT, MVT, mantaVorm, mantaRuim, GEHEIM, GROT, PIN, KV, zetSpeld, speldWeg, zoekWeg, RG, ZON, HOOK, PILOOT, KAAP, hookCar, nearCar, board, DIEP, RUIN, step, SEAM, MON, TROGS, DUIKH, monWake, BA, poolHouses, ritStart, SUP, supGive, supUse, goFloor, WARE, KOOP, SPY, KA, HK, deliver, UW, seaSpec, SC, wear, get HOUSE() { return HOUSE; }, enterHouse, leaveHouse, nearDoor, useSpot, RO, LOOT, FP, cam3, toggleFp, agentWant, agentGo, agentGet, LANDZ, get SPACEP() { return SPACEP; }, shots, officers, krakenReset, renderer, scene, cam, cells, look, gameOver, SPOTS, PADS, GATES, TUBES, STATIC, tubeAt, get calmT() { return calmT; }, set calmT(v) { calmT = v; }, get realm() { return realm; }, drive(t, air) { const m = me(); if (pc) { pc.dead = true; scene.remove(pc.g); } if (ped) { scene.remove(ped.g); ped = null; } pc = place(newVeh(t), m.x, m.z, m.a || 0); pc.role = 'me'; cars.push(pc); if (air) { pc.air = true; pc.y = Math.max(groundY(pc.x, pc.z), WATER) + 30; pc.speed = pc.T.minAir; } return pc; }, KRS, fx, NESTS, enterSpace, POW, usePower, zones, rain, get ALLY() { return ALLY; }, get PWV() { return PWV; }, get SLOW() { return SLOW; }, cop(ty, dx, dz, a = 0) { const m = me(), v = place(newVeh(ty), m.x + dx, m.z + dz, a); v.role = VT[ty].kind === 'boat' ? 'copboat' : VT[ty].kind === 'heli' ? 'copheli' : 'cop'; if (VT[ty].kind === 'heli') { v.y = (m.y || 0) + 8; v.air = true; } cars.push(v); return v; }, get fireT() { return fireT; }, playerFire, get pc() { return pc; }, get ped() { return ped; }, get cars() { return cars; }, get officers() { return officers; }, setHeat: v => heat = v, action, get world() { return { ISL, ROADS, BRIDGES, PIERS, SPOTS }; }, get state() { return state; }, get walkers() { return walkers; }, get crates() { return crates; }, PU, spawnDrop, get ZOO() { return ZOO; }, get hp() { return hp; }, get stam() { return stam; }, get stars() { return stars; }, get heat() { return heat; }, set wallet(v) { wallet = v; }, get wallet() { return wallet; }, get UP() { return UP; }, landToggle, toggleShop, cycleCtrl, get CTRL() { return CTRL; }, gh, biomeAt, get BUNKER() { return BUNKER; }, get WG() { return WG; }, toggleMap, newGame() { state = 'over'; start(); }, get MP() { return MP; }, mpOpen, get trains() { return trains; }, get VAR() { return VAR; }, KR: KRS[0], get ROUTES() { return ROUTES; }, groundY, deckY, pedJump, get XPR() { return XPR; }, get xtrains() { return xtrains; }, get TUN() { return TUN; }, setRealm: r => setRealm(r), get MOONSPOT() { return MOONSPOT; }, get UFOSPOT() { return UFOSPOT; }, FOUND, teleport(x, z) { const m = me(); m.x = x; m.z = z; m.speed = 0; m.vx = m.vz = 0; look.set(x, 0, z); updateCells(x, z, true); } };
 window.claude?.hot?.snapshot?.(() => ({ best, wallet, UP }));
 window.claude?.hot?.ready ? window.claude.hot.ready(boot) : boot(window.claude?.hot?.data ?? {});
 })();
