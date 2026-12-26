@@ -131,6 +131,7 @@ body.low #card{max-width:640px;padding:12px 18px}body.low h1{font-size:30px}body
 #mpcode{font:22px Bungee,sans-serif;width:150px;text-align:center;text-transform:uppercase;border:4px solid #1b1f33;border-radius:14px;padding:8px;margin-top:12px;color:#1b1f33;background:#fff}
 #mpjoin{font-size:18px;padding:10px 18px}
 #mplobby{display:none}
+#mpcard.net h2{margin:0;font-size:24px}#mpcard.net p{margin:4px 0}#mpcard.net h3{margin:10px 0 4px}#mpcard.net:has(#mpform[style*=none])>p:not(#mplink){display:none}#mpcard.net #mpcode{margin-top:4px}#mpcard.net #mpmsg{color:#ffd23f;font-weight:700}#mpdeel{display:none;margin:4px 0 6px}#mpdeel span{display:block;font-size:14px}#mpdeel b{display:inline-block;font:34px Bungee,sans-serif;letter-spacing:5px;color:#ffd23f;vertical-align:middle;margin-right:14px;user-select:text;-webkit-user-select:text}
 .opts{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
 .opt{font-size:15px;padding:8px 12px;margin:4px 0 0;box-shadow:0 4px 0 #1b1f33;border-width:3px;background:#e7ecff}
 .opt small{display:block;font:700 11px Rubik,sans-serif}
@@ -219,13 +220,14 @@ body.slim #map{width:84px;height:84px}body.slim .bars{width:126px}body.slim .bar
 <div id="mpwait"><span id="mpwt">Voorsprong voor de boef</span><big id="mpwn">20</big></div>
 <div id="mp"><div id="mpcard">
   <h2>Multiplayer</h2>
-  <p>Met z'n tweeën, elk op een eigen scherm. De één is de boef en moet ontsnappen, de ander is de politie en heeft een geweer. Het gaat door tot de politie de boef neerschiet of aantikt. Log op beide schermen in met hetzelfde Claude-account.</p>
+  <p>Met z'n tweeën, elk op een eigen scherm. De één is de boef en moet ontsnappen, de ander is de politie en heeft een geweer. Het gaat door tot de politie de boef neerschiet of aantikt. <span id="mpacc">Log op beide schermen in met hetzelfde Claude-account.</span></p>
   <p id="mplink" role="status"></p>
   <div id="mpform"><button id="mpnew">Nieuw spel</button>
     <h3>Of doe mee</h3><div class="opts" id="mpopen"></div>
     <div><input id="mpcode" maxlength="10" autocomplete="off" spellcheck="false" placeholder="Code" aria-label="Code van het spel"> <button id="mpjoin">Meedoen</button></div>
     <p id="mpmsg" role="status"></p></div>
   <div id="mplobby">
+    <div id="mpdeel"><span>Code van dit spel</span><b id="mpnr"></b><button id="mpstuur" class="mini">Stuur de link</button></div>
     <h3>Jouw rol</h3>
     <div class="opts"><button class="opt" id="mpboef">Boef<small>Blijf zo lang mogelijk vrij</small></button><button class="opt" id="mpcop">Politie<small>Pak de boef</small></button></div>
     <h3>Voertuig</h3>
@@ -238,7 +240,7 @@ body.slim #map{width:84px;height:84px}body.slim .bars{width:126px}body.slim .bar
 </div></div>
 <div id="ov"><div id="card">
   <h1 id="title">Blokken&shy;bende</h1>
-  <p id="vers">Versie 70 · 26 december 2026</p>
+  <p id="vers">Versie 71 · 26 december 2026</p>
   <p id="sub">Steel auto's, tanks, draken en ufo's, ontdek 23 eilanden en blijf uit handen van de politie.</p>
   <button id="nieuw">Nieuwe versie laden</button>
   <div id="big"></div>
@@ -322,11 +324,91 @@ body.slim #map{width:84px;height:84px}body.slim .bars{width:126px}body.slim .bar
     <dt>Maan</dt><dd>De raket brengt je erheen: ontwijk ufo's en meteorieten en stap onderweg niet uit. Op de maan zitten aliens én de politie achter je aan. Terug kan met de raket (R op de minimap) of met de verlaten ufo.</dd>
     <dt>Wereldrand</dt><dd>Ga je van de kaart, dan kom je aan de andere kant weer uit. Wie te hoog gaat, krijgt de donderwolk.</dd>
     <dt>Power-ups</dt><dd>Paarse kisten die een helikopter dropt.</dd>
-    <dt>Multiplayer</dt><dd>Boef tegen politie, elk op een eigen scherm, allebei ingelogd met hetzelfde Claude-account. Eén speler drukt op <i>Nieuw spel</i>, de ander kiest dat spel in de lijst. De boef krijgt 20 seconden voorsprong, maar de politie is altijd net iets sneller. Word je aangeraakt of neergeschoten, dan ben je gepakt. De politie kan de boef overal volgen: met de blauwe knop (R) roep je een politieauto, helikopter, boot, onderzeeër of straaljager op, of een raket als de boef naar de maan vliegt. Verstopt de boef zich onder water, dan duik je erachteraan.</dd></dl>
+    <dt>Multiplayer</dt><dd>Boef tegen politie, elk op een eigen scherm, allebei met internet. Een account is niet nodig. Eén speler drukt op <i>Nieuw spel</i> en stuurt de link, of geeft de code door aan de ander. De verbinding loopt via openbare berichtenservers op internet: die krijgen alleen spelgegevens, zoals waar je rijdt, en geen naam. De boef krijgt 20 seconden voorsprong, maar de politie is altijd net iets sneller. Word je aangeraakt of neergeschoten, dan ben je gepakt. De politie kan de boef overal volgen: met de blauwe knop (R) roep je een politieauto, helikopter, boot, onderzeeër of straaljager op, of een raket als de boef naar de maan vliegt. Verstopt de boef zich onder water, dan duik je erachteraan.</dd></dl>
   </details>
 </div></div>
 
 <script>window.BBOFF=1</script>
+<script>
+// Multiplayer in the app. Two phones meet through open message servers (MQTT over a secure websocket): no account, only a code.
+// It looks to the game like the room it already knows: presence(), peers(), onPeers(), connected().
+window.BBNet = () => {
+  const URLS = window.BBNET || ['wss://broker.hivemq.com:8884/mqtt', 'wss://broker.emqx.io:8084/mqtt', 'wss://mqtt.eclipseprojects.io:443/mqtt', 'wss://test.mosquitto.org:8081/mqtt'];
+  const enc = new TextEncoder(), dec = new TextDecoder(), rid = n => Array.from(crypto.getRandomValues(new Uint8Array(n)), b => (b % 36).toString(36)).join('');
+  let me = rid(10), code = null, mine = {}, seq = 0, dirty = false, lastSend = 0, lastAll = 0, tick = 0, stopT = 0, planned = false, subs = [];
+  const others = new Map(), now = () => performance.now();
+
+  // ---- the little bit of MQTT 3.1.1 that is needed ----
+  const str = s => { const b = enc.encode(s); return [b.length >> 8, b.length & 255, ...b]; };
+  const pak = (t, body) => { const L = []; let n = body.length; do { let d = n % 128; n = Math.floor(n / 128); if (n) d |= 128; L.push(d); } while (n); const u = new Uint8Array(1 + L.length + body.length); u[0] = t; u.set(L, 1); u.set(body, 1 + L.length); return u; };
+  const lijnen = URLS.map((url, i) => ({ url, i, ws: null, ok: false, buf: new Uint8Array(0), wacht: 0, next: 0, t0: 0, in: 0, ping: 0, uit: 0, rtt: 0 }));
+  function dicht(l, w) { const s = l.ws; l.ws = null; l.ok = false; l.buf = new Uint8Array(0); l.uit = 0; if (s) { s.onopen = s.onmessage = s.onclose = s.onerror = null; try { s.close(); } catch (e) { } } l.wacht = w === 0 ? 0 : Math.min(9000, (l.wacht || 600) * 1.8); l.next = now() + l.wacht; }
+  function stuur(l, u) { try { if (l.ws && l.ws.readyState === 1) { l.ws.send(u); return true; } } catch (e) { } return false; }
+  function open(l) {
+    let s; try { s = new WebSocket(l.url, ['mqtt']); } catch (e) { dicht(l); return; } l.ws = s; s.binaryType = 'arraybuffer'; l.t0 = l.in = l.ping = now(); l.ok = false; l.uit = 0;
+    s.onopen = () => stuur(l, pak(0x10, [...str('MQTT'), 4, 2, 0, 40, ...str('bb' + me + l.i)]));
+    s.onmessage = e => { if (l.ws !== s) return; l.in = now(); const a = new Uint8Array(e.data), b = new Uint8Array(l.buf.length + a.length); b.set(l.buf); b.set(a, l.buf.length); l.buf = b; if (b.length > 2e5) { dicht(l); return; } lees(l); };
+    s.onclose = s.onerror = () => { if (l.ws === s) { dicht(l); meld(); } };
+  }
+  function lees(l) {
+    for (;;) {
+      const b = l.buf; let n = 0, m = 1, k = 1; if (b.length < 2) return;
+      for (; ; k++) { if (k >= b.length) return; if (k > 4) { dicht(l); return; } n += (b[k] & 127) * m; m *= 128; if (!(b[k] & 128)) { k++; break; } }
+      if (b.length < k + n) return; const t = b[0] >> 4, q = b.slice(k, k + n); l.buf = b.slice(k + n);
+      if (t === 2) { if (q[1]) { dicht(l); return; } stuur(l, pak(0x82, [0, 1, ...str(naam('+')), 0])); }
+      else if (t === 9) { if (q[2] > 2) { dicht(l); return; } l.ok = true; l.wacht = 0; dirty = true; lastAll = 0; meld(); }
+      else if (t === 3) { const tl = q[0] * 256 + q[1], top = dec.decode(q.slice(2, 2 + tl)), o = 2 + tl + ((b[0] >> 1) & 3 ? 2 : 0); if (q.length - o < 5000) bericht(l, top, q.slice(o)); if (!l.ws) return; }
+    }
+  }
+  const naam = p => 'blokkenbende/spel/' + code + '/' + p;
+
+  // ---- messages of the game ----
+  const goed = p => { const o = {}; let n = 0; if (p && typeof p === 'object' && !Array.isArray(p)) for (const k of Object.keys(p)) { const v = p[k]; if (++n > 60 || !/^[A-Za-z]{1,8}$/.test(k)) continue; if (typeof v === 'number' ? isFinite(v) : typeof v === 'boolean' || (typeof v === 'string' && v.length < 80)) o[k] = v; } return Object.freeze(o); };
+  function bericht(l, top, raw) {
+    const p = top.split('/').pop(); if (!code || top !== naam(p) || !/^[a-z0-9]{10}$/.test(p)) return; let d; try { d = JSON.parse(dec.decode(raw)); } catch (e) { return; }
+    if (!d || typeof d.s !== 'number') return;
+    if (p === me) { l.uit = 0; if (typeof d.t === 'number') { const r = now() - d.t; if (r >= 0 && r < 20000) l.rtt = l.rtt ? l.rtt * 0.8 + r * 0.2 : r; } return; }   // our own message came back: this server works
+    let o = others.get(p); if (!o) { if (others.size > 7) return; others.set(p, o = { s: -1 }); lastAll = 0; dirty = true; }
+    if (d.s <= o.s) return; o.s = d.s; o.via = l.i; o.wil = d.a && typeof d.a === 'object' && Number.isInteger(d.a[me]) && lijnen[d.a[me]] ? d.a[me] : -1; o.at = now();
+    o.view = Object.freeze({ peer: p, isMe: false, sameTab: false, kind: 'viewer', guest: true, by: null, presence: goed(d.p), updatedAt: Date.now() }); meld();
+  }
+  function meld() { if (planned) return; planned = true; setTimeout(() => { planned = false; for (const f of [...subs]) f({ peers: peers() }); }, 0); }
+  const peers = () => [Object.freeze({ peer: me, isMe: true, sameTab: true, kind: 'viewer', guest: false, by: null, presence: Object.freeze({ ...mine }), updatedAt: Date.now() }), ...[...others.values()].filter(o => o.view).map(o => o.view)];
+  function zend(alle) {
+    const t = now(), a = {}; for (const [p, o] of others) if (o.via !== undefined) a[p] = o.via;
+    const u = pak(0x30, [...str(naam(me)), ...enc.encode(JSON.stringify({ s: seq++, t: Math.round(t), a, p: mine }))]); lastSend = t; dirty = false;
+    // normally over the server that reaches the other one first; now and then over all of them, and always when something hiccups
+    const weg = new Set(); if (!others.size || t - lastAll > 2000) alle = true;
+    if (!alle) for (const o of others.values()) { if (t - o.at > 6000 && others.size > 1) continue; if (o.wil < 0 || t - o.at > 900 || !lijnen[o.wil].ok || lijnen[o.wil].uit && t - lijnen[o.wil].uit > 900) { alle = true; break; } weg.add(o.wil); }
+    if (alle) lastAll = t; for (const l of lijnen) if (l.ok && (alle || !weg.size || weg.has(l.i)) && stuur(l, u) && !l.uit) l.uit = t;
+  }
+  function stap() {
+    const t = now(); if (!code) return;
+    for (const l of lijnen) {
+      if (!l.ws) { if (t >= l.next && navigator.onLine !== false) open(l); continue; }
+      if (!l.ok) { if (t - l.t0 > 9000) dicht(l); continue; }
+      if (l.uit && t - l.uit > 4500) { dicht(l, 0); meld(); continue; }   // nothing comes back: a dead line, for instance from wifi to 4G
+      if (t - l.ping > 12000) { l.ping = t; stuur(l, pak(0xC0, [])); }
+    }
+    for (const [p, o] of others) if (t - o.at > 30000) { others.delete(p); meld(); }
+    if (dirty ? t - lastSend > 60 : t - lastSend > 900) zend(false);
+  }
+  const wek = () => { if (!code) return; const t = now(); for (const l of lijnen) { if (!l.ws) { l.wacht = 0; l.next = 0; } else if (l.ok && t - l.in > 3000) { l.uit = l.uit || t - 2500; lastAll = 0; dirty = true; } } stap(); };
+  addEventListener('online', wek); document.addEventListener('visibilitychange', () => { if (!document.hidden) wek(); });
+  addEventListener('pagehide', () => { if (code) { mine = { app: 1 }; zend(true); } });
+  function stop() { clearTimeout(stopT); stopT = 0; clearInterval(tick); tick = 0; code = null; others.clear(); for (const l of lijnen) { if (l.ok) stuur(l, pak(0xE0, [])); dicht(l, 0); l.next = 0; } }
+  return {
+    net: true, connected: () => lijnen.some(l => l.ok), peers,
+    presence: async p => { for (const k in p) if (p[k] === null || p[k] === undefined) delete mine[k]; else mine[k] = p[k]; mine = { ...mine }; dirty = true; },
+    onPeers: f => { subs.push(f); setTimeout(() => f({ peers: peers() }), 0); return () => { subs = subs.filter(q => q !== f); }; },
+    begin: c => { if (code) stop(); me = rid(10); seq = 0; code = c; lastAll = 0; dirty = true; tick = setInterval(stap, 20); stap(); },
+    einde: () => { if (!code || stopT) return; const c = code; zend(true); stopT = setTimeout(() => { if (code === c) stop(); }, 700); }, stop,
+    ping: () => { const L = lijnen.filter(l => l.ok && l.rtt); return L.length ? Math.round(Math.min(...L.map(l => l.rtt))) : 0; },
+    lijnen: () => lijnen.map(l => [l.url, l.ok, Math.round(l.rtt)])
+  };
+};
+
+</script>
 <script>/**
  * @license
  * Copyright 2010-2021 Three.js Authors
@@ -14143,7 +14225,8 @@ const MP_HEAD = 20, MPT = new Set([...MPV.boef, ...MPV.cop].map(v => v[0]));
 const pause = ms => new Promise(r => setTimeout(r, ms));
 // the one channel this page has: everyone who has the game open. A game is a code inside everyone's own data; separate rooms are not offered to every page.
 let roomAsk = null;
-const getRoom = () => window.BBOFF ? Promise.resolve(null) : roomAsk || (roomAsk = (async () => { let r = null; try { for (let i = 0; i < 20 && !(window.claude && window.claude.use); i++) await pause(250); r = await window.claude?.use?.('room'); } catch (e) { } if (!r) roomAsk = null; return r || null; })());
+const NET = window.BBOFF && window.BBNet && 'WebSocket' in window ? BBNet() : null, VERSIE = +(/\d+/.exec($('vers').textContent) || [0])[0];   // NET: the connection of the app; the page on Claude has the room of Claude
+const getRoom = () => window.BBOFF ? Promise.resolve(NET) : roomAsk || (roomAsk = (async () => { let r = null; try { for (let i = 0; i < 20 && !(window.claude && window.claude.use); i++) await pause(250); r = await window.claude?.use?.('room'); } catch (e) { } if (!r) roomAsk = null; return r || null; })());
 getRoom();
 const mpCode = () => { const A = 'ABCDEFGHJKMNPRSTUVWXYZ'; let s = ''; for (let i = 0; i < 4; i++) s += A[Math.floor(Math.random() * A.length)]; return s; };
 const num = (v, d = 0) => typeof v === 'number' && isFinite(v) ? v : d;
@@ -14151,7 +14234,7 @@ function mpStat(s) { $('mpstat').textContent = s; }
 let lobby = null;   // everyone who has the game open: used to show games you can join without typing a code
 const okCode = c => typeof c === 'string' && /^[a-z0-9]{1,10}$/.test(c) ? c : null;
 function mpOpenList() {
-  const box = $('mpopen'); if (!lobby || MP) { box.textContent = ''; return; }
+  const box = $('mpopen'); if (!lobby || MP || NET) { box.textContent = ''; mpLink(); return; }
   const codes = [...new Set(lobby.peers().filter(p => !p.sameTab && p.presence).map(p => okCode(p.presence.open)).filter(Boolean))].slice(0, 6), k = codes.join();
   mpLink(); if (box.dataset.k === k && box.childNodes.length) return; box.dataset.k = k; box.textContent = '';
   if (!codes.length) { box.textContent = 'Zodra de ander op Nieuw spel drukt, verschijnt dat spel hier.'; return; }
@@ -14159,14 +14242,14 @@ function mpOpenList() {
 }
 function mpLink() {   // one honest line about the connection
   const n = lobby ? lobby.peers().filter(p => !p.sameTab && p.presence && p.presence.app === 1).length : 0;
-  const tx = !lobby ? '' : !lobby.connected() ? 'Verbinding zoeken…' : n ? `Verbonden. Andere schermen met dit spel open: ${n}` : 'Verbonden, maar nog geen ander scherm gevonden. Open het spel ook op het andere scherm, met hetzelfde Claude-account.';
+  const tx = NET ? navigator.onLine === false ? 'Je hebt nu geen internet. Zet wifi of 4G aan: zonder internet werkt multiplayer niet.' : !MP ? '' : !NET.connected() ? 'Verbinding zoeken…' : `Verbonden via ${NET.lijnen().filter(l => l[1]).length} van ${NET.lijnen().length} servers` + (NET.ping() ? `, vertraging ${NET.ping()} ms` : '') : !lobby ? '' : !lobby.connected() ? 'Verbinding zoeken…' : n ? `Verbonden. Andere schermen met dit spel open: ${n}` : 'Verbonden, maar nog geen ander scherm gevonden. Open het spel ook op het andere scherm, met hetzelfde Claude-account.';
   if ($('mplink').textContent !== tx) $('mplink').textContent = tx;
 }
-function mpAnnounce(code) { if (lobby) lobby.presence({ open: code }).catch(() => { }); }
+function mpAnnounce(code) { if (lobby && !NET) lobby.presence({ open: code }).catch(() => { }); }
 function mpForm(msg) {   // back to the start of the multiplayer screen
-  $('mplobby').style.display = 'none'; $('mpform').style.display = 'block'; $('mpjoin').disabled = $('mpnew').disabled = false; $('mpmsg').textContent = msg || ''; mpOpenList();
+  $('mplobby').style.display = 'none'; $('mpform').style.display = 'block'; $('mpjoin').disabled = $('mpnew').disabled = false; $('mpmsg').textContent = msg || ''; if (NET && msg) $('mpmsg').scrollIntoView({ block: 'center' }); mpOpenList();
 }
-const MPNO = 'Dit scherm krijgt van Claude geen verbinding met andere spelers. Log hier in met hetzelfde Claude-account als op het andere scherm. Iemand met een ander account kan via de openbare link niet meespelen.';
+const MPNO = 'Dit scherm krijgt van Claude geen verbinding met andere spelers. Log hier in met hetzelfde Claude-account als op het andere scherm. Wil je met iemand anders spelen? Gebruik dan allebei de app op je beginscherm: daar is geen account nodig.', NETNO = 'Er is geen verbinding gelukt. Kijk of je internet hebt en probeer het nog een keer. Op school of in een hotel houdt de wifi spellen soms tegen: probeer dan 4G.';
 function mpOpen() {
   if (state === 'loading' || (MP && MP.on)) return;
   if (shopOpen) toggleShop(false);
@@ -14203,20 +14286,20 @@ async function mpJoin() {
   $('mpjoin').disabled = $('mpnew').disabled = true; $('mpmsg').textContent = 'Verbinden…';
   const room = lobby || await Promise.race([getRoom(), pause(15000)]);
   if (!room) { mpForm(MPNO); return; }
-  useLobby(room);
+  useLobby(room); if (NET) NET.begin(code);
   for (const t = Date.now(); Date.now() - t < 12000 && lobby && !room.connected();) await pause(250);
   if (!lobby) return;   // refused meanwhile: the message is already there
-  if (!room.connected()) { mpForm(MPNO + ' (geen verbinding na 12 tellen)'); return; }
-  if ($('mp').style.display !== 'flex') { mpForm(''); return; }
+  if (!room.connected()) { if (NET) NET.stop(); mpForm(NET ? NETNO + ` (0 van ${NET.lijnen().length} servers)` : MPNO + ' (geen verbinding na 12 tellen)'); return; }
+  if ($('mp').style.display !== 'flex') { if (NET) NET.stop(); mpForm(''); return; }
   $('mpjoin').disabled = $('mpnew').disabled = false;
-  const ch = { presence: p => room.presence(p), peers: () => room.peers(), connected: () => room.connected(), leave: () => { room.presence({ v: null, code: null, phase: null, ready: null, role: null }).catch(() => { }); } };
+  const ch = { presence: p => room.presence(p), peers: () => room.peers(), connected: () => room.connected(), leave: () => { room.presence({ v: null, code: null, phase: null, ready: null, role: null }).catch(() => { }); if (NET) NET.einde(); } };
   MP = { ch, code, role: null, veh: null, ready: false, phase: 'lobby', seed: 0, mid: 0, lastMid: 0, other: null, on: false, dmg: 0, seen: 0, sendT: 0, wait: 0, left: 0, remote: null, rp: null, rt: '', tgt: null, arrest: 0, res: '', n: 0, gone: 0 };
   $('mpform').style.display = 'none'; $('mplobby').style.display = 'block';
   mpSend(); mpPeers(); mpAnnounce(MP && MP.other ? null : code);
 }
 function mpSend() {
   if (!MP) return;
-  const p = { v: 1, code: MP.code, n: MP.n = (MP.n + 1) % 1000, role: MP.role, veh: MP.veh, ready: MP.ready, phase: MP.phase, seed: MP.seed, mid: MP.mid, res: MP.res || null, why: MP.why || null, ft: MP.res ? Math.round(Math.max(0, MP.t - MP_HEAD)) : null };
+  const p = { v: 1, ver: VERSIE, code: MP.code, n: MP.n = (MP.n + 1) % 1000, role: MP.role, veh: MP.veh, ready: MP.ready, phase: MP.phase, seed: MP.seed, mid: MP.mid, res: MP.res || null, why: MP.why || null, ft: MP.res ? Math.round(Math.max(0, MP.t - MP_HEAD)) : null };
   if (MP.on) {
     const m = me();
     if (m) Object.assign(p, { x: +m.x.toFixed(2), y: +(m.y || 0).toFixed(2), z: +m.z.toFixed(2), a: +m.a.toFixed(3), t: pc ? pc.type : 'ped', vf: (pc && pc.vorm) || null, c: pc ? pc.col || null : null, sw: !!(ped && ped.swim), dv: ped ? +(ped.dep || 0).toFixed(1) : 0, su: ped && ped.suit ? 1 : 0, vx: +(m.vx || 0).toFixed(1), vz: +(m.vz || 0).toFixed(1), gh: PU.ghost > 0 || hidden() ? 1 : 0, tc: MP.tc || 0, mx: pc ? +(pc.T.max * (UP.nitro && isGround(pc.kind) ? 1.2 : 1)).toFixed(1) : 0, xp: MP.xp || 0, sh: MP.sh ? MP.sh.n : 0, sk: MP.sh ? MP.sh.k : null, sa: MP.sh ? MP.sh.a : 0, se: MP.sh ? MP.sh.e : 0, pw: PWV && PWV === pc ? 1 : 0, dmg: Math.round(MP.dmg), hp: Math.round(hp), rl: realm, ds: realm === 'space' && pc ? pc.dest || null : null });
@@ -14252,7 +14335,8 @@ function mpRender() {
   }
   if (!MP.role) box.textContent = 'Kies eerst een rol'; }
   let st;
-  if (!MP.other) st = MP.ch.connected && !MP.ch.connected() ? 'Verbinding zoeken…' : `Wachten op de tweede speler. Druk op het andere scherm op Multiplayer en kies spel ${MP.code.toUpperCase()}.`;
+  if (!MP.other) st = MP.ch.connected && !MP.ch.connected() ? 'Verbinding zoeken…' : NET ? 'Wachten op de tweede speler. Stuur de link, of laat de ander in de app op Multiplayer drukken en deze code invullen.' : `Wachten op de tweede speler. Druk op het andere scherm op Multiplayer en kies spel ${MP.code.toUpperCase()}.`;
+  else if (o.ver !== VERSIE) st = 'Jullie hebben niet dezelfde versie van het spel. ' + (num(o.ver) > VERSIE ? 'Werk dit scherm bij' : 'De ander moet het spel bijwerken') + ': sluit het spel, open het opnieuw en tik op de groene knop.';
   else if (o.phase === 'play') st = 'In dit spel zitten al twee spelers. Druk op Terug en maak een nieuw spel.';
   else if (!MP.role) st = 'Tweede speler is er! Kies je rol.';
   else if (orole === MP.role) st = 'Jullie hebben dezelfde rol gekozen: kies allebei een andere.';
@@ -14260,13 +14344,15 @@ function mpRender() {
   else if (!MP.ready) st = o.ready ? 'De ander is klaar! Druk op Klaar.' : 'Druk op Klaar als je wilt beginnen.';
   else st = o.ready ? 'Starten…' : 'Wachten tot de ander ook klaar is…';
   mpStat(st);
-  $('mpready').disabled = !(MP.role && MP.veh && MP.other && orole !== MP.role);
+  $('mpready').disabled = !(MP.role && MP.veh && MP.other && orole !== MP.role && o.ver === VERSIE);
+  $('mpdeel').style.display = NET && !MP.other ? 'block' : 'none'; $('mpnr').textContent = MP.code.toUpperCase();
   $('mpready').textContent = MP.ready ? 'Toch niet' : 'Klaar!'; $('mpready').classList.toggle('on', MP.ready);
 }
 function mpPick(role) { if (!MP || MP.ready) return; MP.role = role; MP.veh = MPV[role][0][0]; mpSend(); mpRender(); }
 function mpCheck() {
   if (!MP || MP.on || state === 'loading' || !MP.other) return;
   const o = MP.other.presence;
+  if (o.ver !== VERSIE) return;
   if (!(MP.ready && MP.role && MP.veh && (o.role === 'boef' || o.role === 'cop') && o.role !== MP.role)) return;
   if (MP.role === 'boef') {
     if (o.ready) { MP.seed = 1 + Math.floor(Math.random() * 2e9); MP.mid = 1 + Math.floor(Math.random() * 2e9); mpStart(MP.seed); }
@@ -14494,7 +14580,7 @@ function mpFire() {   // police rifle
 $('mpbtn').addEventListener('click', mpOpen);
 // the whole game as one file, to play without internet. offline.txt is made from these same files; the saved copy sets BBOFF
 (async () => {
-  const b = $('off'), t = $('offt'); if (window.BBOFF) { $('mpbtn').style.display = 'none'; t.textContent = 'Dit is de offline versie: je hebt geen internet nodig.'; return; }
+  const b = $('off'), t = $('offt'); if (window.BBOFF) { if (!NET) $('mpbtn').style.display = 'none'; t.textContent = 'Dit is de offline versie: alleen multiplayer heeft internet nodig.'; return; }
   let dl = null, txt = null, busy = false; try { for (let i = 0; i < 20 && !(window.claude && window.claude.use); i++) await pause(250); dl = await window.claude?.use?.('downloads'); } catch (e) { } if (!dl) return;
   b.style.display = ''; b.addEventListener('click', async () => {
     if (busy) return; busy = true; t.textContent = 'Even klaarmaken…'; const had = !!txt;
@@ -14511,6 +14597,17 @@ $('mpboef').addEventListener('click', () => mpPick('boef'));
 $('mpcop').addEventListener('click', () => mpPick('cop'));
 $('mpready').addEventListener('click', () => { if (!MP) return; MP.ready = !MP.ready; $('mpres').style.display = 'none'; mpSend(); mpCheck(); mpRender(); });
 $('mpback').addEventListener('click', mpClose);
+if (NET) {
+  $('mpcard').classList.add('net'); $('mpacc').parentNode.textContent = 'De één is de boef, de ander is de politie. Jullie hebben allebei internet nodig, maar geen account.'; $('mpopen').style.display = 'none';
+  addEventListener('online', mpLink); addEventListener('offline', mpLink);
+  $('mpstuur').addEventListener('click', async () => {   // the link opens the game and joins at once
+    if (!MP) return; const url = location.href.split(/[?#]/)[0] + '?spel=' + MP.code, web = /^https?:/.test(url), text = `Speel Blokkenbende met mij! Code: ${MP.code.toUpperCase()}`, b = $('mpstuur'), zeg = s => { b.textContent = s; setTimeout(() => b.textContent = 'Stuur de link', 2200); };
+    try { if (navigator.share) { await navigator.share(web ? { title: 'Blokkenbende', text, url } : { title: 'Blokkenbende', text }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
+    try { await navigator.clipboard.writeText(web ? text + ' ' + url : text); zeg('Link gekopieerd'); } catch (e) { zeg('Geef de code door'); }
+  });
+  const c = okCode((new URLSearchParams(location.search).get('spel') || '').toLowerCase());
+  if (c) { try { history.replaceState(null, '', location.pathname); } catch (e) { } const w = setInterval(() => { if (state !== 'menu') return; clearInterval(w); mpOpen(); $('mpcode').value = c.toUpperCase(); mpJoin(); }, 200); }
+}
 
 // ================= boot =================
 function boot(d) {
