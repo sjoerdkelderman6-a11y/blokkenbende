@@ -145,8 +145,10 @@ body.low #card{max-width:640px;padding:12px 18px}body.low h1{font-size:30px}body
 #mparrow{position:fixed;left:0;top:0;width:0;height:0;pointer-events:none;display:none;z-index:2}
 #mparrow i{position:absolute;left:-22px;top:-22px;width:44px;height:44px;background:#ff3b30;border:4px solid #1b1f33;clip-path:polygon(50% 0,100% 100%,50% 75%,0 100%);transform-origin:50% 50%}
 #mparrow b{white-space:nowrap;position:absolute;left:-150px;top:24px;width:300px;text-align:center;font:700 13px Rubik,sans-serif;text-shadow:0 1px 2px #000,0 0 3px #000}
+#mparrow.bord b{left:0;width:auto;transform:translateX(-50%);padding:3px 11px;border-radius:10px;background:rgba(16,22,44,.8)}
 #mpwait{position:fixed;inset:0;display:none;align-items:center;justify-content:center;flex-direction:column;pointer-events:none;background:rgba(10,20,40,.35);font:28px Bungee,sans-serif;color:#fff;text-shadow:0 4px 0 #1b1f33;text-align:center;padding:16px}
 #mpwait big{font-size:72px;color:#ffd23f}
+#mptik{position:fixed;top:calc(8px + var(--st,0px));left:50%;transform:translateX(-50%);display:none;z-index:3;padding:4px 14px;font:18px Bungee,sans-serif;color:#1b1f33;background:#ffd23f;border:3px solid #1b1f33;border-radius:12px;white-space:nowrap;pointer-events:none}#mptik.rood{background:#ff3b30;color:#fff}body.tch #mptik{font-size:14px;padding:3px 10px}
 #mapn{font-weight:700!important;color:#fff!important;text-shadow:0 2px 0 #1b1f33}
 #load{font-weight:700}
 #card #vers{font:700 14px Rubik,sans-serif;color:#fff;margin:2px 0 4px;text-shadow:0 2px 0 #1b1f33}
@@ -217,10 +219,11 @@ body.slim #map{width:84px;height:84px}body.slim .bars{width:126px}body.slim .bar
 <div id="slowfx"></div>
 <div id="bm" role="dialog" aria-label="Wereldkaart"><div id="bmv"><canvas id="bmc" width="900" height="900"></canvas><div id="bmk"><button id="bmx" title="Kaart sluiten (M)" aria-label="Kaart sluiten">✕</button><button id="bmp" title="Inzoomen (+)" aria-label="Inzoomen">+</button><button id="bmm" title="Uitzoomen (-)" aria-label="Uitzoomen">−</button><button id="bmi" title="Ga naar mij" aria-label="Ga naar mij">◎</button></div></div><div id="bmr"><p id="bmt" role="status"></p><button id="bmw">Speld weg</button></div></div>
 <div id="mparrow"><i></i><b></b></div>
+<div id="mptik" role="status"></div>
 <div id="mpwait"><span id="mpwt">Voorsprong voor de boef</span><big id="mpwn">20</big></div>
 <div id="mp"><div id="mpcard">
   <h2>Multiplayer</h2>
-  <p>Met z'n tweeën, elk op een eigen scherm. De één is de boef en moet ontsnappen, de ander is de politie en heeft een geweer. Het gaat door tot de politie de boef neerschiet of aantikt. <span id="mpacc">Log op beide schermen in met hetzelfde Claude-account.</span></p>
+  <p>Met z'n tweeën, elk op een eigen scherm. De één is de boef en moet ontsnappen, de ander is de politie en heeft een geweer. Het gaat door tot de politie de boef neerschiet of te voet aantikt. Zit de boef in een voertuig, dan kan de politie hem niet pakken. Maar tikt de politie zijn voertuig aan, dan moet hij er binnen 10 seconden uit. <span id="mpacc">Log op beide schermen in met hetzelfde Claude-account.</span></p>
   <p id="mplink" role="status"></p>
   <div id="mpform"><button id="mpnew">Nieuw spel</button>
     <h3>Of doe mee</h3><div class="opts" id="mpopen"></div>
@@ -240,7 +243,7 @@ body.slim #map{width:84px;height:84px}body.slim .bars{width:126px}body.slim .bar
 </div></div>
 <div id="ov"><div id="card">
   <h1 id="title">Blokken&shy;bende</h1>
-  <p id="vers">Versie 73 · 27 december 2026</p>
+  <p id="vers">Versie 74 · 27 december 2026</p>
   <p id="sub">Steel auto's, tanks, draken en ufo's, ontdek 23 eilanden en blijf uit handen van de politie.</p>
   <button id="nieuw">Nieuwe versie laden</button>
   <div id="big"></div>
@@ -326,7 +329,7 @@ body.slim #map{width:84px;height:84px}body.slim .bars{width:126px}body.slim .bar
     <dt>Maan</dt><dd>De raket brengt je erheen: ontwijk ufo's en meteorieten en stap onderweg niet uit. Op de maan zitten aliens én de politie achter je aan. Terug kan met de raket (R op de minimap) of met de verlaten ufo.</dd>
     <dt>Wereldrand</dt><dd>Ga je van de kaart, dan kom je aan de andere kant weer uit. Wie te hoog gaat, krijgt de donderwolk.</dd>
     <dt>Power-ups</dt><dd>Paarse kisten die een helikopter dropt.</dd>
-    <dt>Multiplayer</dt><dd>Boef tegen politie, elk op een eigen scherm, allebei met internet. Een account is niet nodig. Eén speler drukt op <i>Nieuw spel</i> en stuurt de link, of geeft de code door aan de ander. De verbinding loopt via openbare berichtenservers op internet: die krijgen alleen spelgegevens, zoals waar je rijdt, en geen naam. De boef krijgt 20 seconden voorsprong, maar de politie is altijd net iets sneller. Alles uit het gewone spel doet mee: zeemonsters, krakens, luchtmonsters, wilde dieren, treinen, superkrachten, de winkel en alle huizen. Jullie zien allebei hetzelfde monster, en wie erop schiet, helpt de ander. De boef mag zich in een huis verstoppen, maar de politie ziet in welk huis en mag ook naar binnen. Sterren en computerpolitie zijn er niet, want de politie is de andere speler. Word je aangeraakt of neergeschoten, dan ben je gepakt. De politie kan de boef overal volgen: met de blauwe knop (R) roep je een politieauto, helikopter, boot, onderzeeër of straaljager op, of een raket als de boef naar de maan vliegt. Verstopt de boef zich onder water, dan duik je erachteraan.</dd></dl>
+    <dt>Multiplayer</dt><dd>Boef tegen politie, elk op een eigen scherm, allebei met internet. Een account is niet nodig. Eén speler drukt op <i>Nieuw spel</i> en stuurt de link, of geeft de code door aan de ander. De verbinding loopt via openbare berichtenservers op internet: die krijgen alleen spelgegevens, zoals waar je rijdt, en geen naam. De boef krijgt 20 seconden voorsprong en jullie zijn allebei even snel, te voet en in elk voertuig. Zit de boef in een voertuig, dan kan de politie hem niet pakken. Tikt de politie zijn voertuig aan, dan moet hij er binnen 10 seconden uit, en dat voertuig kan hij daarna niet meer gebruiken. Pakken kan alleen te voet: ook de politie moet dus uitstappen. Alles uit het gewone spel doet mee: zeemonsters, krakens, luchtmonsters, wilde dieren, treinen, superkrachten, de winkel en alle huizen. Jullie zien allebei hetzelfde monster, en wie erop schiet, helpt de ander. Van ver weg ziet de politie met een pijl precies waar de boef is. Hoe dichterbij de politie komt, hoe vager de plek wordt: op de minimap zie je dan een rode zoekcirkel, en vlakbij moet je hem zelf zoeken. De boef mag zich in een huis verstoppen, en de politie mag ook naar binnen. Sterren en computerpolitie zijn er niet, want de politie is de andere speler. Word je te voet aangetikt of neergeschoten, dan ben je gepakt. De politie kan de boef overal volgen: met de blauwe knop (R) roep je een politieauto, helikopter, boot, onderzeeër of straaljager op, of een raket als de boef naar de maan vliegt. Verstopt de boef zich onder water, dan duik je erachteraan.</dd></dl>
   </details>
 </div></div>
 
@@ -10849,10 +10852,12 @@ function joySteer(v, iv) {
   const wx = RT.x * iv.x + F.x * iv.y, wz = RT.z * iv.x + F.z * iv.y, d = angDiff(v.a, Math.atan2(wx, wz));
   return { steer: iv.m > 0.2 ? clamp(d * 2.5, -1, 1) : 0, back: iv.m > 0.2 && Math.abs(d) > 2.4 };
 }
-const mpZon = () => { const o = mpOn() && MP.other && MP.other.presence; return o ? clamp(num(o.zs, 1) / ZON.snel(), 1, 1.5) : 1; };   // the thief is faster because of the Sun Disc: then so is the police
-const copBoost = v => {
-  if (v !== pc || !mpOn() || MP.role !== 'cop') return 1; const o = MP.other && MP.other.presence, q = o && VT[o.t], z = mpZon();
-  if (!q || q.kind === 'rocket' || (q.kind === 'plane' && v.kind !== 'plane')) return 1.25 * z; return z * clamp(num(o.mx) * 1.08 / (v.T.max * (UP.nitro && isGround(v.kind) ? 1.2 : 1)), 1.25, o.t === 'manta' ? 3.6 : 2.2);
+const mpAnderP = () => mpOn() && MP.other && MP.other.presence || null;
+// multiplayer: both players are exactly as fast. On foot, and in whatever you drive: the police goes as fast as the thief's vehicle
+const mpLoop = () => { const o = MP && MP.role === 'cop' ? mpAnderP() : null; return o ? clamp(num(o.zs, 1) / ZON.snel(), 0.5, 2) : 1; };
+const copBoost = (v, vlieg) => {
+  if (v !== pc || !mpOn() || MP.role !== 'cop') return 1; const o = mpAnderP(); if (!o) return 1; const q = VT[o.t], a = num(o.zs, 1), b = ZON.snel(), z = clamp(vlieg ? (1 + a) / (1 + b) : a / b, 0.5, 2), r = num(o.mx) / (v.T.max * (UP.nitro && isGround(v.kind) ? 1.2 : 1));
+  if (!q || !(r > 0) || q.kind === 'rocket' || (q.kind === 'plane' && v.kind !== 'plane' && v.kind !== 'heli')) return z; return z * clamp(r, v.kind === 'plane' && q.kind !== 'plane' ? 1 : 0.5, 3.6);
 };
 function controlSurface(v, iv, dt, demo) {
   const top = copBoost(v) * v.T.max * (UP.nitro && isGround(v.kind) ? 1.2 : 1) * (v !== pc ? 1 : PU.turbo > 0 ? Math.max(1.5, ZON.snel()) : ZON.snel()) * (v.boost || 1), coast = v.speed * 0.9, brake = v.speed > 3 ? 0 : -9;
@@ -10905,7 +10910,7 @@ function controlPlane(v, iv, dt, driver) {
   let steer = 0, max = 0;
   if (driver) {
     if (joy.on || (CTRL === 'dir' && iv.m > 0.1)) steer = joySteer(v, iv).steer; else if (CTRL !== 'dir') steer = keys.l - keys.r;
-    max = v.landing ? (v.air ? 26 : 0) : (!v.air && (keys.d || (CTRL === 'hand' && !keys.u && !joy.on)) ? 0 : v.T.max * copBoost(v) * (0.5 + 0.5 * ZON.snel()));
+    max = v.landing ? (v.air ? 26 : 0) : (!v.air && (keys.d || (CTRL === 'hand' && !keys.u && !joy.on)) ? 0 : v.T.max * copBoost(v, true) * (0.5 + 0.5 * ZON.snel()));
   }
   v.steerS += (steer - v.steerS) * Math.min(1, dt * 6);
   v.a += v.steerS * (v.air ? v.T.turn : 1.4) * dt * Math.min(1, v.speed / 8);
@@ -11160,7 +11165,7 @@ function knock(o) {
 function nearCar() {
   if (!ped) return null; let b = null, bd = 7.5;
   for (const c of cars) {
-    if (c.role === 'me' || c.role === 'remote' || c.role === 'drop' || c.dead || c.held || c.air || c.sinking >= 0) continue;
+    if (c.role === 'me' || c.role === 'remote' || c.role === 'drop' || c.dead || c.held || c.air || c.sinking >= 0 || tikVast(c)) continue;
     const d = c.dragon ? dist(c, ped) - c.T.r - 3 : boxGap(c, ped.x, ped.z) + 1.8; if (d < bd && Math.abs(c.y - ped.y) < (ped.swim && c.kind === 'sub' ? FP.on ? 7 : c.T.duik ? 40 : 12 : 4)) { b = c; bd = d; }
   }
   return b;
@@ -11640,7 +11645,7 @@ function step(dt, play) {
     }
     else if (ped.air) pedAir(ped, wx, wz, dp);
     else {
-      const quick = UP.fins || pakAan(), spd = (ped.ijs > 0 ? 0.08 : 1) * (ped.under ? (quick ? 12.5 : 9) : ped.swim ? (quick ? 10.5 : 7.5) : 11) * (PU.turbo > 0 ? 1.5 : 1) * (mpOn() && MP.role === 'cop' ? 1.3 * mpZon() : 1) * (ped.swim ? 1 : supRun()) * ZON.snel();
+      const quick = UP.fins || pakAan() || !!(mpOn() && num((mpAnderP() || 0).fq)), spd = (ped.ijs > 0 ? 0.08 : 1) * (ped.under ? (quick ? 12.5 : 9) : ped.swim ? (quick ? 10.5 : 7.5) : 11) * (PU.turbo > 0 ? 1.5 : 1) * mpLoop() * (ped.swim ? 1 : supRun()) * ZON.snel();
       movePed(ped, wx, wz, ped.under && FP.on ? spd * Math.max(0.12, Math.cos(FP.pit)) : spd, dp); diveStep(ped, iv, dp, spd); if (play) suitStep(ped, dt);
     }
   }
@@ -12150,10 +12155,11 @@ function drawIcons(ctx, toScreen, size) {
   }
   const r = mpAnder(), ro = MP && MP.other && MP.other.presence;
   if (r && ro && MP.role === 'cop' && (!ro.gh || ro.hk) && !ro.vd && (!ro.hk || ro.rl === mpRl())) {
-    const rq = ro.hk ? mpPlek(ro) : r; let p = toScreen(rq.x, rq.z); const W2 = ctx.canvas.width / 2;
+    const Q = mpWaar() || { x: r.x, z: r.z, kx: r.x, kz: r.z, R: 0 }, gr = size >= 15, qx = gr ? Q.kx : Q.x, qz = gr ? Q.kz : Q.z; let p = toScreen(qx, qz); const W2 = ctx.canvas.width / 2, e = toScreen(qx + Q.R, qz), er = Math.hypot(e.x - p.x, e.y - p.y);
+    if (er > size) { ctx.fillStyle = 'rgba(255,59,48,.26)'; ctx.strokeStyle = '#ff3b30'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(p.x, p.y, er, 0, 7); ctx.fill(); ctx.stroke(); }
     if (size < 15) { const dx = p.x - W2, dy = p.y - W2, d = Math.hypot(dx, dy), mx = W2 - 14; if (d > mx) p = { x: W2 + dx / d * mx, y: W2 + dy / d * mx }; }
     const blink = Math.floor(performance.now() / 300) % 2;
-    ctx.fillStyle = blink ? '#ff3b30' : '#ffd23f'; ctx.strokeStyle = '#1b1f33'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(p.x, p.y, size * 0.95, 0, 7); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#fff'; ctx.fillText('B', p.x, p.y + 1);
+    ctx.fillStyle = blink ? '#ff3b30' : '#ffd23f'; ctx.strokeStyle = '#1b1f33'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(p.x, p.y, size * 0.95, 0, 7); ctx.fill(); ctx.stroke(); ctx.fillStyle = blink ? '#fff' : '#1b1f33'; ctx.fillText(Q.R > 30 ? '?' : 'B', p.x, p.y + 1);
   }
   for (const c of crates) { if (opVergeten(c)) continue; const p = toScreen(c.x, c.z); ctx.fillStyle = '#b45cff'; ctx.strokeStyle = '#1b1f33'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(p.x, p.y, size * 0.8, 0, 7); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#fff'; ctx.fillText('P', p.x, p.y + 1); }
 }
@@ -15081,13 +15087,13 @@ function useLobby(r) {
 getRoom().then(r => { if (r) useLobby(r); });   // be visible for the other screen from the start
 function mpLeave() { if (!MP) return; const m = MP; spookWeg(); mpRemoveRemote(); MP = null; mpAnnounce(null); m.ch.leave(); }
 function mpClose() {
-  mpLeave(); $('mparrow').style.display = 'none'; $('mpwait').style.display = 'none'; $('stars').style.display = '';
+  mpLeave(); $('mparrow').style.display = 'none'; $('mpwait').style.display = $('mptik').style.display = 'none'; $('stars').style.display = '';
   $('mp').style.display = 'none'; $('mpres').style.display = 'none';
   if (state === 'over' || state === 'menu') { $('title').textContent = 'Blokken\u00adbende'; $('go').textContent = 'Spelen!'; $('ov').style.display = 'flex'; }
 }
 function mpLost(m, code) {   // the connection itself is gone for good
   if (MP !== m) return;
-  if (m.on) { m.on = false; state = 'over'; $('mparrow').style.display = 'none'; $('mpwait').style.display = 'none'; }
+  if (m.on) { m.on = false; state = 'over'; $('mparrow').style.display = 'none'; $('mpwait').style.display = $('mptik').style.display = 'none'; }
   mpLeave(); $('mp').style.display = 'flex'; mpForm('De verbinding is weggevallen. Maak een nieuw spel of doe opnieuw mee. (' + code + ')');
 }
 async function mpJoin() {
@@ -15113,7 +15119,7 @@ function mpSend() {
   const p = { v: 1, ver: VERSIE, code: MP.code, n: MP.n = (MP.n + 1) % 1000, role: MP.role, veh: MP.veh, ready: MP.ready, phase: MP.phase, seed: MP.seed, mid: MP.mid, res: MP.res || null, why: MP.why || null, ft: MP.res ? Math.round(Math.max(0, MP.t - MP_HEAD)) : null };
   if (MP.on) {
     const m = me();
-    if (m) Object.assign(p, { x: +m.x.toFixed(2), y: +(m.y || 0).toFixed(2), z: +m.z.toFixed(2), a: +m.a.toFixed(3), t: pc ? pc.type : 'ped', vf: (pc && pc.vorm) || null, c: pc ? pc.col || null : null, sw: !!(ped && ped.swim), dv: ped ? +(ped.dep || 0).toFixed(1) : 0, su: ped && ped.suit ? 1 : 0, vx: +(m.vx || 0).toFixed(1), vz: +(m.vz || 0).toFixed(1), gh: PU.ghost > 0 || (hidden() && !DEC.length) || (HOUSE && HOUSE.hide) ? 1 : 0, tc: MP.tc || 0, mx: pc ? +(pc.T.max * (UP.nitro && isGround(pc.kind) ? 1.2 : 1)).toFixed(1) : 0, xp: MP.xp || 0, sh: MP.sh ? MP.sh.n : 0, sk: MP.sh ? MP.sh.k : null, sa: MP.sh ? MP.sh.a : 0, se: MP.sh ? MP.sh.e : 0, pw: PWV && PWV === pc ? 1 : 0, tr: ped && ped.ride ? treinPak(ped.ride) : null, dr: dierPak(), vd: DEC.length ? DEC.map(q => [af1(q.x), af1(q.y), af1(q.z), af2(q.a)]) : null, dmg: Math.round(MP.dmg), hp: Math.round(hp), rl: mpRl(), ds: realm === 'space' && pc ? pc.dest || null : null, sl: MP.sl || 0, zs: af2(ZON.snel()), hk: mpHuis(), hx: HOUSE ? af1(HOUSE.out.x) : null, hz: HOUSE ? af1(HOUSE.out.z) : null, hd: HOUSE && HOUSE.hide ? 1 : null }, spookPak());
+    if (m) Object.assign(p, { x: +m.x.toFixed(2), y: +(m.y || 0).toFixed(2), z: +m.z.toFixed(2), a: +m.a.toFixed(3), t: pc ? pc.type : 'ped', vf: (pc && pc.vorm) || null, c: pc ? pc.col || null : null, sw: !!(ped && ped.swim), dv: ped ? +(ped.dep || 0).toFixed(1) : 0, su: ped && ped.suit ? 1 : 0, vx: +(m.vx || 0).toFixed(1), vz: +(m.vz || 0).toFixed(1), gh: PU.ghost > 0 || (hidden() && !DEC.length) || (HOUSE && HOUSE.hide) ? 1 : 0, tc: MP.tc || 0, fq: UP.fins || pakAan() ? 1 : 0, tk: pc && pc.tik > 0 ? Math.ceil(pc.tik) : 0, mx: pc ? +(pc.T.max * (UP.nitro && isGround(pc.kind) ? 1.2 : 1)).toFixed(1) : 0, xp: MP.xp || 0, sh: MP.sh ? MP.sh.n : 0, sk: MP.sh ? MP.sh.k : null, sa: MP.sh ? MP.sh.a : 0, se: MP.sh ? MP.sh.e : 0, pw: PWV && PWV === pc ? 1 : 0, tr: ped && ped.ride ? treinPak(ped.ride) : null, dr: dierPak(), vd: DEC.length ? DEC.map(q => [af1(q.x), af1(q.y), af1(q.z), af2(q.a)]) : null, dmg: Math.round(MP.dmg), hp: Math.round(hp), rl: mpRl(), ds: realm === 'space' && pc ? pc.dest || null : null, sl: MP.sl || 0, zs: af2(ZON.snel()), hk: mpHuis(), hx: HOUSE ? af1(HOUSE.out.x) : null, hz: HOUSE ? af1(HOUSE.out.z) : null, hd: HOUSE && HOUSE.hide ? 1 : null }, spookPak());
   }
   MP.ch.presence(p).catch(() => { });
 }
@@ -15187,7 +15193,7 @@ function mpStart(seed) {
     pc = place(newVeh(ty, role === 'cop' ? undefined : '#ff7a1a'), x, z, a); pc.role = 'me'; cars.push(pc);
     for (const q of cars) if (q !== pc && q.role === 'parked' && !q.dead && Math.hypot(q.x - x, q.z - z) < 9) { q.dead = true; scene.remove(q.g); if (q.home && q.home.v === q) q.home.v = null; }   // you do not start inside another boat
     MP.home = { x, z, a, ty };
-    heat = 0; stars = lastStars = 0; MP.on = true; MP.why = ''; MP.dmg = 0; MP.seen = 0; MP.arrest = 0; MP.t = 0; MP.wait = MP_HEAD; MP.downT = 0; MP.swT = 0; MP.bw = null; MP.ck = 0; MP.tc = MP.tcs = MP.tkT = MP.xp = MP.xps = MP.shs = 0; MP.sh = null; MP.gone = 0; MP.spot = null; MP.ev = []; MP.en = MP.es = MP.sl = MP.sls = MP.traag = MP.ijs = 0; MP.sht = -99; MP.zg = null; spookWeg();
+    heat = 0; stars = lastStars = 0; MP.on = true; MP.why = ''; MP.dmg = 0; MP.seen = 0; MP.arrest = 0; MP.t = 0; MP.wait = MP_HEAD; MP.downT = 0; MP.swT = 0; MP.bw = null; MP.ck = 0; MP.tc = MP.tcs = MP.tkT = MP.xp = MP.xps = MP.shs = 0; MP.sh = null; MP.gone = 0; MP.spot = null; MP.ev = []; MP.en = MP.es = MP.sl = MP.sls = MP.traag = MP.ijs = 0; MP.sht = -99; MP.zg = null; MP.vrij = MP.tkO = 0; MP.inV = null; MP.tikTx = ''; $('mptik').style.display = 'none'; spookWeg();
     look.set(x, 0, z); updateCells(x, z, true);
     $('stars').style.display = 'none';
     state = 'play'; mpSend();
@@ -15300,11 +15306,33 @@ function mpGap() {
   const r = mpTarget(), m = me(), o = MP.other && MP.other.presence; if (!r || !m || !o || o.rl !== mpRl() || !mpSamen(o) || Math.abs((r.y || 0) - (m.y || 0)) >= 3.5) return 99;
   return pc && MP.remote ? boxSep(pc, MP.remote, r.x - m.x, r.z - m.z) : pc ? boxGap(pc, r.x, r.z) - 0.9 : MP.remote ? boxGap(MP.remote, m.x, m.z) - 0.9 : Math.hypot(r.x - m.x, r.z - m.z) - 1.8;
 }
+// ---------- in a vehicle the thief cannot be arrested. But once the police has touched it, he has ten seconds to get out. And only someone on foot can arrest
+const TIK = 10, tikVast = v => v.tik !== undefined && v.kind !== 'rocket' && v.type !== 'pufo' && mpOn() && MP.role === 'boef';   // the thief cannot use a tagged vehicle again
+function mpRaak(voet) {   // the police touched you. voet: on foot
+  if (pc) { if (pc.tik === undefined) { pc.tik = TIK; flash('Getikt! Stap binnen 10 seconden uit', 2600); SND.sfx('alarm'); shake = Math.max(shake, 0.5); mpSend(); } return false; }
+  if (!voet || MP.vrij > 0 || MP.inV) return false; MP.why = 'touch'; mpEnd('cop', 'Gepakt! De politie heeft je aangetikt na ' + mpClock()); return true;
+}
+function mpTik(rt) {
+  const v = pc; MP.vrij = Math.max(0, (MP.vrij || 0) - rt); if (MP.inV && MP.inV !== v) { const q = MP.inV; if (!v) { MP.vrij = 2; if (q.tik > 0 && !q.dead) flash('Uitgestapt! Ren, en zoek een ander voertuig', 2200); } } MP.inV = v;
+  if (!v || v.tik === undefined || ((v.kind === 'rocket' || v.type === 'pufo') && v.ph && v.ph !== 'pad')) return;   // on its way through space the clock stands still
+  const n = Math.ceil(v.tik); v.tik -= rt; if (v.tik > 0) { if (Math.ceil(v.tik) !== n) SND.sfx('tel'); return; }
+  mpEruit(v); if (pc === v) return; MP.inV = null; MP.vrij = 2; if (v.kind === 'rocket' || v.type === 'pufo') v.tik = 5; flash('Tijd om! Je moest eruit. Ren!', 2200); burst(v.x, v.y + 2, v.z, 14, ['#d9d9d9', '#6b6f78'], 6, 1.6, 1.3, 'smoke'); SND.sfx('poef');
+}
+function mpEruit(v) {   // out of it, also where getting out is normally not possible
+  const hoog = (v.type === 'mech' && v.fly) || (v.ry !== undefined && v.ry > groundY(v.x, v.z) + 1.5), diep = v.kind === 'sub' && v.depth > 0.3 && !v.T.duik;
+  if (!hoog && !diep) { const p = paused; paused = false; action(); paused = p; return; }
+  v.role = 'parked'; pc = null; ped = makeHero(); Object.assign(ped, { x: v.x, z: v.z, a: v.a, vx: 0, vz: 0, y: v.y }); if (hoog) { Object.assign(ped, { y: v.y + 1, vy: 3, air: true, chuteT: 0.35 }); v.fly = false; } else { movePed(ped, 0, 0, 0, 0.016); ped.dep = v.depth; ped.dive = true; ped.goal = FP.on ? ped.dep : null; stam = 100; v.diveT = 0; v.speed = v.vx = v.vz = 0; SND.sfx('plonsgroot'); }
+}
+function mpTikBeeld(o) {   // the clock at the top, on both screens
+  const e = $('mptik'); let tx = '', k = ''; if (state === 'play') { if (MP.role === 'boef') { if (pc && pc.tik !== undefined) { tx = 'Stap uit! ' + Math.max(0, Math.ceil(pc.tik)); k = 'rood'; } }
+    else if (o && MP.wait <= 0 && !(MP.downT > 0)) { if (num(o.tk) > 0) { tx = 'Getikt! Boef moet eruit: ' + Math.ceil(num(o.tk)); k = 'rood'; } else if (pc && o.t === 'ped' && !o.gh && o.rl === mpRl() && mpSamen(o) && num(o.y) > WATER - 2 && MP.rp && Math.hypot(MP.rp.x - pc.x, MP.rp.z - pc.z) < 26) tx = noKey('Stap uit om de boef te pakken (E)'); } }
+  if (MP.tikTx !== tx) { MP.tikTx = tx; e.textContent = tx; e.className = k; e.style.display = tx ? 'block' : 'none'; }
+}
 function mpClaim() {   // the police player saw a touch. The thief's screen decides: were you really that close?
   if (!MP || !MP.on || MP.role !== 'boef' || state !== 'play') return;
   const o = MP.other && MP.other.presence, m = me(); if (!o || o.mid !== MP.mid || !m) return;
   const n = num(o.tc); if (n <= (MP.tcs || 0)) return; MP.tcs = n;
-  if (MP.t > 1 && o.rl === mpRl() && mpSamen(o) && Math.hypot(num(o.x) - m.x, num(o.z) - m.z) < 14 + Math.min(26, (Math.abs(m.speed || 0) + Math.hypot(num(o.vx), num(o.vz))) * 0.4)) { MP.why = 'touch'; mpEnd('cop', 'Gepakt! De politie heeft je aangetikt na ' + mpClock()); }
+  if (MP.t > 1 && o.rl === mpRl() && mpSamen(o) && Math.hypot(num(o.x) - m.x, num(o.z) - m.z) < 14 + Math.min(26, (Math.abs(m.speed || 0) + Math.hypot(num(o.vx), num(o.vz))) * 0.4)) mpRaak(o.t === 'ped');
 }
 const mpAnder = () => MP && MP.on ? (MP.remote || MP.rp) : null, mpTarget = () => { const r = mpAnder(); return r && r.hier !== false ? r : null; };
 function mpRemote(dt) {
@@ -15381,11 +15409,12 @@ function mpFrame(dt) {
     if (MP.role === 'boef') {
       const touch = mpGap() < (HOUSE && HOUSE.hide ? -0.4 : 0.7);   // touched by the police player = caught. In a hiding place they have to stand right in front of it
       arrest = 0;
-      if (touch && MP.t > 1) { MP.why = 'touch'; return mpEnd('cop', 'Gepakt! De politie heeft je aangetikt na ' + mpClock()); }
+      mpTik(rt); if (touch && MP.t > 1 && mpRaak(!MP.remote)) return;
     } else {
       arrest = 0;
       if (o && o.mid === MP.mid && (o.res === 'boef' || o.res === 'cop') && !MP.res) return mpEnd(o.res, o.res === 'cop' ? ({ shot: 'De boef is neergeschoten', dier: 'Een monster kreeg de boef te pakken', af: 'De boef is uitgeschakeld' }[o.why] || 'Je hebt de boef aangetikt') + (num(o.ft) ? ' na ' + mpClock(num(o.ft)) : '') : 'De boef is ontsnapt!');
-      const tk = MP.wait <= 0 && !(MP.downT > 0) && !(o && o.gh) && mpGap() < 0.7; if (tk && !(MP.tkT > 0)) { MP.tc = (MP.tc || 0) + 1; MP.tkT = 0.5; mpSend(); } MP.tkT = Math.max(0, (MP.tkT || 0) - rt);
+      const tn = o && o.mid === MP.mid ? num(o.tk) : 0; if (tn > 0 && !(MP.tkO > 0)) { flash('Getikt! De boef moet binnen 10 seconden uitstappen', 2600); SND.sfx('alarm'); } else if (!tn && MP.tkO > 0 && o && o.t === 'ped') { flash('De boef is te voet: pak hem!', 2000); SND.sfx('radio'); } MP.tkO = tn;
+      const tk = MP.wait <= 0 && !(MP.downT > 0) && !(o && o.gh) && (o && o.t === 'ped' ? !!ped : !tn) && mpGap() < 0.7; if (tk && !(MP.tkT > 0)) { MP.tc = (MP.tc || 0) + 1; MP.tkT = 0.5; mpSend(); } MP.tkT = Math.max(0, (MP.tkT || 0) - rt);
       if (MP.downT > 0) { MP.downT -= dt; if (MP.downT <= 0) mpRespawnCop(); }
     }
   }
@@ -15394,22 +15423,35 @@ function mpFrame(dt) {
   const wv = MP.role === 'cop' && MP.wait > 0 && state === 'play' ? 'flex' : 'none';
   if ($('mpwait').style.display !== wv) $('mpwait').style.display = wv;
   if (wv === 'flex') $('mpwn').textContent = Math.ceil(MP.wait);
+  mpTikBeeld(o);
   mpArrow();
+}
+// where the police thinks the thief is. From far away exactly right; the closer it gets, the bigger the circle he is somewhere in. x, z: seen from where you are; kx, kz: on the map
+const VAAG = { ver: 600, bij: 70, R: 75 };
+function mpWaar() {
+  const r = mpAnder(), o = MP.other && MP.other.presence, m = me(); if (!r || !o || !m) return null;
+  const q = mapPos(o.hk ? mpPlek(o) : r), T1 = o.hk ? null : tubeAt(r.x, r.z), T2 = tubeAt(m.x, m.z), p = mapPos(m), d = Math.hypot(q.x - p.x, q.z - p.z), R = VAAG.R * clamp((VAAG.ver - d) / (VAAG.ver - VAAG.bij), 0, 1);
+  const s = performance.now() / 1000, h = s * 0.09 + 1.9 * Math.sin(s * 0.31), k = R * (0.52 + 0.33 * Math.sin(s * 0.47 + 1)), T = T1 && T1 === T2 ? T1 : null, w = T ? Math.sin(h) * R * 0.85 : 0, kx = q.x + (T ? T.ux * w : Math.sin(h) * k), kz = q.z + (T ? T.uz * w : Math.cos(h) * k);   // it wanders slowly, and he is always inside it
+  return { kx, kz, x: kx + (T2 ? T2.ox : 0), z: kz + (T2 ? T2.oz : 0), R, d, g: Math.hypot(kx - p.x, kz - p.z), y: o.hk ? groundY(q.x, q.z) + 5 : r.y || 0, tun: T1 && T1 !== T2 };
 }
 function mpArrow() {
   const el = $('mparrow'), r = mpAnder(), o = MP.other && MP.other.presence;
-  if (!(MP.role === 'cop' && state === 'play' && r && o && me()) || (o && o.vd)) { if (el.style.display !== 'none') el.style.display = 'none'; return; }
-  const rl = mpRl(), away = o.rl === 'space' || o.rl === 'moon' || rl === 'space' || rl === 'moon' ? o.rl !== rl : false, bin = !away && (HOUSE || o.hk) && !(HOUSE ? mpSamen(o) && !o.hd : true); el.querySelector('i').style.visibility = away || bin ? 'hidden' : '';
+  if (!(MP.role === 'cop' && state === 'play' && r && o && me()) || (o && o.vd) || $('bm').style.display === 'flex') { if (el.style.display !== 'none') el.style.display = 'none'; return; }
+  const rl = mpRl(), away = o.rl === 'space' || o.rl === 'moon' || rl === 'space' || rl === 'moon' ? o.rl !== rl : false, bin = !away && !!HOUSE; el.querySelector('i').style.visibility = away || bin ? 'hidden' : ''; el.className = away || bin ? 'bord' : '';
   if (bin) {   // you are inside a house: is the thief here too?
     el.style.display = 'block'; el.style.transform = `translate(${VW / 2}px,14px)`;
-    el.querySelector('b').textContent = mpSamen(o) ? 'De boef zit hier verstopt. Zoek!' : o.hk && String(o.hk).slice(0, -1) === HOUSE.key ? 'De boef is op een andere verdieping' : 'De boef is niet in dit huis'; return;
+    el.querySelector('b').textContent = mpSamen(o) ? (o.hd ? 'De boef zit hier verstopt. Zoek!' : 'De boef is hier binnen!') : o.hk && String(o.hk).slice(0, -1) === HOUSE.key ? 'De boef is op een andere verdieping' : 'De boef is niet in dit huis'; return;
   }
   if (away) {
     el.style.display = 'block'; el.style.transform = `translate(${VW / 2}px,14px)`;
     el.querySelector('b').textContent = o.rl === 'space' ? (worldOf(o.rl, o.ds) === 'moon' ? 'Boef vliegt naar de maan' : 'Boef vliegt naar de aarde') : o.rl === 'moon' ? 'Boef is op de maan' : 'Boef is op aarde'; return;
   }
-  const m = me(), huis = !!o.hk && !HOUSE, r0 = huis ? mpPlek(o) : r, T1 = tubeAt(r0.x, r0.z), T2 = tubeAt(m.x, m.z), q = mapPos(r0), rx = T1 === T2 ? r0.x : q.x + (T2 ? T2.ox : 0), rz = T1 === T2 ? r0.z : q.z + (T2 ? T2.oz : 0);
-  const v = new THREE.Vector3(rx, (huis ? groundY(rx, rz) + 5 : r.y || 0) + 4, rz).project(CAM), W = VW, H = VH, bk = v.z > 1; if (bk) { v.x *= -1; v.y = -3; }
+  const Q = mpWaar(), huis = !!o.hk; MP.nabij = Q.d < VAAG.bij + (MP.nabij ? 15 : 0);
+  if (MP.nabij) {   // this close there is no arrow any more: look for him yourself
+    el.querySelector('i').style.visibility = 'hidden'; el.className = 'bord'; el.style.display = 'block'; el.style.transform = `translate(${VW / 2}px,${MP.tikTx ? 26 : 14}px)`;
+    el.querySelector('b').textContent = huis ? 'De boef zit hier ergens in een huis. Zoek!' : 'De boef is hier ergens. Zoek!'; return;
+  }
+  const v = new THREE.Vector3(Q.x, Q.y + 4, Q.z).project(CAM), W = VW, H = VH, bk = v.z > 1; if (bk) { v.x *= -1; v.y = -3; }
   let sx = (v.x + 1) / 2 * W, sy = (1 - v.y) / 2 * H, ang = Math.PI;   // pointing down at the boef
   const mg = 56, on = !bk && sx > mg && sx < W - mg && sy > mg + 40 && sy < H - mg;
   if (!on) {
@@ -15418,7 +15460,7 @@ function mpArrow() {
   } else sy -= 30;
   el.style.display = 'block'; el.style.transform = `translate(${sx}px,${sy}px)`;
   el.querySelector('i').style.transform = `rotate(${ang}rad)`;
-  el.querySelector('b').textContent = 'Boef ' + Math.round(Math.hypot(rx - m.x, rz - m.z)) + ' m' + (huis ? ' (in een huis)' : T1 && T1 !== T2 ? ' (tunnel)' : '');
+  el.querySelector('b').textContent = 'Boef ' + (Q.R < 8 ? Math.round(Q.g) : '± ' + Math.round(Q.g / (Q.R > 35 ? 25 : 10)) * (Q.R > 35 ? 25 : 10)) + ' m' + (huis ? ' (in een huis)' : Q.tun ? ' (tunnel)' : '');
 }
 // ---------- the police player can follow everywhere: one button calls the vehicle that is needed
 const isAgent = () => mpOn() && MP.role === 'cop';
@@ -15474,7 +15516,7 @@ function mpEnd(winner, reason) {
   if (!MP || !MP.on) return;
   const won = winner === MP.role;
   MP.res = winner; if (shopOpen) toggleShop(false); MP.on = false; MP.phase = 'over'; mpSend();
-  state = 'over'; arrest = 0; spookWeg(); $('mparrow').style.display = 'none'; $('mpwait').style.display = 'none';
+  state = 'over'; arrest = 0; spookWeg(); $('mparrow').style.display = 'none'; $('mpwait').style.display = $('mptik').style.display = 'none';
   SND.sfx(won ? 'winst' : 'verlies');
   setTimeout(() => {
     if (!MP) return;
