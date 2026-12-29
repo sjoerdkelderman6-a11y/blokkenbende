@@ -152,6 +152,7 @@ body.low #card{max-width:640px;padding:12px 18px}body.low h1{font-size:30px}body
 #mapn{font-weight:700!important;color:#fff!important;text-shadow:0 2px 0 #1b1f33}
 #load{font-weight:700}
 #card #vers{font:700 14px Rubik,sans-serif;color:#fff;margin:2px 0 4px;text-shadow:0 2px 0 #1b1f33}
+#bij{margin:-2px 0 6px;font-size:13px;font-weight:700;cursor:pointer}#bij:empty{display:none}
 #nieuw{display:none;background:#4cd964}
 body.slim h1{font-size:34px}
 #fire{position:relative;overflow:hidden}#fire::after{content:'';position:absolute;left:0;right:0;bottom:0;height:var(--cd,0%);background:rgba(27,31,51,.5);pointer-events:none}
@@ -244,6 +245,7 @@ body.slim #map{width:84px;height:84px}body.slim .bars{width:126px}body.slim .bar
 <div id="ov"><div id="card">
   <h1 id="title">Blokken&shy;bende</h1>
   <p id="vers">Versie 75 · 29 december 2026</p>
+  <p id="bij" role="status"></p>
   <p id="sub">Steel auto's, tanks, draken en ufo's, ontdek 23 eilanden en blijf uit handen van de politie.</p>
   <button id="nieuw">Nieuwe versie laden</button>
   <div id="big"></div>
@@ -15925,15 +15927,26 @@ window.claude?.hot?.ready ? window.claude.hot.ready(boot) : boot(window.claude?.
 </script>
 <script>
 // keep the whole game on this phone, so that it also starts without internet
-{ const t = document.getElementById('offt'), app = navigator.standalone || matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches;
+{ const t = document.getElementById('offt'), app = navigator.standalone || matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches, IK = 'cbb21288f6';
   const say = x => { t.textContent = x; };
-  if ('serviceWorker' in navigator) { const had = !!navigator.serviceWorker.controller, B = document.getElementById('nieuw'); let vraag = 0;
-    // a newer game has arrived in the background: one tap in the menu starts it (never in the middle of a game)
-    B.onclick = () => location.reload(); navigator.serviceWorker.addEventListener('controllerchange', () => { if (!had) return; B.style.display = 'inline-block'; fetch('./').then(r => r.text()).then(x => { const m = /id="vers">(Versie \d+)/.exec(x); if (m) B.textContent = m[1] + ' is klaar: tik hier'; }).catch(() => {}); });
-    const kijk = () => { if (!navigator.onLine || Date.now() - vraag < 60000) return; vraag = Date.now(); navigator.serviceWorker.getRegistration().then(g => g && g.update()).catch(() => {}); };
-    document.addEventListener('visibilitychange', () => { if (!document.hidden) kijk(); }); addEventListener('online', kijk); if (had) setTimeout(kijk, 1500);
+  if ('serviceWorker' in navigator) { const had = !!navigator.serviceWorker.controller, B = document.getElementById('nieuw'), U = document.getElementById('bij'); let vraag = 0, naam = 'Nieuwe versie', klaar = false, geraakt = false, zoekt = null;
+    const lees = o => fetch(o + '?t=' + Date.now(), { cache: 'no-store' }).then(r => { if (!r.ok) throw 0; return r.text(); });
+    const zie = i => { const e = document.getElementById(i); return !!e && e.getClientRects().length > 0; }, mag = () => !geraakt && zie('ov') && !zie('mp');
+    const knop = tx => { B.textContent = tx; B.style.display = 'inline-block'; };
+    for (const s of ['pointerdown', 'keydown']) addEventListener(s, () => { geraakt = true; }, true);
+    // the hard way, when the phone does not manage by itself: throw the old copy away and fetch everything again. Coins and treasures stay
+    const hard = async () => { try { for (const g of await navigator.serviceWorker.getRegistrations()) await g.unregister(); for (const n of await caches.keys()) if (n.startsWith('blokkenbende-')) await caches.delete(n); } catch (e) { } location.replace('./?nieuw=' + Date.now()); };
+    B.onclick = () => { if (klaar || !navigator.onLine) location.reload(); else { knop('Even wachten…'); hard(); } };
+    // a newer game has arrived. Nobody has touched the menu yet: start it at once (once). Otherwise there is a button, never a surprise in the middle of a game
+    const af = () => { if (klaar) return; klaar = true; clearInterval(zoekt); let al = ''; try { al = sessionStorage.getItem('bb-nieuw') || ''; if (mag()) sessionStorage.setItem('bb-nieuw', IK); } catch (e) { al = IK; } if (mag() && al !== IK) { U.textContent = naam + ' start…'; location.reload(); return; } U.textContent = naam + ' is binnen'; knop(naam + ' is klaar: tik hier'); };
+    navigator.serviceWorker.addEventListener('controllerchange', () => { if (!had) return; fetch('./').then(r => r.text()).then(x => { const m = /id="vers">(Versie \d+)/.exec(x); if (m) naam = m[1]; }).catch(() => {}).then(af); });
+    const kijk = () => { if (klaar || Date.now() - vraag < 20000) return; if (!navigator.onLine) { U.textContent = 'Geen internet: nieuwe versies zoeken lukt nu niet'; return; } vraag = Date.now(); if (!zoekt) U.textContent = 'Nieuwe versie zoeken…';
+      lees('sw.js').then(x => { const m = /'blokkenbende-(\w+)'(?:.*?\/\/ (Versie \d+))?/s.exec(x); if (!m) throw 0; if (m[1] === IK) { U.textContent = 'Je hebt de nieuwste versie'; return; } if (m[2]) naam = m[2]; U.textContent = naam + ' wordt opgehaald… Blijf even in dit menu';
+        caches.keys().then(k => { const L = k.filter(n => n.startsWith('blokkenbende-')); if (L.length === 1 && L[0] === 'blokkenbende-' + m[1]) af(); }).catch(() => {});
+        const haal = () => navigator.serviceWorker.getRegistration().then(g => g ? g.update() : navigator.serviceWorker.register('sw.js')).catch(() => {}); haal(); if (!zoekt) { const t0 = Date.now(); zoekt = setInterval(() => { if (document.hidden) return; haal(); if (Date.now() - t0 > 25000) { U.textContent = naam + ' is er, maar ophalen duurt lang'; knop(naam + ' ophalen: tik hier'); } }, 9000); } }).catch(() => { U.textContent = 'Nieuwe versie zoeken lukt nu niet. Is er internet?'; vraag = 0; }); };
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) kijk(); }); addEventListener('online', () => { vraag = 0; kijk(); }); U.onclick = () => { vraag = 0; kijk(); }; if (had || app) setTimeout(kijk, 900); else U.textContent = '';
     say('Even wachten: het spel wordt op je telefoon bewaard…');
-    navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.ready).then(() => say(app ? 'Klaar: je kunt ook zonder internet spelen.' : 'Bewaard! Tik in Safari op Deel en dan op Zet op beginscherm. Daarna speel je ook zonder internet.')).catch(() => say(navigator.onLine ? 'Bewaren lukt niet in deze browser. Open deze pagina in Safari.' : '')); }
+    navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.ready).then(() => { say(app ? 'Klaar: je kunt ook zonder internet spelen.' : 'Bewaard! Tik in Safari op Deel en dan op Zet op beginscherm. Daarna speel je ook zonder internet.'); }).catch(() => say(navigator.onLine ? 'Bewaren lukt niet in deze browser. Open deze pagina in Safari.' : '')); }
   else say('Bewaren lukt niet in deze browser. Open deze pagina in Safari.'); }
 </script>
 </body>
