@@ -243,7 +243,7 @@ body.slim #map{width:84px;height:84px}body.slim .bars{width:126px}body.slim .bar
 </div></div>
 <div id="ov"><div id="card">
   <h1 id="title">Blokken&shy;bende</h1>
-  <p id="vers">Versie 74 · 27 december 2026</p>
+  <p id="vers">Versie 75 · 29 december 2026</p>
   <p id="sub">Steel auto's, tanks, draken en ufo's, ontdek 23 eilanden en blijf uit handen van de politie.</p>
   <button id="nieuw">Nieuwe versie laden</button>
   <div id="big"></div>
@@ -329,7 +329,7 @@ body.slim #map{width:84px;height:84px}body.slim .bars{width:126px}body.slim .bar
     <dt>Maan</dt><dd>De raket brengt je erheen: ontwijk ufo's en meteorieten en stap onderweg niet uit. Op de maan zitten aliens én de politie achter je aan. Terug kan met de raket (R op de minimap) of met de verlaten ufo.</dd>
     <dt>Wereldrand</dt><dd>Ga je van de kaart, dan kom je aan de andere kant weer uit. Wie te hoog gaat, krijgt de donderwolk.</dd>
     <dt>Power-ups</dt><dd>Paarse kisten die een helikopter dropt.</dd>
-    <dt>Multiplayer</dt><dd>Boef tegen politie, elk op een eigen scherm, allebei met internet. Een account is niet nodig. Eén speler drukt op <i>Nieuw spel</i> en stuurt de link, of geeft de code door aan de ander. De verbinding loopt via openbare berichtenservers op internet: die krijgen alleen spelgegevens, zoals waar je rijdt, en geen naam. De boef krijgt 20 seconden voorsprong en jullie zijn allebei even snel, te voet en in elk voertuig. Zit de boef in een voertuig, dan kan de politie hem niet pakken. Tikt de politie zijn voertuig aan, dan moet hij er binnen 10 seconden uit, en dat voertuig kan hij daarna niet meer gebruiken. Pakken kan alleen te voet: ook de politie moet dus uitstappen. Alles uit het gewone spel doet mee: zeemonsters, krakens, luchtmonsters, wilde dieren, treinen, superkrachten, de winkel en alle huizen. Jullie zien allebei hetzelfde monster, en wie erop schiet, helpt de ander. Van ver weg ziet de politie met een pijl precies waar de boef is. Hoe dichterbij de politie komt, hoe vager de plek wordt: op de minimap zie je dan een rode zoekcirkel, en vlakbij moet je hem zelf zoeken. De boef mag zich in een huis verstoppen, en de politie mag ook naar binnen. Sterren en computerpolitie zijn er niet, want de politie is de andere speler. Word je te voet aangetikt of neergeschoten, dan ben je gepakt. De politie kan de boef overal volgen: met de blauwe knop (R) roep je een politieauto, helikopter, boot, onderzeeër of straaljager op, of een raket als de boef naar de maan vliegt. Verstopt de boef zich onder water, dan duik je erachteraan.</dd></dl>
+    <dt>Multiplayer</dt><dd>Boef tegen politie, elk op een eigen scherm, allebei met internet. Een account is niet nodig. Eén speler drukt op <i>Nieuw spel</i> en stuurt de link, of geeft de code door aan de ander. De verbinding loopt via openbare berichtenservers op internet: die krijgen alleen spelgegevens, zoals waar je rijdt, en geen naam. De boef krijgt 20 seconden voorsprong en jullie zijn allebei even snel, te voet en in elk voertuig. Zit de boef in een voertuig, dan kan de politie hem niet pakken. Tikt de politie zijn voertuig aan, dan moet hij er binnen 10 seconden uit, en dat voertuig kan hij daarna niet meer gebruiken. Pakken kan alleen te voet: ook de politie moet dus uitstappen. Alles uit het gewone spel doet mee: zeemonsters, krakens, luchtmonsters, wilde dieren, treinen, superkrachten, de winkel en alle huizen. Jullie zien allebei hetzelfde monster, en wie erop schiet, helpt de ander. De politie kan op elk zeemonster en luchtmonster rijden. Kom er vlakbij en kies <i>Berijden</i>, maar pas op: tot je erop zit bijt het, en daarna bokt het nog even. Dan stuur je het zelf, met twee eigen aanvallen: bijten, springen, bevriezen, vuur of gif spuwen en nog veel meer. De boef ziet eerst een ring en kan dus opzij, of terugschieten tot het monster de politie eraf gooit. Van ver weg ziet de politie met een pijl precies waar de boef is. Hoe dichterbij de politie komt, hoe vager de plek wordt: op de minimap zie je dan een rode zoekcirkel, en vlakbij moet je hem zelf zoeken. De boef mag zich in een huis verstoppen, en de politie mag ook naar binnen. Sterren en computerpolitie zijn er niet, want de politie is de andere speler. Word je te voet aangetikt of neergeschoten, dan ben je gepakt. De politie kan de boef overal volgen: met de blauwe knop (R) roep je een politieauto, helikopter, boot, onderzeeër of straaljager op, of een raket als de boef naar de maan vliegt. Verstopt de boef zich onder water, dan duik je erachteraan.</dd></dl>
   </details>
 </div></div>
 
@@ -368,7 +368,13 @@ window.BBNet = () => {
   const naam = p => 'blokkenbende/spel/' + code + '/' + p;
 
   // ---- messages of the game ----
-  const goed = p => { const o = {}; let n = 0; if (p && typeof p === 'object' && !Array.isArray(p)) for (const k of Object.keys(p)) { const v = p[k]; if (++n > 60 || !/^[A-Za-z]{1,8}$/.test(k)) continue; if (typeof v === 'number' ? isFinite(v) : typeof v === 'boolean' || (typeof v === 'string' && v.length < 80)) o[k] = v; } return Object.freeze(o); };
+  const goed = p => {   // only plain data gets in: numbers, short words, and lists and objects of those (monsters, animals and powers travel as lists)
+    let n = 0; const S = (v, d) => {
+      if (++n > 1500) return undefined; if (v === null || typeof v === 'boolean') return v; if (typeof v === 'number') return isFinite(v) ? v : undefined; if (typeof v === 'string') return v.length < 80 ? v : undefined; if (typeof v !== 'object' || d > 6) return undefined;
+      if (Array.isArray(v)) return v.length > 64 ? undefined : Object.freeze(v.map(q => { const r = S(q, d + 1); return r === undefined ? null : r; }));
+      const o = {}; let k2 = 0; for (const k of Object.keys(v)) { if (++k2 > 80 || !/^[A-Za-z][A-Za-z0-9_]{0,11}$/.test(k) || k in Object.prototype) continue; const r = S(v[k], d + 1); if (r !== undefined) o[k] = r; } return Object.freeze(o);
+    }; return p && typeof p === 'object' && !Array.isArray(p) ? S(p, 0) : Object.freeze({});
+  };
   function bericht(l, top, raw) {
     const p = top.split('/').pop(); if (!code || top !== naam(p) || !/^[a-z0-9]{10}$/.test(p)) return; let d; try { d = JSON.parse(dec.decode(raw)); } catch (e) { return; }
     if (!d || typeof d.s !== 'number') return;
@@ -8531,7 +8537,7 @@ function tubeMove(m, x, z, a) {
   look.set(x, m.y, z); tubeCd = 1; fade(); SND.sfx('tunnel'); spawnT = Math.max(spawnT, 2.5);
 }
 function tubeStep(dt) {
-  const m = me(); if (!m) return; tubeCd -= dt;
+  const m = me(); if (!m) return; tubeCd -= dt; if (pc && pc.zm) return;
   if (realm === 'earth') {
     if (tubeCd > 0 || (ped && (ped.ride || ped.swim || ped.fly))) return;
     for (const q of GATES) {
@@ -9310,6 +9316,8 @@ const VT = {
   zeeschildpad: { name: 'Zeeschildpad', kind: 'sub', duik: 45, animal: true, custom: true, L: 3.8, W: 2.6, max: 32, turn: 2.6, grip: 3, r: 1.8, hp: 800 },
   haai: { name: 'Haai', kind: 'sub', duik: 32, animal: true, custom: true, L: 5.4, W: 1.8, max: 52, turn: 3.1, grip: 3, r: 1.9, hp: 520 },
   orka: { name: 'Orka', kind: 'sub', duik: 32, spring: 1, animal: true, custom: true, crush: true, L: 7, W: 2.4, max: 46, turn: 2.5, grip: 2.6, r: 2.4, hp: 1000 },
+  zeemon: { name: 'Zeemonster', kind: 'sub', rij: true, pivot: true, custom: true, L: 12, W: 6, max: 44, turn: 2, grip: 3.4, r: 3, hp: 500 },   // multiplayer: the police on the back of a monster (see ZR)
+  luchtmon: { name: 'Luchtmonster', kind: 'heli', rij: true, pivot: true, custom: true, L: 13, W: 8, max: 54, turn: 2.3, grip: 2, r: 3, hp: 450 },
   armyjeep: { name: 'Legerjeep', kind: 'car', L: 5, W: 3.2, H: 1.2, cab: [2.8, 0.2, 2.4], cz: -0.6, max: 31, turn: 3.1, grip: 6.5, r: 1.9, hp: 260, mil: true },
   armytank: { name: 'Legertank', kind: 'tank', base: 'tank', L: 7.4, W: 4.6, max: 14, turn: 1.6, grip: 10, r: 3.2, hp: 900, armor: 0.3, crush: true, pivot: true, mil: true },
   armyheli: { name: 'Legerheli', kind: 'heli', L: 7, W: 2.6, max: 36, turn: 2.2, grip: 2, r: 2.8, hp: 320, mil: true },
@@ -9661,6 +9669,7 @@ function carpetWave(dt, amp) {   // one cloth for all carpets
 }
 BUILD.bezem = (v, g) => { const q = v.rug = new THREE.Group(); q.position.y = 0.72; g.add(q); ART.inst(q, 'bezemvlieg', EIL.T.bezemvlieg, 0, 0.35, 0.3); riderOn(v, q, 0.72, -0.1); };
 BUILD.tapijt = (v, g) => { const q = v.rug = new THREE.Group(); q.position.y = 0.72; g.add(q); q.add(carpetCloth()); v.rider = new THREE.Group(); q.add(v.rider); ART.inst(v.rider, 'kleermaker', b => KA.kleermaker(b, ART.HERO), 0, 0.2, -0.15, 0, 1.2); };
+BUILD.zeemon = BUILD.luchtmon = (v, g) => { v.rider = new THREE.Group(); g.add(v.rider); ART.inst(v.rider, 'monagent', b => ART.sitting(b, POLM, 0, 0), 0, -0.55, 0, 0, 1.35); };
 function newVeh(type, color) {
   const T = VT[type], g = new THREE.Group(); g.rotation.order = 'YXZ';
   const v = { type, T, kind: T.kind, g, x: 0, z: 0, y: 0, a: 0, vx: 0, vz: 0, vy: 0, speed: 0, hp: T.hp, steerS: 0, cool: 0, role: 'parked', t: Math.random() * 9, spin: [], wheels: [], air: false, landing: false, police: !!T.pol || type === 'copheli' || type === 'copboat' || type === 'copsub' || !!T.mil || !!T.alien, mil: !!T.mil, alien: !!T.alien };
@@ -9868,6 +9877,7 @@ function solidHit(v) {
 const NOSE = { x: 0, z: 0, vx: 0, vz: 0 };
 // moves a surface vehicle, returns impact speed (0 = no hit)
 function moveSurface(v, steer, max, dt) {
+  if (v.zm) return ZR.schuif(v, steer, max, dt);
   const px = v.x, pz = v.z, before = Math.abs(v.speed);
   drive(v, steer, max, dt);
   let bad = false;
@@ -9963,7 +9973,8 @@ function soundFrame(dt) {
   const grab = KRS.some(k => k.st === 'grab' && k.vic === m), hunt = grab ? 5 : MON.m && MON.m.st !== 'kom' ? 4 : mpOn() ? 3 : HOUSE && !officers.length ? 0 : stars >= 2 ? stars : 0, sp = Math.hypot(m.vx || 0, m.vz || 0), y = (m.y || 0), h = y - Math.max(groundY(m.x, m.z), WATER);
   let eng = null, gait = null, mv = sp, top = v ? v.T.max : 1;
   if (v) {
-    if (v.type === 'mech') { if (v.fly) eng = 'raket'; else gait = 'mech'; }
+    if (v.T.rij) { gait = v.air ? 'vleugel' : 'zwem'; mv = v.air ? 9 : sp; }
+    else if (v.type === 'mech') { if (v.fly) eng = 'raket'; else gait = 'mech'; }
     else if (v.dragon) { gait = v.air ? 'vleugel' : 'stap'; mv = v.air ? 9 : sp; }
     else if (v.vleug && v.air) { gait = 'vleugel'; mv = 9; }
     else if (v.T.animal || v.type === 'trex' || v.type === 'yeti' || v.type === 'paard') gait = v.T.duik || isWaterAt(v.x, v.z) ? 'zwem' : ['trex', 'yeti', 'olifant', 'nijlpaard', 'neushoorn', 'mammoet', 'bizon', 'tricera', 'gorilla'].includes(v.type) ? 'stap' : ZACHT.has(v.type) ? 'voet' : 'hoef';
@@ -10104,7 +10115,7 @@ function reset() {
   t = 0; heat = 1; escT = 0; calmT = 0; coinsN = 0; busted = 0; hp = HPMAX; stam = 100; arrest = 0; hitCool = 0; spawnT = 3; pickT = 0; stars = 1; lastStars = 1;
   updateCells(pc.x, pc.z, true);
   for (let i = 0; i < 10; i++) spawnTraffic(20, 110);
-  krakenReset(); seaReset(); monReset(); DIEP.reset(); LUCHT.reset(); baseAlarm = false; jetCd = 0; jetsSent = 0;
+  ZR.reset(); krakenReset(); seaReset(); monReset(); DIEP.reset(); LUCHT.reset(); baseAlarm = false; jetCd = 0; jetsSent = 0;
   spawnWalker.any = true; for (let i = 0; i < 40; i++) { spawnWalker(); spawnBeach(); } spawnWalker.any = false;
 }
 
@@ -10664,6 +10675,7 @@ function fpLook(dt) {
 function fpTurn(dx, dy, k) { FP.pit = clamp(FP.pit - dy * k, -1.35, 1.35); if (ped) FP.yaw -= dx * k; else if (isSub(pc)) { FP.off -= dx * k; if (FP.off > Math.PI) FP.off -= Math.PI * 2; else if (FP.off < -Math.PI) FP.off += Math.PI * 2; FP.hold = 3; } else { FP.off = clamp(FP.off - dx * k, -2.7, 2.7); FP.hold = 1.1; } }
 // where your eyes are: [left, up, forward] in the vehicle, tilt of the head
 const EYE = {
+  zeemon: [0, 3.7, -0.4, 0.14], luchtmon: [0, 3.7, -0.4, 0.14],
   sport: [0.36, 1.95, 0], polsport: [0.36, 1.95, 0], polsuper: [0.36, 1.84, 0.15], polmotor: [0, 2.6, -0.95, 0.1], polbus: [0.45, 2.75, 0.75], polpick: [0.42, 2.6, 0.45], sedan: [0.4, 2.3, 0.1], van: [0.45, 2.75, 0.75], pickup: [0.42, 2.6, 0.45], jeep: [0.42, 2.32, -0.12, 0, 0.26], police: [0.4, 2.3, 0.1], armyjeep: [0.42, 2.32, -0.12, 0, 0.26], f1: [0, 1.75, -0.35], motor: [0, 2.6, -0.95, 0.1], bus: [0.6, 2.55, 4.45], monster: [0.4, 3.9, 0.1], tank: [0, 4.0, 0.4, 0.04],
   jetski: [0, 2.5, -0.75, 0.14], laserbike: [0, 2.7, -0.6, 0.08], boat: [0, 4, 0.35, 0.1], copboat: [0, 2.75, 0.75, 0.05], sub: [0, 4.7, -0.6, 0.16], copsub: [0, 4.7, -0.6, 0.16], heli: [0, 2.7, 1.3, 0.04], copheli: [0, 2.7, 1.3, 0.04], armyheli: [0, 2.7, 1.3, 0.04], mech: [0, 7.1, 1.9, 0.08], piraat: [0, 5.4, 5.6, 0.03], giraf: [0, 9.3, -0.4, 0.08], struisvogel: [0, 6.0, -0.7, 0.08], kangoeroe: [0, 5.4, -1.3, 0.1], yeti: [0, 8.0, -1.2, 0.08],
   olifant: [0, 6.9, -1.0, 0.08], neushoorn: [0, 5.0, -0.8, 0.1], leeuw: [0, 4.5, -0.9, 0.08], tijger: [0, 4.3, -0.9, 0.08], zebra: [0, 5.2, -0.7, 0.08], paard: [0, 5.2, -0.7, 0.08], nijlpaard: [0, 4.5, -1.0, 0.1], ijsbeer: [0, 4.3, -0.9, 0.08], spook: [0.4, 2.45, 0.1], trex: [0, 8.6, -0.3, 0.08],
@@ -11000,6 +11012,7 @@ function acidAt(x, y, z) {   // splash of dragon poison
   for (const o of officers) if (Math.hypot(o.x - x, o.z - z) < 6) knock(o);
 }
 function destroyV(v) {
+  if (v.zm) { ZR.eraf(true); return; }
   v.dead = true; explodeAt(v.x, v.y, v.z, v); scene.remove(v.g);
   if (v.police) { busted++; if (!v.oops) crime(6); }
   if (v === pc) {
@@ -11108,7 +11121,7 @@ const playerGun = () => { if (mpOn() && MP.role === 'cop') return ped && (ped.sw
 const FIRECD = { bullet: 0.13, torpedo: 1.5, launcher: 2.2, shell: 2.8, missile: 1.8, laser: 0.28, fireball: 0.75, acid: 0.75 };
 const fireMax = () => { const g = playerGun(); return !pc || !pc.T.gun ? FIRECD.launcher : FIRECD[pc.T.gun] || 1; };
 function playerFire() {
-  const gun = playerGun();
+  const gun = playerGun(); if (pc && pc.zm) { ZR.vuur(); return; }
   if (!gun || state !== 'play' || paused || fireT > 0 || (HOUSE && HOUSE.hide)) return;
   if (gun === 'rifle') return mpFire();
   const src = pc || ped, dir = { x: Math.sin(src.a), y: 0, z: Math.cos(src.a) }; if (FP.on && ped) { const k = Math.cos(FP.pit); dir.x *= k; dir.z *= k; dir.y = Math.sin(FP.pit); }
@@ -11144,7 +11157,7 @@ function playerFire() {
   crime(1);
 }
 function toggleDive() {
-  if (ped) return pedDive();
+  if (ped) return pedDive(); if (pc && pc.zm) { if (state === 'play' && !paused) ZR.duik(); return; }
   if (pc && pc.vorm && state === 'play' && !paused) { mantaDuik(pc); return; }
   if (!pc || pc.kind !== 'sub' || state !== 'play' || paused) return;
   if (pc.T.duik) {
@@ -11218,7 +11231,7 @@ function hookStep(dt) {
   if (k >= 1) { HOOK.p = null; hookOff(); board(c); }
 }
 function action() {
-  if (state !== 'play' || paused) return;
+  if (state !== 'play' || paused) return; if (ZR.actie()) return;
   if (pc) {
     if (pc.kind === 'sub' && pc.depth > 0.3 && !(pc.T.duik && pc.depth > 2)) { flash('Kom eerst boven (Q)'); return; }
     if (pc.ry !== undefined && pc.ry > groundY(pc.x, pc.z) + 1.5) { flash('Nog even! De regenboog brengt je naar de grond', 1400); return; }
@@ -11285,6 +11298,7 @@ function board(c) {
 }
 
 function landToggle() {
+  if (pc && pc.zm) return;
   if (state === 'play' && !paused && pc && pc.vorm) { mantaKnop(pc); return; }
   if (state === 'play' && !paused && pc && pc.type === 'mech') {
     if (realm === 'tunnel') { flash('In de tunnel kun je niet vliegen', 1200); return; }
@@ -11625,7 +11639,8 @@ function step(dt, play) {
   // player
   if (pc && frozen) { pc.speed = 0; pc.vx = pc.vz = 0; }
   else if (pc) {
-    if (pc.ph && pc.type === 'pufo') controlRocket(pc, iv, dp, play);
+    if (pc.zm) ZR.stuur(pc, iv, dp, play);
+    else if (pc.ph && pc.type === 'pufo') controlRocket(pc, iv, dp, play);
     else if (pc.type === 'mech' && pc.fly) controlMechFly(pc, iv, dp, play);
     else if ((pc.dragon || pc.vleug) && !pc.air) dragonRide(pc, iv, dp);
     else if (pc.kind === 'heli') controlHeli(pc, iv, dp, play);
@@ -11704,7 +11719,7 @@ function step(dt, play) {
     if (v.dead) continue;
     if (v.held || v.fall) { v.jmp = false; continue; }
     if (v.sinking >= 0) { sinkStep(v, dt); continue; }
-    if (v.type === 'mech') mechFuel(v, dt); if (v.rider && v.role !== 'remote') v.rider.visible = v.role === 'me' || v.role === 'traffic'; if (v.agent) v.agent.visible = v.role === 'cop';
+    if (v.type === 'mech') mechFuel(v, dt); if (v.rider && v.role !== 'remote') v.rider.visible = v.role === 'me' || v.role === 'traffic'; if (v.agent) v.agent.visible = v.role === 'cop'; if (v.zm || v.T.rij) continue;
     if (v.kind === 'heli' || v.kind === 'plane' || v.role === 'remote' || v.fly || (v.ph && v.type === 'pufo') || (v.kind === 'rocket' && v.ph !== 'pad' && v.ph !== 'count')) continue;
     if (v.vorm === 'zee') { mantaDiep(v, dt, play); if (v.kind === 'heli') continue; }
     else if (v.T.duik) {
@@ -11765,6 +11780,7 @@ function step(dt, play) {
   if (nB2 < 10 && Math.random() < dt * 3) spawnBeach();
   hwT -= dt; if (hwT <= 0) { hwT = 1.2; if (cars.filter(c => c.hw).length < 8) spawnHw(); }
   updateTrains(dw); trainHits(); updateExpress(dw);
+  ZR.step(dt, play);
   if (play) { updateCrates(dt); if (realm === 'earth') { krakenStep(dw); monStep(dw); DIEP.step(dw); solidStep(dw); LUCHT.step(dw); } else hydraNa(dw); }
   else if (state === 'over' && realm === 'earth') kolNa(dw);
   if (realm === 'tunnel') tubeFrame(dt);
@@ -11776,7 +11792,7 @@ function step(dt, play) {
   if (play) { arrest = grabs ? arrest + dt * (SUP.kroon ? 0.16 : 0.35) * grabs : Math.max(0, arrest - dt * 0.25); if (arrest >= 1) return gameOver('Gearresteerd!'); }
 
   // vehicle vs vehicle
-  const V = cars.filter(v => !v.dead && !(v.sinking >= 0) && !v.phase && !v.held && !v.fall);
+  const V = cars.filter(v => !v.dead && !(v.sinking >= 0) && !v.phase && !v.held && !v.fall && !v.T.rij);
   for (let i = 0; i < V.length; i++) for (let j = i + 1; j < V.length; j++) if (Math.abs(V[i].y - V[j].y) <= 3) bumpCars(V[i], V[j], dt);
   for (const v of V) { v.hx = v.x; v.hz = v.z; v.bumpT = (v.bumpT || 0) - dt; }
   for (const v of V) v.cool -= dt;
@@ -12378,9 +12394,9 @@ function krakenGoal(KR) {   // somewhere deep in its own third of the map
   return { x: KR.x, z: KR.z };
 }
 function krakenReset1(KR) { if (KR.vic) KR.vic.held = null; const p = krakenGoal(KR); KR.x = p.x; KR.z = p.z; KR.goal = krakenGoal(KR); KR.st = 'roam'; KR.cd = 20; KR.sl = KR.wt = KR.miss = 0; KR.vic = KR.prey = null; KR.g.visible = KR.shadow.visible = false; }
-const onSea = v => v && !v.air && !v.dead && !(v.sinking >= 0) && v.type !== 'piraat' && (v.kind === 'boat' || v.kind === 'sub' || ((v.kind === 'hover' || v.T.amph || v.T.ijs) && isWaterAt(v.x, v.z)));
+const onSea = v => v && !v.T.rij && !v.air && !v.dead && !(v.sinking >= 0) && v.type !== 'piraat' && (v.kind === 'boat' || v.kind === 'sub' || ((v.kind === 'hover' || v.T.amph || v.T.ijs) && isWaterAt(v.x, v.z)));
 // anything that flies over deep sea can be plucked from the sky, except the dragons: they are bigger than a kraken
-const overSea = v => v && !v.dead && !v.dragon && (v.fly || (v.air && (v.kind === 'plane' || v.kind === 'heli'))) && v.y < WATER + 95 && deepAt(v.x, v.z, -8);
+const overSea = v => v && !v.dead && !v.T.rij && !v.dragon && (v.fly || (v.air && (v.kind === 'plane' || v.kind === 'heli'))) && v.y < WATER + 95 && deepAt(v.x, v.z, -8);
 const edible = v => v && !v.fall && !(v.sinking >= 0) && (onSea(v) || overSea(v));
 function krakenPrey(KR, m) {   // you first, otherwise police boats, helicopters and jets close to it
   if (!mpRust() && edible(pc) && dist(pc, KR) < (KR.st === 'hunt' && KR.prey === pc ? 300 : pc.air || pc.fly ? 230 : 170)) return pc;
@@ -12399,7 +12415,7 @@ function krakenStrike(KR, p, d, up, dt) {   // the arms come up where you will b
 }
 function krakenStep1(KR, dt) {
   const m = me(); if (!m) return;
-  if (KR.spook) { spookKraak(KR, dt, m); return; } KR.cd -= dt; KR.t += dt;
+  if (KR.rij) { krakenDraw(KR, dt, m); return; } if (KR.spook) { spookKraak(KR, dt, m); return; } KR.cd -= dt; KR.t += dt;
   if (KR.st === 'roam') {
     const p = KR.cd <= 0 && !kolJaagt() && !LUCHT.bezig() ? krakenPrey(KR, m) : null;
     if (p && !KRS.some(o => o !== KR && (o.st === 'hunt' || o.st === 'grab') && (o.prey === p || o.prey === pc))) { KR.st = 'hunt'; KR.prey = p; KR.ht = 0; KR.sense = 0; KR.sl = KR.miss = 0; if (p === pc) { flash('Er beweegt iets groots onder water…', 2000); SND.sfx('diep'); } }
@@ -12439,7 +12455,7 @@ function krakenStep1(KR, dt) {
 }
 function krakenDraw(KR, dt, m) {
   const S = KR.S || 1, close = !!m && Math.hypot(m.x - KR.x, m.z - KR.z) < 110 + 60 * S, T = KR.ally ? KR.gt : KR.t;
-  KR.g.visible = close && KR.y > WATER - 20 * S; KR.shadow.visible = close && KR.st === 'hunt';
+  KR.g.visible = close && (KR.y > WATER - 20 * S || !!KR.rij); KR.shadow.visible = close && KR.st === 'hunt';
   if (!KR.g.visible) return;
   KR.g.position.set(KR.x, KR.y, KR.z); KR.shadow.position.set(KR.x, WATER + 0.07, KR.z);
   const v = KR.vic, face = v && KR.st === 'grab' ? Math.atan2(v.x - KR.x, v.z - KR.z) : KR.g.rotation.y;
@@ -12493,9 +12509,9 @@ const MEGA = 2.1;   // how many times bigger the megalodon is than it is drawn
 const SEAM = [...ZEE.SLANG.map(k => ['slang', k]), ...ZEE.LEV.map(k => ['lev', k]), ['lev', 'koning'], ['mega', 'mega'], ['hydra', 'hydra'], ['vis', 'vis'], ['krab', 'krab'], ['kwal', 'kwal'], ['kwal', 'kwal'], ['kolk', 'kolk'], ['ijs', 'ijs'], ['schild', 'schild'], ['worm', 'worm'], ['kolos', 'kolos']].map(([t, k], i) => ({ t, k, i, gr: 1, n0: MO.NAAM[k] || ZEE.naam(k), n: MO.NAAM[k] || ZEE.naam(k), x: 1e5, y: -14, z: 1e5, D: new THREE.Vector3(0, 0, 1), up: new THREE.Vector3(0, 1, 0), st: 'roam', tm: 0, goal: null, tr: [], m: null, P: null, jaw: 0, hump: 0, neck: 1, lk: 0, la: 0, s: 0, no: 0, hit: 0, lost: 0 }));
 const MON = { cool: 14, at: 0, m: null, t: 0, told: new Set(), gez: {}, trog: false }, monV = new THREE.Vector3(), monU = new THREE.Vector3(), monR = new THREE.Vector3();
 const monShort = M => M.n.replace(/^De (\S+ )?(?=\S+$)/, ''), hunts = M => M.st !== 'roam' && M.st !== 'weg';
-function seaPrey() { if (mpRust() || state !== 'play' || PU.ghost > 0 || realm !== 'earth' || HOUSE) return null; if (ped) return ped.swim && ped.deep && !ped.ride && !ped.air ? ped : null; return onSea(pc) && !pc.held ? pc : null; }
+function seaPrey() { if (mpRust() || state !== 'play' || PU.ghost > 0 || realm !== 'earth' || HOUSE) return null; if (ped) return ped.swim && ped.deep && !ped.ride && !ped.air ? ped : null; return pc && onSea(pc) && !pc.held ? pc : null; }
 // on land: only the hydra comes after you there
-function landPrey() { const m = me(); return !m || mpRust() || state !== 'play' || PU.ghost > 0 || realm !== 'earth' || HOUSE || m.air || m.fly || m.held || m.dead || m.z > 9000 || m.ry !== undefined || seaPrey() ? null : m; }
+function landPrey() { const m = me(); return !m || m.zm || mpRust() || state !== 'play' || PU.ghost > 0 || realm !== 'earth' || HOUSE || m.air || m.fly || m.held || m.dead || m.z > 9000 || m.ry !== undefined || seaPrey() ? null : m; }
 const hyPrey = () => seaPrey() || landPrey(), zeeOp = (x, z) => Math.max(WATER, gh(x, z)), hyY = p => p === ped || gh(p.x, p.z) > WATER - 1 ? p.y || 0 : preyY(p);
 function seaCover(p) {   // between the kelp, at a wreck or in a hiding place they cannot find you. Says where you are hidden
   const zp = p && p === pc && p.kind === 'sub' && p.depth > 2; if (!zp && (p !== ped || !(p.dep > 1.5)) || !SEAG.visible) return false; for (const s of UW.spec.values()) { const S = MO.SCHUIL[s.k], d = Math.hypot(s.x - p.x, s.z - p.z) - (zp ? 3 : 0); if (s.k === 'wrak' && d < 10) return 'bij het wrak'; if (S && d < S.r) return S.in; }
@@ -12505,7 +12521,7 @@ function monTrail(M) { M.tr.length = 0; for (let k = 0; k < 4; k++) M.tr.push([M
 // ---------- the Kolos: for boats and flying things its hunting ground is much bigger than its pit
 const KOL = { zone: 2.4 };
 const kolPlek = (x, z, f = 1) => KUIL.R > 0 && Math.hypot(x - KUIL.x, z - KUIL.z) < KUIL.R * KOL.zone * f && deepAt(x, z, -12);
-const vlieger = hoog => mpRust() || state !== 'play' || PU.ghost > 0 || realm !== 'earth' || HOUSE ? null : ped ? ped.fly && ped.air && ped.y < hoog ? ped : null : pc && !pc.held && !pc.fall && inAir(pc) && pc.y < hoog && pc.y > WATER + 4 ? pc : null;   // you, when you fly
+const vlieger = hoog => mpRust() || state !== 'play' || PU.ghost > 0 || realm !== 'earth' || HOUSE ? null : ped ? ped.fly && ped.air && ped.y < hoog ? ped : null : pc && !pc.zm && !pc.held && !pc.fall && inAir(pc) && pc.y < hoog && pc.y > WATER + 4 ? pc : null;   // you, when you fly
 const kolVlieg = () => vlieger(WATER + 78), kolJaagt = () => !!MON.m && MON.m.t === 'kolos';
 function kolPlan(q) {   // how high, how fast, and when its jaws are where you will be. Without q: just for show
   const hy = q ? (q.y || 0) - WATER : 0, up = hy > 6, top = !q ? 54 : up ? clamp(hy + 20, 42, 70) : 38, vy = Math.sqrt(86 * (56 + top)), s = 56 + (up ? hy - 17 : -20); return { up, vy, tc: (vy - Math.sqrt(Math.max(0, vy * vy - 86 * s))) / 43, v: up || !q ? 22 : 15 };
@@ -12673,7 +12689,7 @@ function monStep(dt) {
   if (!MON.m && p && MON.cool <= 0 && MON.at > 12 && gh(p.x, p.z) < -3.2 && !seaCover(p) && !DIEP.bezig() && !KRS.some(K => (K.st === 'hunt' || K.st === 'grab') && K.prey === p)) monWake(p);
   if (!MON.m && kp && MON.kz > 3.2 && MON.kc <= 0 && !DIEP.bezig() && !LUCHT.bezig() && !KRS.some(K => (K.st === 'hunt' || K.st === 'grab') && K.prey === kp)) { const M = SEAM.find(o => o.t === 'kolos'); if (!M.eig && !M.spook) { M.no = M.hit = M.lost = 0; NMW.kolos(M, kp); M.st = 'kom'; M.tm = 0.6; MON.m = M; MON.gez.kolos = (MON.gez.kolos || 0) + 1; } }
   MON.hl = (MON.hl ?? 100) - dt; if (!MON.m && !p && MON.hl <= 0 && MON.cool <= 0) { const l = landPrey(); if (!l || DIEP.bezig() || LUCHT.bezig() || !hydraAanLand(l)) MON.hl = 2.5; }
-  const m = me(); for (const M of SEAM) if (M.spook) spookZee(M, dt); else if (M === MON.m || M.st === 'weg' || M.st === 'rijs' || (m && Math.hypot(M.x - m.x, M.z - m.z) < (M.t === 'kolos' ? 480 : 420))) monAI(M, M !== MON.m ? null : M.t === 'kolos' ? p || kv : M.t === 'hydra' ? p || landPrey() : p, dt);
+  const m = me(); for (const M of SEAM) if (M.rij) continue; else if (M.spook) spookZee(M, dt); else if (M === MON.m || M.st === 'weg' || M.st === 'rijs' || (m && Math.hypot(M.x - m.x, M.z - m.z) < (M.t === 'kolos' ? 480 : 420))) monAI(M, M !== MON.m ? null : M.t === 'kolos' ? p || kv : M.t === 'hydra' ? p || landPrey() : p, dt);
 }
 function monShock(x, y, z) { if (mpOn()) spookSchok(x, y, z); const M = MON.m; if (!M || M.t === 'kolk' || M.st === 'lok') return;
   if (M.t === 'hydra') { if (M.st !== 'vecht' || Math.hypot(M.x - x, M.z - z) > 60) return; const L = [0, 1, 2].filter(k => M.kop[k]), k = pick(L); M.kop[k] = 0; if (k === 2) M.lad = null; if (!k) M.bij = null; if (k === 1) M.vuur = null; SND.sfx('brulgroot', { x, z }); if (L.length > 1) flash(`Raak! De ${['bijtkop', 'vuurkop', 'gifkop'][k]} is uitgeschakeld. Nog ${L.length - 1} ${L.length > 2 ? 'koppen' : 'kop'}`, 1900); else monWin(M, 'De hydra is verslagen!', 60); return; }
@@ -12691,7 +12707,7 @@ function schimAan(E) { const L = []; E.root.traverse(o => { if (o.isMesh && !o.u
 function monDraw(dt, t) {
   const m = me();
   for (const M of SEAM) {
-    const d = m && realm === 'earth' && !HOUSE && state !== 'loading' ? Math.hypot(M.x - m.x, M.z - m.z) : 1e9, see = d < (M.t === 'kolos' || M.t === 'hydra' || M.t === 'mega' ? 330 : 200) && M.st !== 'onder' && !(ND[M.t] && M.t !== 'kwal' && M.st === 'roam' && !M.jaagt) && (M.t === 'kolk' ? M.R > 0.5 : M.t === 'hydra' ? M.y > WATER - 20.5 * MO.HS : M.t === 'vis' || M.t === 'worm' ? UW.k > 0.05 : UW.k > 0.05 || M.y > WATER - (M.t === 'mega' ? 12 : 6) * M.gr || M.st === 'rijs' || M.st === 'sprong'); if (M.t === 'kolk' && waterU) waterU.uK.value.set(M.x, M.z, Math.max(0.01, (M.R || 0) * 0.93), see ? 1 : 0); if (M.m && M.m.root.visible !== see) M.m.root.visible = see; if (!see) continue; if (ND[M.t]) { const n = !M.m; ND[M.t](M, dt, t); if (n) { scene.add(M.m.root); if (M.t === 'krab') M.m.pose(M, gh, M.A, t, 1e-4); } continue; }
+    const d = m && realm === 'earth' && !HOUSE && state !== 'loading' ? Math.hypot(M.x - m.x, M.z - m.z) : 1e9, see = d < (M.t === 'kolos' || M.t === 'hydra' || M.t === 'mega' ? 330 : 200) && M.st !== 'onder' && !(ND[M.t] && M.t !== 'kwal' && M.st === 'roam' && !M.jaagt) && (M.t === 'kolk' ? M.R > 0.5 : M.t === 'hydra' ? M.y > WATER - 20.5 * MO.HS : M.rij ? true : M.t === 'vis' || M.t === 'worm' ? UW.k > 0.05 || !!M.rid : UW.k > 0.05 || M.y > WATER - (M.t === 'mega' ? 12 : 6) * M.gr || M.st === 'rijs' || M.st === 'sprong'); if (M.t === 'kolk' && waterU) waterU.uK.value.set(M.x, M.z, Math.max(0.01, (M.R || 0) * 0.93), see ? 1 : 0); if (M.m && M.m.root.visible !== see) M.m.root.visible = see; if (!see) continue; if (ND[M.t]) { const n = !M.m; ND[M.t](M, dt, t); if (n) { scene.add(M.m.root); if (M.t === 'krab' && M.A) M.m.pose(M, gh, M.A, t, 1e-4); } continue; }
     if (!M.m) { M.m = M.t === 'slang' ? ZEE.serpent(M.k) : M.t === 'mega' ? MO.megalodon() : M.k === 'koning' ? MO.koning() : M.t === 'kolos' ? MO.kolos() : M.t === 'ijs' ? MO.ijsdraak() : ZEE.leviathan(M.k); scene.add(M.m.root); M.P = Array.from({ length: M.m.n }, () => [0, 0, 0]); if (M.t === 'mega') schimAan(M.m); }
     if (M.m.schim) { const z = !FP.on && !(UW.k > 0.05) && M.y < WATER - 1; for (const q of M.m.schim) q.visible = z; SCHIM.opacity = 0.42 * clamp(1.15 - (WATER - M.y) / (13 * M.gr), 0.12, 1); }
     const E = M.m, P = M.P, n = E.n, g = M.gr, sp = E.len / (n - 1) * g, slang = M.t === 'slang', mega = M.t === 'mega'; let px = M.x, py = M.y, pz = M.z, c = 0, i = 1, ux = -M.D.x, uy = -M.D.y, uz = -M.D.z; P[0][0] = P[0][1] = P[0][2] = 0;
@@ -12757,7 +12773,7 @@ function solidList(p) {
   return L;
 }
 function solidStep(dt) {
-  SOLID.t -= dt; const p = me(); if (!p || p.dead || p.held || realm !== 'earth' || HOUSE || mpOn() && p.role === 'remote') return;
+  SOLID.t -= dt; const p = me(); if (!p || p.dead || p.held || p.zm || realm !== 'earth' || HOUSE || mpOn() && p.role === 'remote') return;
   if (p === ped ? !(p.swim && !p.ride && !p.air) : p.air || !(p.kind === 'boat' || p.kind === 'sub' || isWaterAt(p.x, p.z))) return;
   const L = solidList(p); if (!L.length) return;
   const sub = p !== ped && p.kind === 'sub' && p.depth > 1, onder = p === ped ? p.dep > 1.1 : sub;
@@ -12795,7 +12811,7 @@ function monHurt(p, f, hurt, kx, kz, tx) {   // a hit that is not a bite: f = pa
   if (p === ped) { hurtPed(hurt, true); p.vx += kx; p.vz += kz; p.grab = 0; if (hp <= 0) return true; } else { p.hp -= p.T.hp * f * ZON.pijn(); p.vx = (p.vx || 0) + kx * 0.5; p.vz = (p.vz || 0) + kz * 0.5; } if (tx) flash(tx, 1200); return true;
 }
 const M_hit = (x, y, z) => { shake = 1; hitFlash(); burst(x, Math.min(WATER, y + 1), z, 12, ['#ffffff', '#dff6ff'], 12, 0.8, 0.8, 'smoke'); };
-const monPush = M => { const q = M.tr[0]; if (!q || (q[0] - M.x) ** 2 + (q[1] - M.y) ** 2 + (q[2] - M.z) ** 2 > 0.5) { M.tr.unshift([M.x, M.y, M.z]); if (M.tr.length > 130) M.tr.length = 130; } };
+const monPush = M => { if (M.rid || M.rij) while (M.tr.length > 3 && (M.tr[0][0] - M.x) * M.D.x + (M.tr[0][1] - M.y) * M.D.y + (M.tr[0][2] - M.z) * M.D.z > 0) M.tr.shift(); const q = M.tr[0]; if (!q || (q[0] - M.x) ** 2 + (q[1] - M.y) ** 2 + (q[2] - M.z) ** 2 > 0.5) { M.tr.unshift([M.x, M.y, M.z]); if (M.tr.length > 130) M.tr.length = 130; } };
 const monPlons = (x, z, r, n) => { SND.sfx('plonsgroot', { x, z }); monFoam(null, x, z, r, n); fx.add({ kind: 'ring', x, y: WATER + 0.3, z, s0: r * 0.6, s1: r * 2.8, life: 1.1, c: '#ffffff', a: 0.6 }); };
 const copHit = (x, z, r, n) => { for (const c of cars) if (c !== pc && isVaart(c) && !c.dead && Math.hypot(c.x - x, c.z - z) < r) copDamage(c, n); for (const o of officers) if (!o.done && o.swim && Math.hypot(o.x - x, o.z - z) < r * 0.8) { o.done = true; burst(o.x, WATER + 0.4, o.z, 8, ['#ffffff', '#2b4fc9'], 8, 0.6, 0.7, 'smoke'); } };
 const isDown = p => !!p && ((p === ped && p.dep > 2.2) || (p !== ped && p.depth > 2));
@@ -13147,7 +13163,7 @@ function monKan(M, p) {
 // ---------- frozen by the ice dragon: a block of ice round you that breaks after a while
 const IJSB = { g: null, p: null, t: 0 };
 function vries(p) {
-  if (!monHurt(p, 0.09, 65, 0, 0, p === ped ? 'Bevroren! Even wachten tot het ijs breekt' : 'Bevroren! Je motor zit vast in het ijs')) return; if (p === ped && hp <= 0) return; SND.sfx('ijsblok'); IJSB.p = p; IJSB.t = p === ped ? 1.7 : 2.3; if (p === ped) { p.ijs = IJSB.t; p.vx = p.vz = 0; } else p.uit = IJSB.t;
+  if (!monHurt(p, 0.09, 65, 0, 0, p === ped ? 'Bevroren! Even wachten tot het ijs breekt' : 'Bevroren! Je motor zit vast in het ijs')) return; if (p === ped && hp <= 0) return; SND.sfx('ijsblok'); IJSB.p = p; IJSB.t = p === ped ? 1.7 : 2.3; if (p === ped) { p.ijs = IJSB.t; p.vx = p.vz = 0; } else { p.uit = IJSB.t; if (mpOn() && (p.air || p.fly)) MP.traag = Math.max(MP.traag || 0, IJSB.t); }
   if (!IJSB.g) { IJSB.g = new THREE.Group(); ART.inst(IJSB.g, 'ijsblok', MO.ijsBlok); scene.add(IJSB.g); } IJSB.g.visible = true; const s = p === ped ? 1 : Math.max(1.3, p.T.W * 0.55), l = p === ped ? 1 : p.T.L * 0.36; IJSB.g.scale.set(s, p === ped ? 1.1 : 1.25, l);
 }
 function ijsStep(dt) {
@@ -13435,6 +13451,9 @@ const DIEP = (() => {
       } else if (C.st === 'aanval') { atk = Math.min(1, C.tm * 5); tele = 0; aanval(C, dt); if (C.tm > C.duur && (C.guard || d.dub) && d.doe === 'stoot' && !C.dub && C.tgt) { C.dub = 1; C.st = 'mik'; C.tm = d.mik * 0.4; C.mik = null; } else if (C.tm > C.duur) { C.dub = 0; C.st = 'terug'; C.tm = 0; C.cd = d.cd * (1 + Math.random() * 0.6) + 0.4; } }
       else if (C.st === 'terug') { C.vx *= 0.96; C.vz *= 0.96; C.vy *= 0.9; schuif(C, dt); if (C.tm > 0.9) { C.st = 'jaag'; C.tm = 0; } }
     }
+    houding(C, tele, atk, dt);
+  }
+  function houding(C, tele, atk, dt) {
     C.tele += (tele - C.tele) * Math.min(1, dt * 7); C.atk += (atk - C.atk) * Math.min(1, dt * 10);
     const hs = Math.hypot(C.vx, C.vz), p = C.st === 'aanval' ? Math.atan2(C.vy, hs || 1) : C.d.key === 'zwaardvis' || C.d.key === 'spookrog' || C.d.key === 'murene' || C.d.key === 'walvis' || C.i > 14 ? Math.atan2(C.vy, hs + 6) : 0, pm = C.d.doe === 'boog' ? 1.1 : 0.6; C.pitch += (clamp(p, -pm, pm) - C.pitch) * Math.min(1, dt * 6);
     if (C.zw && C.st !== 'mik' && C.st !== 'aanval') C.zw *= Math.max(0, 1 - dt * 6);
@@ -13444,13 +13463,17 @@ const DIEP = (() => {
   }
   // ---- multiplayer: the ones that are after the other player follow what the other screen says
   const DV = ['x', 'y', 'z', 'a', 'pitch', 'tele', 'atk', 'rol', 'zw', 'vx', 'vy', 'vz', 'lv'];
-  function pak() { const R = []; for (const C of L) if (!C.spook && jaagt(C) && R.length < 2) { const m = C.st === 'mik' && C.mik; R.push({ i: C.i, s: C.st, t: af2(C.tm), v: DV.map(k => af2(C[k])), m: m ? [af1(m.x), af1(m.y), af1(m.z)] : null }); } return R.length ? R : null; }
+  function rijd(C, dt) {   // the police player sits on it
+    C.tm += dt; if (C.rk > 0) C.rk -= dt; const mt = C.d.mik * 0.62; if (C.st === 'mik') { if (C.d.doe === 'schok' && Math.random() < dt * 20) fx.glow(C.x + rn(12), C.y + rn(5), C.z + rn(12), 5, '#8ff4ff', 0.7); if (C.d.doe === 'bol' && Math.random() < dt * 30) bubble(C.x + rn(8), C.y + rn(7), C.z + rn(8), 0.12 + Math.random() * 0.25); }
+    if (C.st === 'aanval') aanval(C, dt); houding(C, C.st === 'mik' ? Math.min(1, C.tm / mt * 1.3) : C.st === 'hap' ? 1 : 0, C.st === 'aanval' ? Math.min(1, C.tm * 5) : C.st === 'hap' ? 0.7 : 0, dt);
+  }
+  function pak() { const R = []; for (const C of [...L.filter(C => C.rij), ...L]) if (R.some(q => q.i === C.i)) continue; else if (C.rij || (!C.spook && jaagt(C) && R.length < 2)) { const m = C.st === 'mik' && C.mik; R.push({ i: C.i, s: C.st, t: af2(C.tm), v: DV.map(k => af2(C[k])), m: m ? [af1(m.x), af1(m.y), af1(m.z)] : null, r: C.rij ? 1 : 0 }); } return R.length ? R : null; }
   function neem(o) {
     const nu = new Set(); for (const q of Array.isArray(o) ? o.slice(0, 3) : []) {
-      const C = q && L[q.i]; if (!C || typeof q.s !== 'string' || !isGetal(q.v) || q.v.length !== DV.length) continue; if (!C.spook) { if (jaagt(C) && MP.role === 'boef') continue; C.spook = { a: 0 }; C.tgt = null; spookZeg({ n: C.d.n, x: q.v[0], z: q.v[2] }, 'jaagt op'); }
+      const C = q && L[q.i]; if (!C || typeof q.s !== 'string' || !isGetal(q.v) || q.v.length !== DV.length) continue; if (C.rij) continue; if (!C.spook) { if (!q.r && jaagt(C) && MP.role === 'boef') continue; C.spook = { a: 0 }; C.tgt = null; if (!q.r) spookZeg({ n: C.d.n, x: q.v[0], z: q.v[2] }, 'jaagt op'); } C.rid = q.r ? 1 : 0;
       nu.add(C); const T = C.spook; T.a = 0; T.v = q.v; T.m = isGetal(q.m) && q.m.length === 3 ? q.m : null; if (Math.hypot(q.v[0] - C.x, q.v[2] - C.z) > 50) { C.x = q.v[0]; C.y = q.v[1]; C.z = q.v[2]; } if (q.s !== C.st) { C.st = q.s; if (q.s === 'mik') SND.sfx('brul', { x: C.x, z: C.z }); } C.tm = num(q.t); C.lv = num(q.v[12], C.lv);
     }
-    for (const C of L) if (C.spook && !nu.has(C)) Object.assign(C, { spook: null, st: 'rust', tm: 0, cd: 4, goal: null, tgt: null, mik: null, boog: null, lost: 0 });
+    for (const C of L) if (C.spook && !nu.has(C)) Object.assign(C, { spook: null, rid: 0, st: 'rust', tm: 0, cd: 4, goal: null, tgt: null, mik: null, boog: null, lost: 0 });
   }
   function volg(C, dt) {
     const T = C.spook, V = T.v, slag = C.st === 'aanval' && C.mik && C.d.doe !== 'zwerm', k = Math.min(1, dt * (slag ? 6 : 11)); T.a += dt; C.tm += dt; const e = Math.min(T.a, 0.35); if (C.rk > 0) C.rk -= dt; if (slag && C.tm < (C.duur || 1)) aanval(C, dt);
@@ -13462,8 +13485,8 @@ const DIEP = (() => {
     const C = L[a[0]]; if (!C || !C.spook) return; C.mik = { x: a[1], y: a[2], z: a[3] }; if (!a[4]) { C.tm = Math.min(C.tm, 0.1); begin(C); return; } C.a = Math.atan2(a[1] - C.x, a[3] - C.z);
     if (C.d.doe === 'vuist') { SND.sfx('botsing', { x: C.x, z: C.z, k: 1.3 }); stomp(C); } else if (C.d.doe === 'drietand') { schiet('drietand', C.x + Math.sin(C.a) * C.d.r * 0.9, C.y + 3, C.z + Math.cos(C.a) * C.d.r * 0.9, a[1], a[2], a[3], 60, { f: 0.24, n: 135, r: 1.5, tx: 'Geraakt door de drietand!' }); SND.sfx('gif', { x: C.x, z: C.z }); }
   }
-  function help(C) { if (C.rk > 0) return; C.rk = 0.6; mpEv('raakd', C.i); SND.sfx('brulgroot', { x: C.x, z: C.z }); flash('Raak! Je helpt ' + mpDer(), 1400); }
-  function geraakt(i) { const C = L[i]; if (!C || C.spook) return; if (C.guard) wond(C, C.x + rn(4), C.z + rn(4), 1); else if (C.st !== 'schrik') { C.st = 'schrik'; C.tm = 0; C.sx = C.x + rn(4); C.sz = C.z + rn(4); C.tgt = null; } }
+  function help(C) { if (C.rk > 0) return; C.rk = 0.6; mpEv('raakd', C.i); SND.sfx('brulgroot', { x: C.x, z: C.z }); flash(C.rid ? 'Raak!' : 'Raak! Je helpt ' + mpDer(), 1400); }
+  function geraakt(i) { const C = L[i]; if (!C || C.spook) return; if (C.rij) { ZR.au(); return; } if (C.guard) wond(C, C.x + rn(4), C.z + rn(4), 1); else if (C.st !== 'schrik') { C.st = 'schrik'; C.tm = 0; C.sx = C.x + rn(4); C.sz = C.z + rn(4); C.tgt = null; } }
   function torp(a) { if (SCH.length < 20) schiet('torpedo', a[0], a[1], a[2], a[3], a[4], a[5], clamp(a[6], 20, 120), { nep: 1 }); SND.sfx('gif', { x: a[0], z: a[2] }); }
   const mee = () => { const r = mpOn() && mpTarget(), v = r && MP.remote; return r && (v ? isVaart(v) || v.kind === 'boat' || v.kind === 'sub' || r.y < WATER : r.swim) ? [{ c: v || undefined, o: v ? undefined : r, x: r.x, y: v ? (v.kind === 'sub' || r.y < WATER - 2 ? r.y : WATER - 0.9) : r.y + 1.2, z: r.z, r: v ? 3 : 1.4 }] : []; };   // the other player, for your torpedoes
   // ---- the treasure
@@ -13494,7 +13517,7 @@ const DIEP = (() => {
     if (tijd.inkt > 0) tijd.inkt -= dt; inktVlek(state === 'play' && ped ? tijd.inkt : 0);
     if (HOUSE || state === 'loading') return;
     const m = me(); if (!m) return;
-    for (const C of L) if (C.spook) volg(C, dt); else if (Math.hypot(C.x - m.x, C.z - m.z) < 400 || C.st !== 'rust') denk(C, dt);
+    for (const C of L) if (C.rij) continue; else if (C.spook) volg(C, dt); else if (Math.hypot(C.x - m.x, C.z - m.z) < 400 || C.st !== 'rust') denk(C, dt);
     if (bezig()) MON.cool = Math.max(MON.cool, 6);
     schoten(dt); if (state === 'play') schat(m, dt);
   }
@@ -13522,9 +13545,9 @@ const DIEP = (() => {
   function wond(C, x, z, n) {
     if (C.rk > 0) return; C.rk = 0.5; C.lv = Math.max(0, C.lv - n); C.st = 'schrik'; C.tm = 0; C.sx = x; C.sz = z; C.dub = 0; C.sd = C.lv > 0 ? 0.8 : 14; SND.sfx('brulgroot', { x: C.x, z: C.z }); const m = me(); if (m && Math.hypot(m.x - C.x, m.z - C.z) < 170) flash(C.lv > 0 ? `Raak! ${C.d.n} wordt boos ${hart(C)}` : `${C.d.n} is verslagen! Pak snel het schatstuk`, C.lv > 0 ? 1400 : 3000); C.tgt = null;
   }
-  function golf(m, R) { for (const C of L) { if (Math.hypot(C.x - m.x, C.y - (m.y || 0), C.z - m.z) > R + C.d.r) continue; if (C.spook) { help(C); continue; } if (C.guard) wond(C, m.x, m.z, 2); else { C.st = 'schrik'; C.tm = 0; C.sx = m.x; C.sz = m.z; C.tgt = null; } } for (const s of SCH) if (!s.eigen && Math.hypot(s.x - m.x, s.z - m.z) < R) s.t = 9; }
-  function shock(x, y, z) { for (const C of L) if (C.st !== 'schrik' && Math.hypot(C.x - x, C.y - y, C.z - z) < C.d.r + 11) { if (C.spook) { help(C); continue; } if (C.guard) { wond(C, x, z, 1); continue; } if (jaagt(C)) flash(`Raak! ${C.d.n} schrikt terug`, 1500); C.st = 'schrik'; C.tm = 0; C.sx = x; C.sz = z; C.tgt = null; SND.sfx('brulgroot', { x, z }); } }
-  const solid = p => L.filter(C => C.m && C.m.root.visible && C.d.key !== 'piranhas' && C.st !== 'aanval' && Math.hypot(C.x - p.x, C.z - p.z) < 60).map(C => ({ o: C.m.root, x: C.x, z: C.z }));
+  function golf(m, R) { for (const C of L) { if (C.rij || Math.hypot(C.x - m.x, C.y - (m.y || 0), C.z - m.z) > R + C.d.r) continue; if (C.spook) { help(C); continue; } if (C.guard) wond(C, m.x, m.z, 2); else { C.st = 'schrik'; C.tm = 0; C.sx = m.x; C.sz = m.z; C.tgt = null; } } for (const s of SCH) if (!s.eigen && Math.hypot(s.x - m.x, s.z - m.z) < R) s.t = 9; }
+  function shock(x, y, z) { for (const C of L) if (!C.rij && C.st !== 'schrik' && Math.hypot(C.x - x, C.y - y, C.z - z) < C.d.r + 11) { if (C.spook) { help(C); continue; } if (C.guard) { wond(C, x, z, 1); continue; } if (jaagt(C)) flash(`Raak! ${C.d.n} schrikt terug`, 1500); C.st = 'schrik'; C.tm = 0; C.sx = x; C.sz = z; C.tgt = null; SND.sfx('brulgroot', { x, z }); } }
+  const solid = p => L.filter(C => C.m && !C.rij && C.m.root.visible && C.d.key !== 'piranhas' && C.st !== 'aanval' && Math.hypot(C.x - p.x, C.z - p.z) < 60).map(C => ({ o: C.m.root, x: C.x, z: C.z }));
   function text() {
     const m = me(); if (!m) return ''; const C = L.find(jaagt); if (!C) return '';
     if (C.st === 'mik' && C.tm > C.d.mik * 0.6) return WEGR[C.d.doe] || 'Nu opzij!';
@@ -13567,7 +13590,7 @@ const DIEP = (() => {
     const o = s.b; if (o && !o.dead && !o.done) { const ty = o.d || o.t ? o.y : o.kind === 'sub' && o.depth > 1 ? o.y : o.T ? WATER - 1.1 : o.y + 1.2, dx = o.x - s.x, dy = ty - s.y, dz = o.z - s.z, l = Math.hypot(dx, dy, dz) || 1, k = Math.min(1, dt * 4 * s.v / 46); s.vx += (dx / l * s.v - s.vx) * k; s.vy += (dy / l * s.v - s.vy) * k; s.vz += (dz / l * s.v - s.vz) * k; }
     const M = MON.m; return [...politie(), ...mee()].some(u => Math.hypot(u.x - s.x, (u.y - s.y) * 0.8, u.z - s.z) < u.r + 1.6) || L.some(C => Math.hypot(C.x - s.x, C.y - s.y, C.z - s.z) < C.d.r + 1.5) || !!(M && M.st !== 'onder' && M.t !== 'kolk' && (Math.hypot(M.x - s.x, M.y - s.y, M.z - s.z) < 7 || (M.tr && M.tr.some((q, k) => k % 5 === 0 && Math.hypot(q[0] - s.x, q[1] - s.y, q[2] - s.z) < 5))));
   }
-  return { reset, step, draw, shock, solid, bezig, text, hint, kaartKlein, kaartGroot, hud, torpedo, vuur, golf, bewaar, pak, neem, beginA, geraakt, torp, S, L, SCH };
+  return { reset, step, draw, shock, solid, bezig, text, hint, kaartKlein, kaartGroot, hud, torpedo, vuur, golf, bewaar, pak, neem, beginA, geraakt, torp, begin, rijd, S, L, SCH };
 })();
 
 // ================= monsters of the sky: they come for whatever flies. Not on the map =================
@@ -13632,7 +13655,7 @@ const LUCHT = (() => {
   }
   function vuren(dt) {
     for (let i = VB.length - 1; i >= 0; i--) {
-      const s = VB[i], p = prooi(); s.t += dt; s.x += s.vx * dt; s.y += s.vy * dt; s.z += s.vz * dt; s.g.position.set(s.x, s.y, s.z); fx.glow(s.x, s.y, s.z, 5.5, '#d05be0', 0.8); if (Math.random() < dt * 70) fx.add({ kind: 'fire', x: s.x + rn(1), y: s.y + rn(1), z: s.z + rn(1), vx: s.vx * 0.3 + rn(4), vy: s.vy * 0.3 + rn(4), vz: s.vz * 0.3 + rn(4), s0: 2.1, s1: 0.6, life: 0.5, c: Math.random() < 0.5 ? '#c04bff' : '#f0a0ff' });
+      const s = VB[i], p = prooi() || (s.rid ? ZR.mij() : null); s.t += dt; s.x += s.vx * dt; s.y += s.vy * dt; s.z += s.vz * dt; s.g.position.set(s.x, s.y, s.z); fx.glow(s.x, s.y, s.z, 5.5, '#d05be0', 0.8); if (Math.random() < dt * 70) fx.add({ kind: 'fire', x: s.x + rn(1), y: s.y + rn(1), z: s.z + rn(1), vx: s.vx * 0.3 + rn(4), vy: s.vy * 0.3 + rn(4), vz: s.vz * 0.3 + rn(4), s0: 2.1, s1: 0.6, life: 0.5, c: Math.random() < 0.5 ? '#c04bff' : '#f0a0ff' });
       let boem = s.t > 1.9 || s.y < topY(s.x, s.z); if (!boem && p && Math.hypot(p.x - s.x, py(p) - s.y, p.z - s.z) < 1.8 + dik(p)) { boem = true; beet(s.M, p, 0.07, 45, s.vx * 0.15, s.vz * 0.15, 'Paars vuur! Blijf bochten maken'); }
       for (const c of cars) if (!boem && wegPol(c) && Math.hypot(c.x - s.x, c.y + 1.2 - s.y, c.z - s.z) < 4.5) { boem = true; c.oops = true; damageV(c, 130); }
       if (boem) { burst(s.x, s.y, s.z, 14, ['#c04bff', '#f0a0ff', '#5a1a7a'], 13, 1.6, 0.6, 'fire'); fx.glow(s.x, s.y, s.z, 13, '#d05be0', 0.8); scene.remove(s.g); VB.splice(i, 1); }
@@ -13700,7 +13723,7 @@ const LUCHT = (() => {
   function stort(M, dt) { M.vy -= 32 * dt; M.x += M.vx * dt; M.y += M.vy * dt; M.z += M.vz * dt; M.a += dt * 3; M.rol += dt * 4; if (Math.random() < dt * 40) burst(M.x + rn(5), M.y + rn(3), M.z + rn(5), 2, ['#ffffff', '#d9d9d9'], 4, 1.2, 0.9, 'smoke'); const g = topY(M.x, M.z); if (M.y < g + 1) { burst(M.x, g + 1.5, M.z, 30, ['#ffffff', '#ffe9b0', '#ffd23f'], 16, 1.6, 1.2, 'smoke'); if (isWaterAt(M.x, M.z)) monPlons(M.x, M.z, 8, 40); SND.sfx('poef', { x: M.x, z: M.z }); op(M); } }
   // ---- hitting back
   function wond(M, x, y, z, n = 1) {
-    if (!M || M.st === 'weg' || M.st === 'stort' || M.dead) return false; if (M.k === 'kwal') { let k = 0; for (const q of M.W) if (!q.dead && Math.hypot(q.x - x, q.y - y, q.z - z) < 10) { q.dead = true; k++; burst(q.x, q.y, q.z, 16, ['#8fe8ff', '#ffe45a', '#ffffff'], 12, 1, 0.8, 'smoke'); } if (k) SND.sfx('poef', { x, z }); return k > 0; }
+    if (!M || M.rij || M.st === 'weg' || M.st === 'stort' || M.dead) return false; if (M.k === 'kwal') { let k = 0; for (const q of M.W) if (!q.dead && Math.hypot(q.x - x, q.y - y, q.z - z) < 10) { q.dead = true; k++; burst(q.x, q.y, q.z, 16, ['#8fe8ff', '#ffe45a', '#ffffff'], 12, 1, 0.8, 'smoke'); } if (k) SND.sfx('poef', { x, z }); return k > 0; }
     M.lv -= n; SND.sfx('brulgroot', { x: M.x, z: M.z }); burst(M.x, M.y, M.z, 16, ['#ffffff', '#ffe9b0'], 13, 0.8, 0.8, 'smoke'); M.n = Math.max(3, Math.round(15 * M.lv / M.d.lv)); if (M.vic) { const v = M.vic, mij = v === me(); los(M); if (mij) flash('Raak! Hij laat je los', 1500); }
     if (M.lv <= 0) { getCoins(40); flash(`${M.d.n} ${M.k === 'zwerm' ? 'is' : 'is'} verslagen! +40 munten`, 2400); if (M.k === 'zwerm') { weg(M, ''); return true; } M.st = 'stort'; M.tm = 0; M.jaag = false; M.vy = 6; U.cool = 30 + Math.random() * 20; } else { flash(`Raak! Nog ${M.lv} keer`, 1300); if (M.jaag && M.k !== 'zwerm') { M.st = 'uit'; M.tm = -0.6; M.mk = null; M.zei = 0; } } return true;
   }
@@ -13713,32 +13736,36 @@ const LUCHT = (() => {
   }
   // ---- multiplayer: the one that is after the other player (U.S) follows what the other screen says
   const AV = ['x', 'y', 'z', 'a', 'pit', 'rol', 'vx', 'vy', 'vz', 'jaw', 'grijp', 'duik', 'R'];
+  function berijd(M) {   // the police player gets on its back. The one of the thief comes along to this screen
+    if (M.vic) los(M); if (M === U.S) { const Q = M; if (U.M) op(U.M); M = maak(Q.k, Q.x, Q.y, Q.z, Q.a); AV.forEach(k => { M[k] = num(Q[k]); }); M.tr = Q.tr.slice(); M.W = Q.W.map((q, i) => ({ x: q.x, y: q.y, z: q.z, s: q.s, dead: q.dead, uit: 0, dx: 0, dz: 0, p: i * 1.7 })); U.S = null; }
+    if (M.k === 'kwal') { M.W = M.W.filter(q => !q.dead); while (M.W.length < 5) M.W.push({ x: M.x + rn(8), y: M.y, z: M.z + rn(8), s: 0.1, dead: false, uit: 0, dx: 0, dz: 0, p: M.W.length * 1.7 }); M.x = M.W[0].x; M.y = M.W[0].y; M.z = M.W[0].z; } M.jaag = false; M.mk = M.kijkt = M.buit = null; M.grijp = M.duik = 0; M.st = 'rijdt'; M.tm = 0; return M;
+  }
   function pak() {
-    const M = U.M; if (!M || M.dead) return null; const o = { k: M.k, s: M.st, t: af2(M.tm), v: AV.map(k => af2(M[k])), n: M.n }; if (M.k === 'kwal') o.w = M.W.map(q => q.dead ? [0, 0, 0, 0] : [af1(q.x), af1(q.y), af1(q.z), af2(q.s)]); if (M.k === 'donder' && M.st === 'mik' && M.mk) o.m = [af1(M.mk.x), af1(M.mk.y), af1(M.mk.z), af2(M.mk.t)]; return o;
+    const M = U.M; if (!M || M.dead) return null; const o = { k: M.k, s: M.st, t: af2(M.tm), v: AV.map(k => af2(M[k])), n: M.n, r: M.rij ? 1 : 0 }; if (M.k === 'kwal') o.w = M.W.map(q => q.dead ? [0, 0, 0, 0] : [af1(q.x), af1(q.y), af1(q.z), af2(q.s)]); if (M.k === 'donder' && M.st === 'mik' && M.mk) o.m = [af1(M.mk.x), af1(M.mk.y), af1(M.mk.z), af2(M.mk.t)]; return o;
   }
   function neem(o) {
-    const d = o && SRT.find(d => d.k === o.k); if (!d || typeof o.s !== 'string' || !isGetal(o.v) || o.v.length !== AV.length) { U.S = null; return; }
+    const d = o && SRT.find(d => d.k === o.k); if (!d || typeof o.s !== 'string' || !isGetal(o.v) || o.v.length !== AV.length) { U.S = null; return; } if (U.M && U.M.k === o.k) { if (U.M.rij) { U.S = null; return; } if (o.r && Math.hypot(U.M.x - o.v[0], U.M.z - o.v[2]) < 260) op(U.M); }
     let M = U.S; if (!M || M.k !== o.k || Math.hypot(o.v[0] - M.x, o.v[2] - M.z) > 160) { M = U.S = { d, k: o.k, n: 15, tr: [], W: [], kg: 0, hit: 0, heet: 0, T: { a: 0, v: o.v, w: null, m: null, r: 0 }, st: '' }; AV.forEach((k, i) => { M[k] = o.v[i]; }); if (o.k === 'slang') spoor(M); }
-    const T = M.T; T.a = 0; T.v = o.v; T.w = Array.isArray(o.w) && o.w.length < 12 && o.w.every(q => isGetal(q) && q.length === 4) ? o.w : null; T.m = isGetal(o.m) && o.m.length === 4 ? o.m : null; M.tm = num(o.t); M.n = num(o.n, 15);
-    if (o.s !== M.st) { M.st = o.s; const S = { mik: M.k === 'donder' ? 'donderver' : 'brul', val: 'vleugel', hap: 'brulgroot', draag: 'hap', stort: 'brulgroot', cirkel: 'brulgroot' }[o.s]; if (S && M.k !== 'zwerm') SND.sfx(S, { x: M.x, z: M.z }); if (['cirkel', 'bijt', 'veld'].includes(o.s)) spookZeg({ n: d.n, x: M.x, z: M.z }, M.k === 'kwal' ? 'drijven rond' : 'jaagt op'); }
+    M.rid = o.r ? 1 : 0; const T = M.T; T.a = 0; T.v = o.v; T.w = Array.isArray(o.w) && o.w.length < 12 && o.w.every(q => isGetal(q) && q.length === 4) ? o.w : null; T.m = isGetal(o.m) && o.m.length === 4 ? o.m : null; M.tm = num(o.t); M.n = num(o.n, 15);
+    if (o.s !== M.st) { M.st = o.s; const S = { mik: M.k === 'donder' ? 'donderver' : 'brul', val: 'vleugel', hap: 'brulgroot', draag: 'hap', stort: 'brulgroot', cirkel: 'brulgroot' }[o.s]; if (S && M.k !== 'zwerm') SND.sfx(S, { x: M.x, z: M.z }); if (!o.r && ['cirkel', 'bijt', 'veld'].includes(o.s)) spookZeg({ n: d.n, x: M.x, z: M.z }, M.k === 'kwal' ? 'drijven rond' : 'jaagt op'); }
   }
   function volg(dt) {
     const M = U.S; if (!M) return; const T = M.T, k = Math.min(1, dt * 11), V = T.v; T.a += dt; T.r -= dt; M.tm += dt; M.heet -= dt; const e = Math.min(T.a, 0.35);
-    AV.forEach((n, i) => { if (i < 3) M[n] += (V[i] + V[i + 6] * e - M[n]) * k; else if (n === 'a') M.a += angDiff(M.a, V[i]) * k; else M[n] += (V[i] - M[n]) * k; }); M.kijkt = M.st === 'mik' ? mpTarget() : null;
+    AV.forEach((n, i) => { if (i < 3) M[n] += (V[i] + V[i + 6] * e - M[n]) * k; else if (n === 'a') M.a += angDiff(M.a, V[i]) * k; else M[n] += (V[i] - M[n]) * k; }); M.kijkt = M.st === 'mik' ? M.rid ? me() : mpTarget() : null;
     if (M.k === 'slang') { const q = M.tr[0]; if (!q || (q[0] - M.x) ** 2 + (q[1] - M.y) ** 2 + (q[2] - M.z) ** 2 > 1) { M.tr.unshift([M.x, M.y, M.z]); if (M.tr.length > 110) M.tr.length = 110; } }
     if (T.w) T.w.forEach((w, i) => { const q = M.W[i] || (M.W[i] = { x: w[0], y: w[1], z: w[2], s: w[3], uit: 0, dead: false }); if (!w[3] && !w[0] && !q.dead) { q.dead = true; burst(q.x, q.y, q.z, 16, ['#8fe8ff', '#ffe45a', '#ffffff'], 12, 1, 0.8, 'smoke'); } if (q.dead) return; q.uit -= dt; q.x += (w[0] - q.x) * k; q.y += (w[1] - q.y) * k; q.z += (w[2] - q.z) * k; q.s += (w[3] - q.s) * k; if (Math.random() < dt * 1.5) { const a = Math.random() * 6.28; bliksem(q, q.x + Math.sin(a) * 6, q.y - 3 + rn(4), q.z + Math.cos(a) * 6, 0.5); } });
     if (M.st === 'stort' && Math.random() < dt * 40) burst(M.x + rn(5), M.y + rn(3), M.z + rn(5), 2, ['#ffffff', '#d9d9d9'], 4, 1.2, 0.9, 'smoke');
     if (T.m) { const u = T.m[3] + T.a; fx.glow(T.m[0], T.m[1], T.m[2], 13, '#ffe23f', 0.12 + 0.3 * u); if (T.r <= 0) { T.r = 0.2; ring(T.m[0], T.m[1], T.m[2], 8.5, u > 0.6 ? '#ffffff' : '#ffe23f', 0.3); } }
     if (M.k === 'wyvern' && M.st === 'mik') fx.glow(M.x + Math.sin(M.a) * 11, M.y + 1, M.z + Math.cos(M.a) * 11, 6, '#d05be0', 0.6);
     // too close to it: then it gets you as well
-    const p = state === 'play' && prooi(); if (!p) return; if (M.k === 'kwal') { for (const q of M.W) if (!q.dead && q.uit <= 0 && Math.hypot(q.x - p.x, q.z - p.z) < 3.4 + preyR(p) && Math.abs(q.y - py(p)) < 7) { q.uit = 2.5; SND.sfx('zap', { x: q.x, z: q.z }); raak(p, 0.055, 36, (p.x - q.x) * 3, (p.z - q.z) * 3, 'Een schok! Stuur om de kwallen heen'); } return; }
+    const p = state === 'play' && prooi(); if (!p || (M.rid && M.k !== 'kwal')) return; if (M.k === 'kwal') { for (const q of M.W) if (!q.dead && q.uit <= 0 && Math.hypot(q.x - p.x, q.z - p.z) < 3.4 + preyR(p) && Math.abs(q.y - py(p)) < 7) { q.uit = 2.5; SND.sfx('zap', { x: q.x, z: q.z }); raak(p, 0.055, 36, (p.x - q.x) * 3, (p.z - q.z) * 3, 'Een schok! Stuur om de kwallen heen'); } return; }
     if (M.heet > 0) return; const d3 = Math.hypot(p.x - M.x, (py(p) - M.y) * 0.8, p.z - M.z), h = M.k === 'zwerm' ? d3 < 6.5 + preyR(p) : M.st === 'val' || M.st === 'hap' ? d3 < 4.2 + dik(p) : false; if (!h) return;
     SND.sfx('hap', { x: p.x, z: p.z }); if (M.k === 'zwerm') { M.heet = 0.75; raak(p, 0.018, 14, rn(5), rn(5), 'Ze bijten! Vlieg weg'); } else { M.heet = 2.5; raak(p, M.k === 'rok' ? 0.06 : 0.13, 90, M.vx * 0.25, M.vz * 0.25, M.k === 'rok' ? 'Geraakt door zijn klauwen!' : 'Gebeten! Stuur opzij als hij toehapt'); }
   }
-  function help(M, x, y, z) { if (M.rk > t) return; M.rk = t + 0.4; mpEv('raakl', x, y, z); burst(x, y, z, 14, ['#ffffff', '#ffe9b0'], 12, 0.8, 0.8, 'smoke'); SND.sfx('brulgroot', { x, z }); flash('Raak! Je helpt ' + mpDer(), 1400); }
-  function geraakt(a) { const M = U.M; if (!M) return; if (M.k !== 'kwal') wond(M, M.x, M.y, M.z); else { let b = null, bd = 1e9; for (const q of M.W) if (!q.dead) { const d = Math.hypot(q.x - a[0], q.y - a[1], q.z - a[2]); if (d < bd) { bd = d; b = q; } } if (b) wond(M, b.x, b.y, b.z); } }
-  function bal(a) { if (VB.length > 12) return; const g = new THREE.Mesh(SPH, VBM); g.scale.setScalar(1.5); g.position.set(a[0], a[1], a[2]); scene.add(g); VB.push({ g, M: { hit: 0 }, x: a[0], y: a[1], z: a[2], vx: a[3], vy: a[4], vz: a[5], t: 0 }); SND.sfx('vuurbal', { x: a[0], z: a[2] }); }
-  function flitsA(a) { flits(U.S || { x: a[0], y: a[1] + 25, z: a[2] }, a[0], a[1], a[2]); const p = prooi(); if (p && Math.hypot(p.x - a[0], p.z - a[2]) < 7.6 + preyR(p) * 0.5 && Math.abs(py(p) - a[1]) < 14) raak(p, 0.08, 55, 0, 0, 'Door de bliksem geraakt! Blijf uit de ringen'); }
+  function help(M, x, y, z) { if (M.rk > t) return; M.rk = t + 0.4; mpEv('raakl', x, y, z); burst(x, y, z, 14, ['#ffffff', '#ffe9b0'], 12, 0.8, 0.8, 'smoke'); SND.sfx('brulgroot', { x, z }); flash(M.rid ? 'Raak!' : 'Raak! Je helpt ' + mpDer(), 1400); }
+  function geraakt(a) { const M = U.M; if (!M) return; if (M.rij) { ZR.au(); return; } if (M.k !== 'kwal') wond(M, M.x, M.y, M.z); else { let b = null, bd = 1e9; for (const q of M.W) if (!q.dead) { const d = Math.hypot(q.x - a[0], q.y - a[1], q.z - a[2]); if (d < bd) { bd = d; b = q; } } if (b) wond(M, b.x, b.y, b.z); } }
+  function bal(a) { if (VB.length > 12) return; const g = new THREE.Mesh(SPH, VBM); g.scale.setScalar(1.5); g.position.set(a[0], a[1], a[2]); scene.add(g); VB.push({ g, M: { hit: 0 }, rid: !!(U.S && U.S.rid), x: a[0], y: a[1], z: a[2], vx: a[3], vy: a[4], vz: a[5], t: 0 }); SND.sfx('vuurbal', { x: a[0], z: a[2] }); }
+  function flitsA(a) { flits(U.S || { x: a[0], y: a[1] + 25, z: a[2] }, a[0], a[1], a[2]); const p = prooi() || (U.S && U.S.rid ? ZR.mij() : null); if (p && Math.hypot(p.x - a[0], p.z - a[2]) < 7.6 + preyR(p) * 0.5 && Math.abs(py(p) - a[1]) < 14) raak(p, 0.08, 55, 0, 0, 'Door de bliksem geraakt! Blijf uit de ringen'); }
   function reset() { U.S = null; if (U.M) op(U.M); for (const s of VB) scene.remove(s.g); VB.length = 0; Object.assign(U, { M: null, cool: 9, at: 0, amb: 18 + Math.random() * 14 }); }
   function step(dt) {
     vuren(dt); volg(dt); const m = me(); if (HOUSE || !m || state !== 'play') return;
@@ -13747,8 +13774,8 @@ const LUCHT = (() => {
       if (p) { U.amb = Math.max(U.amb, 12); if (U.cool <= 0 && U.at > 9 && !kolJaagt() && !KRS.some(K => (K.st === 'hunt' || K.st === 'grab') && K.prey === p) && !(pc && pc.landing)) begin(p); }
       else if (!isDown(m) && !hidden() && (U.amb -= dt) <= 0) { U.amb = 34 + Math.random() * 40; voorbij(m); } return;
     }
-    M.tm += dt; if (M.dead) return; M.jaw += (M.jw - M.jaw) * Math.min(1, dt * 9);
-    if (M.st === 'weg') verdwijn(M, m, dt); else if (M.st === 'stort') stort(M, dt); else if (M.st === 'draag') draag(M, dt); else if (!M.jaag) { if (M.st === 'uit') { M.st = 'over'; M.tm = 6; M.grijp = 0; } over(M, m, dt); }
+    if (!M.rij) M.tm += dt; if (M.dead) return; M.jaw += (M.jw - M.jaw) * Math.min(1, dt * 9);
+    if (M.rij) M.jaag = false; else if (M.st === 'weg') verdwijn(M, m, dt); else if (M.st === 'stort') stort(M, dt); else if (M.st === 'draag') draag(M, dt); else if (!M.jaag) { if (M.st === 'uit') { M.st = 'over'; M.tm = 6; M.grijp = 0; } over(M, m, dt); }
     else {
       M.lost = p ? 0 : M.lost + dt; if (M.lost > 1.1) weg(M, inAir(m) || m.fly ? '' : `Veilig geland! ${M.d.n} ${M.k === 'kwal' ? 'drijven' : 'vliegt'} weg`);
       else if (p && M.k !== 'kwal' && Math.hypot(M.x - p.x, M.z - p.z) > 235) weg(M, `Je bent ${kort(M)} te snel af!`);
@@ -13779,7 +13806,312 @@ const LUCHT = (() => {
     if (!aan || M.k === 'kwal') return; const E = model(M.k, MOD); if (M.k === 'slang') { lijf(M, E, t); E.pose({ jaw: M.jaw }, t); return; }
     E.root.position.set(M.x, M.y, M.z); if (M.k === 'zwerm') { E.root.rotation.set(0, 0, 0); E.pose({ R: M.R || 9, n: M.n }, t); return; } E.root.rotation.set(-M.pit, M.a, M.rol); E.pose({ jaw: M.jaw, grijp: M.grijp, duik: M.duik, tele: M.k === 'wyvern' && M.st === 'mik' ? 1 : 0, kl: clamp(M.vy / 14, 0, 1), zweef: M.st === 'over' && Math.sin(t * 0.5) > 0.2 }, t); if (M.k === 'donder' && Math.random() < dt * 5) { const s = Math.random() < 0.5 ? 1 : -1; bliksem({ x: M.x, y: M.y + 1, z: M.z }, M.x + Math.cos(M.a) * s * 13, M.y + rn(5), M.z - Math.sin(M.a) * s * 13, 0.4); }
   }
-  return { reset, step, draw, text, bezig, shock, golf, kogel, doel, raak, begin, voorbij, pak, neem, bal, flitsA, geraakt, U, VB, SRT };
+  return { reset, step, draw, text, bezig, shock, golf, kogel, doel, raak, begin, voorbij, pak, neem, bal, flitsA, geraakt, over: berijd, model: (k, eigen) => model(k, eigen ? MOD : MOD2), vuur, flitsen: flits, U, VB, SRT };
+})();
+
+// ================= multiplayer: the police can ride every monster of the sea and the sky =================
+// id of a monster: z = sea monster (SEAM), k = kraken, d = the deep (DIEP), l = the sky (LUCHT). The rider sits on a carrier: a vehicle without a body.
+// M.rij = the carrier on the screen of the rider. M.rid = 1 on the other screen
+const ZR = (() => {
+  const S = (W, L, max, turn, u, op, d, hp, R, F, G, o) => Object.assign({ W, L, max, turn, u, op, d, hp, R, F, G }, o);
+  // width, length, speed, turning, where you sit (0 = head, 1 = tail, or z of the back), height of the head at the surface, least depth, health, size of the bite, attacks on F and G
+  const SP = {
+    slang: S(4, 12, 46, 2.4, 0.17, -0.6, -4, 320, 6, 'hap', 'sprong', { top: 20, tt: 1.5 }), lev: S(8, 18, 44, 2, 0.2, -0.9, -6, 440, 8, 'hap', 'sprong', { top: 26, tt: 1.65 }), koning: S(11, 24, 44, 1.8, 0.2, -1.2, -7, 600, 10, 'hap', 'sprong', { top: 34, tt: 1.8 }),
+    mega: S(4.5, 12, 46, 1.9, 0.26, -0.6, -7, 600, 5, 'hap', 'sprong', { top: 34, tt: 1.8 }), ijs: S(5, 16, 44, 2.1, 0.2, 0.4, -5, 420, 7, 'hap', 'adem'), kolos: S(20, 40, 44, 1.25, 0.13, -5, -11, 900, 14, 'groot', 'sprong', { top: 66, tt: 2.6 }),
+    hydra: S(22, 26, 40, 1.3, -7, 0, -1, 800, 7, 'bij', 'spuw', { boven: 1 }), vis: S(6, 12, 40, 2, 0.5, -3.6, -9, 340, 7, 'hap', 'lok'), krab: S(14, 12, 34, 2.4, 0, 0, -2, 420, 5.4, 'schaar', 'dubbel', { boven: 1 }), kwal: S(12, 12, 36, 2.2, 0, -4.6, -7, 340, 6, 'schok', 'bliksem'),
+    kolk: S(14, 14, 38, 2.4, 0, 0, -6, 500, 7, 'zuig', 'geiser', { boven: 1 }), schild: S(20, 26, 36, 1.3, 0, 0.3, -6, 700, 6.5, 'snap', 'eiland'), worm: S(5, 5, 38, 2.6, 0, 0, -5, 380, 5.5, 'schiet', 'graaf', { boven: 1 }), kraken: S(12, 12, 44, 2, 0, -11, -7, 560, 8, 'armen', 'greep'),
+    lrok: S(8, 13, 54, 2.3, -0.8, 0, 0, 440, 6, 'klauw', 'pak'), ldonder: S(8, 13, 54, 2.3, -0.8, 0, 0, 440, 6, 'ringen', 'hap'), lwyvern: S(7, 14, 56, 2.4, -0.6, 0, 0, 420, 6, 'ballen', 'hap'), lslang: S(4, 14, 56, 2.5, 0.16, 0, 0, 420, 5.5, 'hap', 'keer2'), lzwerm: S(9, 9, 54, 3, 0, 0, 0, 300, 9, 'bijt', 'wolk'), lkwal: S(6, 6, 46, 2.6, 0, 0, 0, 300, 6, 'schok', 'bliksem'),
+  }, DS = {}, HOOG = {};
+  const R = { J: null, w: null, wt: 0, bt: 0, kl: [], vast: null, zg: {}, uit: 0, H: HOOG }, V1 = new THREE.Vector3(), V2 = new THREE.Vector3(), RC = new THREE.Raycaster(), DOWN = new THREE.Vector3();
+  const kort = n => n.replace(/^De /, 'de '), lucht = j => j.c === 'l';
+  function info(id) {
+    if (typeof id !== 'string' || id.length < 2) return null; const c = id[0], n = id.slice(1); let M = null;
+    if (c === 'z' && (M = SEAM[+n])) return { id, c, M, n: M.n, k: M.k === 'koning' ? 'koning' : M.t, s: SP[M.k === 'koning' ? 'koning' : M.t] };
+    if (c === 'k' && (M = KRS[+n])) return { id, c, M, n: M.n, k: 'kraken', s: SP.kraken };
+    if (c === 'd' && (M = DIEP.L[+n])) { const d = M.d; return { id, c, M, n: d.n, k: d.key, s: DS[d.key] || (DS[d.key] = S(d.r * 1.3, d.r * 2.6, clamp(d.sp + 18, 38, 50), 2.3, 0, -d.r * 0.56, -5.5, d.r > 7 ? 520 : 360, d.r + 1.5, 'eigen', 'hap')) }; }
+    if (c === 'l') { const d = LUCHT.SRT.find(q => q.k === n); if (d) return { id, c, M: null, n: d.n, k: 'l' + n, s: SP['l' + n] }; } return null;
+  }
+  const maat = q => q.c === 'k' ? q.M.S / 1.3 : q.c === 'z' && q.k !== 'koning' ? clamp(q.M.gr || 1, 0.5, 3) : 1;
+  function vorm(v, id) {   // the carrier gets the size, the speed and the name of the monster
+    const q = info(id); if (!q) return null; const s = q.s, g = maat(q), T = Object.assign({}, VT[v.type], { name: q.n.replace(/^De /, '').replace(/^./, c => c.toUpperCase()), W: s.W * g, L: s.L * g, max: s.max, turn: s.turn, hp: Math.round(s.hp * 1.5) }); T.hw = T.W / 2; T.hl = T.L / 2; T.r = Math.min(4, T.hw); T.mass = T.hw * T.hl * 3; v.zid = id; v.T = T; return q;
+  }
+  const mij = () => { const m = me(); return !m || state !== 'play' || realm !== 'earth' || HOUSE || PU.ghost > 0 || m.dead || m.zm || m.z > 9000 || mpRust() || (ped && ped.ride) ? null : m; };   // whoever plays on this screen, wherever they are
+  const lijfY = p => p === ped ? p.y + 1.4 : p.kind === 'sub' && p.depth > 1 ? p.y : (p.y || 0) + 1.2;
+  // ---------- announced blows. Both screens show the ring; the screen of the thief looks who is still in it when it comes down
+  //        part of a vehicle, for someone on foot, shove, motor off, text
+  const KT = {
+    0: [0.17, 95, 24, 0, 'Geraakt door de armen!'], 1: [0.11, 65, 0, 1.3, 'Door de bliksem geraakt!'], 2: [0.2, 110, 24, 0, 'Gebeten! Ga opzij als er een ring komt'], 3: [0.15, 105, 14, 0, 'Gegrepen door de reuzenworm!'], 4: [0.12, 75, 30, 0, 'Omhoog geblazen!'], 5: [0.08, 55, 0, 1.7, 'Vastgepakt!'],
+    6: [0.25, 130, 34, 0, 'Geplet! Ga weg uit de ring'], 7: [0.17, 95, 22, 0, 'Au! Ga opzij als er een ring komt'], 8: [0.12, 65, 8, 0, 'De vleermuizen bijten!'], 9: [0.07, 50, 0, 1.6, 'De Vogel Rok heeft je vast!'], 10: [0.05, 30, 0, 0, 'Overal vleermuizen! Je kunt bijna niet vooruit'],
+  }, KC = { 1: '#ffe23f', 4: '#7fe4ff', 5: '#c08aff', 9: '#ffb14a', 10: '#b08aff' };
+  function klap(x, y, z, r, T, s, q) { if (q && q.mens) r = Math.min(r, clamp(r * 0.65, 4, 6)); R.kl.push({ x, y, z, r, T, s, t: 0, rt: 0 }); mpEv('klap', x, y, z, r, T, s); }
+  function neemKlap(a) { if (R.kl.length < 14 && KT[a[5]]) R.kl.push({ x: a[0], y: a[1], z: a[2], r: clamp(a[3], 1, 30), T: clamp(a[4], 0.1, 3), s: a[5], t: 0, rt: 0, echt: 1 }); }
+  function klapStep(dt) {
+    for (let i = R.kl.length - 1; i >= 0; i--) {
+      const k = R.kl[i], c = KC[k.s] || '#ff5a4a', u = clamp((k.t += dt) / k.T, 0, 1), nat = k.y < WATER + 5 && k.y > WATER - 5 && isWaterAt(k.x, k.z), y = k.y > topY(k.x, k.z) + 5 || k.y < WATER - 5 ? k.y : topY(k.x, k.z) + 0.4;
+      if ((k.rt -= dt) <= 0) { k.rt = 0.15; fx.add({ kind: 'ring', x: k.x, y, z: k.z, s0: k.r * 0.96, s1: k.r, life: 0.24, c, a: 0.55 + 0.4 * u }); fx.add({ kind: 'ring', x: k.x, y, z: k.z, s0: k.r * (1.02 - 0.9 * u), s1: k.r * (0.96 - 0.9 * u), life: 0.18, c: '#ffffff', a: 0.5 }); } fx.glow(k.x, y, k.z, k.r * 2.1, c, 0.1 + 0.26 * u); if (nat && k.s !== 1 && Math.random() < dt * 50) monFoam(null, k.x, k.z, k.r * 0.9, 1);
+      if (k.t < k.T) continue; R.kl.splice(i, 1); inslag(k, y, nat); if (k.echt) raak(k);
+    }
+  }
+  function inslag(k, y, nat) {   // what you see and hear
+    const o = { x: k.x, z: k.z }, m = me(), nb = m ? clamp(1.2 - Math.hypot(m.x - k.x, m.z - k.z) / 110, 0, 1) : 0, hoog = y > topY(k.x, k.z) + 4; shake = Math.max(shake, (k.s === 6 ? 1.1 : 0.55) * nb);
+    if (k.s === 1) { for (let q = 0; q < 3; q++) bliksem({ x: k.x + rn(3), y: y + 26, z: k.z + rn(3) }, k.x + rn(1.5), y, k.z + rn(1.5), 2 - q * 0.4); fx.glow(k.x, y, k.z, 22, '#fff6b0', 1); SND.sfx('zap', o); return; }
+    if (k.s === 4) { SND.sfx('plonsgroot', o); for (let q = 0; q < 46; q++) { const a = Math.random() * 6.28, r = Math.random() * k.r * 0.6; fx.add({ kind: 'spray', x: k.x + Math.sin(a) * r, y: y + 0.3, z: k.z + Math.cos(a) * r, vx: rn(5), vy: 16 + Math.random() * 26, vz: rn(5), s0: 1, s1: 2.6, life: 1.4, c: '#e8fbff', g: 26, floor: WATER + 0.1 }); } return; }
+    SND.sfx(k.s === 6 || k.s === 7 || k.s === 3 ? 'botsing' : k.s === 8 || k.s === 10 ? 'poef' : 'hap', o); if (hoog) { burst(k.x, y, k.z, 16, ['#ffffff', '#ffe9b0'], 14, 0.9, 0.7, 'smoke'); return; } if (y < WATER - 5) { for (let q = 0; q < 18; q++) bubble(k.x + rn(k.r), y + rn(4), k.z + rn(k.r), 0.15 + Math.random() * 0.35); return; }
+    if (nat) monPlons(k.x, k.z, Math.min(14, k.r), k.s === 6 ? 50 : 22); else { burst(k.x, y + 0.3, k.z, k.s === 6 ? 34 : 16, ['#c9b98a', '#a8986e', '#efe2b8'], 13, 1.4, 1, 'smoke'); ringFx(k.x, y + 0.2, k.z, k.r * 1.5, '#e6d6a8', 0.5); }
+  }
+  function raak(k) {   // on the screen of the thief
+    const p = mij(); if (!p) return; const dx = p.x - k.x, dz = p.z - k.z, d = Math.hypot(dx, dz) || 1, W = KT[k.s]; if (d > k.r + (p === ped ? 0.4 : preyR(p) * 0.6) || Math.abs(lijfY(p) - k.y) > 6.5 + k.r * 0.5) return;
+    const kx = dx / d * W[2], kz = dz / d * W[2], ok = LUCHT.raak(p, W[0], W[1], kx, kz, W[4]); bitten.t = t; if (!ok || (p === ped && hp <= 0)) return;
+    if (k.s === 5 || k.s === 9) R.vast = { p, t: W[3], s: k.s }; else if (W[3]) { if (p === ped) p.ijs = Math.max(p.ijs || 0, W[3] * 0.5); else if (p.air || p.fly) MP.traag = Math.max(MP.traag || 0, W[3]); else p.uit = W[3]; } if (k.s === 10) MP.traag = Math.max(MP.traag || 0, 2.4); if (k.s === 4 && p === ped && !p.air) { p.vy = 0; }
+  }
+  function vastStep(dt) {   // held by the arms of the kraken or the claws of the Roc. You are free again after a moment
+    const H = R.vast; if (!H) return; const p = H.p; if ((H.t -= dt) <= 0 || p !== me() || p.dead) { R.vast = null; if (p === me()) flash('Los! Snel weg!', 900); return; }
+    p.vx = p.vz = 0; if (p !== ped) p.speed = 0; else p.ijs = Math.max(p.ijs || 0, 0.15); const Q = H.s === 9 && LUCHT.U.S; if (Q && Q.rid && p !== ped && (p.kind === 'heli' || p.kind === 'plane') && p.air) { const k = Math.min(1, dt * 7); p.x += (Q.x - p.x) * k; p.y += (Q.y - 5 - p.y) * k; p.z += (Q.z - p.z) * k; } else if (p !== ped && !p.air) p.uit = Math.max(p.uit || 0, 0.2);
+  }
+  // ---------- which monster is close enough to jump on
+  function ver(M, m, my, r) { return Math.hypot(M.x - m.x, (M.y - my) * 0.75, M.z - m.z) - r; }
+  function zoek() {
+    const m = me(); if (!isAgent() || !m || state !== 'play' || realm !== 'earth' || HOUSE || mpRust() || m.zm || m.held || (ped && ped.ride) || (pc && pc.kind === 'rocket') || HOOK.c) return null;
+    const my = (m.y || 0) + (ped ? 1.2 : 0), x0 = pc ? pc.T.L * 0.4 : 0; let b = null, bd = 9; const kan = (id, M, d) => { if (d < bd) { bd = d; b = { id, M }; } };
+    for (const M of SEAM) {
+      if (M.rij || M.x > 9e4 || Math.hypot(M.x - m.x, M.z - m.z) > 90 || ['onder', 'rijs', 'sprong', 'slok', 'zink'].includes(M.st) || (M.t === 'hydra' && (M.st === 'kom' || M.st === 'op')) || (M.t === 'kolk' ? !(M.R > 4) : !M.m || !M.m.root.visible)) continue; const g = M.gr;
+      if (M.P && M.t !== 'worm') { const o = M.m.o ? M.m.o.userData.eel : null; let d = 1e9; for (let i = 0; i < M.P.length * 0.7; i += 2) { const q = M.P[i]; d = Math.min(d, Math.hypot(M.x + q[0] * g - m.x, (M.y + q[1] * g - my) * 0.75, M.z + q[2] * g - m.z)); } kan('z' + M.i, M, d - (o ? 0 : 0) - SP[M.k === 'koning' ? 'koning' : M.t].W * g * 0.55 - x0); }
+      else kan('z' + M.i, M, (M.t === 'hydra' || M.t === 'kolk' ? Math.hypot(M.x - m.x, M.z - m.z) - (M.t === 'hydra' ? 21 : Math.min(15, M.R)) : ver(M, m, my, { schild: 13, krab: 8, kwal: 10 * g, vis: 6 * g, worm: 8 }[M.t] || 6)) - x0);
+    }
+    for (const K of KRS) if (!K.rij && !K.ally && K.g.visible && K.y > WATER - 19 * K.S && !(K.st === 'grab' && K.vic === pc && pc)) kan('k' + K.k, K, Math.hypot(K.x - m.x, (K.y + 9 * K.S - my) * 0.6, K.z - m.z) - 9 * K.S - x0);
+    for (const C of DIEP.L) if (!C.rij && C.m && C.m.root.visible && C.st !== 'schrik') kan('d' + C.i, C, ver(C, m, my, C.d.r) - x0);
+    for (const M of [LUCHT.U.M, LUCHT.U.S]) if (M && !M.rij && !M.dead && M.st !== 'stort' && M.st !== 'draag') { if (M.k === 'kwal') { for (const q of M.W) if (!q.dead && q.s > 0.5) kan('lkwal', M, ver(q, m, my, 18)); } else kan('l' + M.k, M, ver(M, m, my, 34)); }   // to something that flies you swing across on your hook
+    return b;
+  }
+  const naam = b => info(b.id).n;
+  function bijt(b, dt) {   // before you sit on its back it hurts you, just like the dragons
+    const m = me(), M = b.M, eigen = M === MON.m || (M.tgt && M.tgt.speler) || (M === LUCHT.U.M && M.jaag) || (M.st === 'hunt' && M.prey === pc && pc); R.wt += dt; if (R.wt < 1 || eigen || (R.bt -= dt) > 0) return; R.bt = 1.7;
+    SND.sfx('brul', { x: M.x, z: M.z }); if (M.jaw !== undefined) M.jaw = 1; LUCHT.raak(m, 0.06, 45, (m.x - M.x) * 0.4, (m.z - M.z) * 0.4, noKey(`${naam(b)} hapt naar je! Spring erop (E)`)); SND.sfx('hap'); if (m === ped && ped.swim) { ped.vx = clamp(ped.vx, -14, 14); ped.vz = clamp(ped.vz, -14, 14); }
+  }
+  // ---------- getting on
+  function op(b) {
+    const m0 = me(), q = info(b.id), van = { x: m0.x, y: (m0.y || 0) + 1, z: m0.z }; let M = b.M; if (pc) { R.uit = 1; mpEruit(pc); R.uit = 0; if (pc) return; } if (ped) { scene.remove(ped.g); ped = null; }
+    const v = newVeh(q.c === 'l' ? 'luchtmon' : 'zeemon'); if (q.c === 'l') M = LUCHT.over(M); vorm(v, b.id); let a = v.a, y = M.y;
+    if (q.c === 'z') { M.spook = 0; M.S = null; M.rid = 0; if (MON.m === M) MON.m = null; if (M.t === 'kolos') kolLos(M); M.eig = M.sp = M.goal = null; M.jaagt = false; a = ['hydra', 'krab', 'schild'].includes(M.t) ? M.a || 0 : M.t === 'kwal' || M.t === 'kolk' || M.t === 'worm' ? m0.a || 0 : Math.atan2(M.D.x, M.D.z); if (M.t === 'hydra') { M.bij = M.lad = M.vuur = null; if (!M.kop.some(k => k)) M.kop = [1, 1, 1]; } if (M.t === 'worm') { M.ty = 12; M.tx = M.tz = 0; } if (M.t === 'kwal') M.laad = 0; MON.cool = Math.max(MON.cool, 12); }
+    else if (q.c === 'k') { if (M.vic) { M.vic.held = null; M.vic = null; } M.spook = 0; M.rid = 0; M.prey = null; M.sl = 0; M.up = false; a = M.g.rotation.y; } else if (q.c === 'd') { Object.assign(M, { spook: null, rid: 0, tgt: null, mik: null, boog: null, goal: null, dub: 0, zw: M.zw || 0, puls: 0 }); a = M.a; } else a = M.k === 'slang' || M.k === 'zwerm' || M.k === 'kwal' ? Math.atan2(M.vx || 0, M.vz || 1) : M.a;
+    const x = M.x, z = M.z; Object.assign(v, { x, z, a, y, role: 'me', hp: v.T.hp, air: q.c === 'l', zm: M, vx: 0, vz: 0 }); M.rij = v; cars.push(v); pc = v;
+    R.J = { v, id: b.id, c: q.c, M, k: q.k, s: q.s, g: maat(q), n: q.n, y, px: x, py: y, pz: z, pa: a, t: 0, boks: 1.7, nb: 0, onder: false, jaw: 0, at: null, cf: 0, cg: 0, cF: 1, cG: 1, st: '', van, beurt: 0 }; zet(R.J, 'rijdt'); v.hp = v.T.hp; R.J.onder = q.c !== 'l' && !q.s.boven && y < WATER + q.s.op * R.J.g - 5;
+    FP.y = 0; SND.sfx('opzadel'); SND.sfx('brulgroot', { x, z }); flash(`Je zit op ${kort(q.n)}! Hou je vast, hij bokt!`, 1700); shake = Math.max(shake, 0.5); mpSend();
+  }
+  const zet = (j, st) => { const M = j.M; if (M.st !== st) { M.st = st; M.tm = 0; } };
+  function boks(j, dt) {   // it bucks: three blows, and then it does what you say
+    const n = j.nb, T = 1.7 - (j.boks -= dt); if (T > 0.35 + n * 0.45 && n < 3) { j.nb++; const d = Math.min(28, Math.max(0, hp - 12)); if (d > 0) hurtPed(d, true); hitFlash(); shake = 0.7; SND.sfx('au'); SND.sfx('brul', { x: j.v.x, z: j.v.z }); }
+    if (j.boks <= 0) { const [f, g] = knoppen(); flash(noKey(`Jij bestuurt ${kort(j.n)}! ${f} (F) · ${g} (G)`), 3200); }
+  }
+  // ---------- getting off, or being thrown off
+  function los() {   // the monster is on its own again
+    const j = R.J; if (!j) return; R.J = null; const M = j.M, v = j.v; M.rij = null; v.zm = null; if (!v.dead) { v.dead = true; scene.remove(v.g); }
+    if (j.c === 'z') {
+      M.bij = M.lad = M.vuur = null; M.sp = null; M.lost = M.no = M.hit = 0; M.goal = null; MON.cool = Math.max(MON.cool, 16); if (M.t === 'hydra') { M.tw = M.wg = 0; M.pad = [[M.x, M.z]]; } if (M.t === 'vis') M.zicht = 1; if (M.t === 'worm') M.pak = 0;
+      const hoog = M.y > WATER + 4; if (hoog && ['slang', 'lev', 'mega', 'kolos'].includes(M.t)) { M.st = 'rijs'; M.tm = 0; M.vy = Math.min(0, j.vy || 0); M.ha = v.a; M.ate = true; if (M.t === 'kolos') M.eig = { x: M.x, z: M.z }; } else { M.st = 'weg'; M.tm = 0; if (hoog && M.t !== 'hydra') M.y = WATER - 1; }
+    } else if (j.c === 'k') { M.vic = M.prey = null; M.sl = 0; M.up = false; M.st = 'dive'; M.t = 0; M.cd = 25; M.goal = krakenGoal(M); }
+    else if (j.c === 'd') Object.assign(M, { st: 'rust', tm: 0, cd: 9, tgt: null, goal: null, mik: null, boog: null, dub: 0, y: Math.min(M.y, WATER - M.d.r * 0.55) }); else if (M.st !== 'weg') { M.st = 'weg'; M.tm = 0; M.jaag = false; M.mk = null; M.grijp = M.duik = 0; LUCHT.U.cool = 24; }
+  }
+  function eraf(gooi) {
+    const j = R.J; if (!j) return; const v = j.v, z = v.zit || v, hoog = lucht(j) || z.y > topY(z.x, z.z) + 9, diep = !hoog && !j.s.boven && z.y < WATER - 3, s = Math.random() < 0.5 ? 1 : -1; los(); pc = null; ped = makeHero(); Object.assign(ped, { x: z.x, z: z.z, a: v.a });
+    if (diep) { movePed(ped, 0, 0, 0, 0.016); ped.dep = clamp(WATER - z.y, 0, Math.max(0, diveRoom(ped))); ped.dive = true; ped.goal = FP.on ? ped.dep : null; stam = 100; movePed(ped, 0, 0, 0, 0.016); }
+    else Object.assign(ped, { y: Math.max(z.y, topY(z.x, z.z)) + 1, vx: v.vx * 0.4 + Math.cos(v.a) * s * 9, vz: v.vz * 0.4 - Math.sin(v.a) * s * 9, vy: gooi ? 13 : 7, air: true, jump: !hoog, swim: false, deep: false, chuteT: hoog ? 0.5 : 1e9 });
+    SND.sfx(gooi ? 'brulgroot' : 'land'); flash(gooi ? `${j.n} gooit je eraf!` : 'Eraf gesprongen!', 1500); if (gooi) { shake = 1; hurtPed(20, true); }
+  }
+  function au(n = 70) { const j = R.J; if (!j) return; damageV(j.v, n * 2); hitFlash(); shake = Math.max(shake, 0.6); SND.sfx('brul', { x: j.v.x, z: j.v.z }); flash('Je monster is geraakt!', 1100); }
+  // ---------- steering
+  function mag(j, x, z) {   // can it be there
+    const M = j.M, s = j.s; if (j.k === 'hydra') return hydraKan(M, x, z, Math.sin(j.v.a), Math.cos(j.v.a)); const h = gh(x, z); if (Math.abs(x) > 2130 || Math.abs(z) > 2130) return true; if (j.k === 'krab') return h > -20 && h < 3.5 && !onDeck(x, z); return h < s.d && (!j.onder || h < j.y - 1.5 || h < WATER - 12);
+  }
+  function schuif(v, steer, max, dt) {   // instead of moveSurface
+    const j = R.J, px = v.x, pz = v.z; drive(v, steer, max, dt); if (!j || j.v !== v) return 0;
+    if (!mag(j, v.x, v.z)) { if (mag(j, v.x, pz)) { v.z = pz; v.vz *= 0.3; } else if (mag(j, px, v.z)) { v.x = px; v.vx *= 0.3; } else { v.x = px; v.z = pz; v.vx *= -0.2; v.vz *= -0.2; v.speed *= 0.3; if (!(R.zg.op > t)) { R.zg.op = t + 5; flash(j.k === 'hydra' ? 'Hier kan de hydra niet langs' : j.k === 'krab' ? 'Hier kan de reuzenkrab niet lopen' : 'Hier is het te ondiep voor je monster', 1400); } } }
+    if (j.k !== 'hydra') collide(v, Math.min(3, v.T.hw), WATER, 'sub'); return 0;
+  }
+  function vlieg(v, iv, dt, j) {
+    let tx = 0, tz = 0; if (FP.on && (joy.on || CTRL === 'dir')) { const x = iv.x * iv.m, th = iv.y * iv.m; v.a -= (Math.abs(x) > 0.12 ? x : 0) * v.T.turn * 0.85 * dt; tx = Math.sin(v.a) * Math.max(-0.5, th); tz = Math.cos(v.a) * Math.max(-0.5, th); }
+    else if (joy.on || CTRL === 'dir') { tx = (RT.x * iv.x + F.x * iv.y) * iv.m; tz = (RT.z * iv.x + F.z * iv.y) * iv.m; if (iv.m > 0.2) v.a += angDiff(v.a, Math.atan2(tx, tz)) * Math.min(1, dt * 3.5); } else { v.a += (keys.l - keys.r) * v.T.turn * dt; const th = keys.u - keys.d * 0.5; tx = Math.sin(v.a) * th; tz = Math.cos(v.a) * th; }
+    const hm = v.T.max * copBoost(v) * ZON.snel() * (v.boost || 1), q = Math.min(1, dt * 1.7); v.vx += (tx * hm - v.vx) * q; v.vz += (tz * hm - v.vz) * q; v.x += v.vx * dt; v.z += v.vz * dt; v.speed = Math.hypot(v.vx, v.vz);
+    let lo = topY(v.x, v.z); for (const k of [0, 0.6, 1.2, 2]) lo = Math.max(lo, flyTop(v.x + v.vx * k, v.z + v.vz * k, 3)); const r = mpTarget(); let ty = lo + 17; if (r && Math.hypot(r.x - v.x, r.z - v.z) < 190) { const h = (r.y || 0) - topY(r.x, r.z); ty = h > 6 ? Math.max(lo + 5, r.y + 2) : lo + 13; } if (FP.on) ty += Math.sin(FP.pit) * 26; j.y += clamp(Math.max(ty, lo + 5) - j.y, -22 * dt, 26 * dt); v.y = j.y; collide(v, v.T.r, v.y, 'heli');
+  }
+  function stuur(v, iv, dt, play) {
+    const j = R.J; if (!j || j.v !== v) return; const A = j.at; v.boost = 1; if (!play) return; if (j.boks > 0) { iv = { x: 0, y: 0, m: 0 }; v.a += Math.sin(j.t * 11) * dt * 2.6; v.speed *= 1 - dt; if (lucht(j)) vlieg(v, iv, dt, j); return; }
+    if (A && A.vast) { v.vx *= Math.max(0, 1 - dt * 3); v.vz *= Math.max(0, 1 - dt * 3); v.speed *= Math.max(0, 1 - dt * 3); const px = v.x, pz = v.z; if (!A.baan) { v.x += v.vx * dt; v.z += v.vz * dt; if (!lucht(j) && !mag(j, v.x, v.z)) { v.x = px; v.z = pz; v.vx = v.vz = 0; } } return; }
+    v.boost = (A && A.traag) || (j.lok ? (j.k === 'schild' ? 0.05 : 0.4) : 1) * (j.graaf > 0 ? 1.5 : 1); if (lucht(j)) vlieg(v, iv, dt, j); else controlSurface(v, iv, dt, false);
+  }
+  function duik() {
+    const j = R.J; if (!j || j.at || j.boks > 0) return; if (j.s.boven || lucht(j)) return; if (!j.onder && gh(j.v.x, j.v.z) > WATER + j.s.op * j.g - 8) { flash('Hier is het te ondiep om te duiken', 1300); return; } j.onder = !j.onder; j.yd = null; SND.sfx(j.onder ? 'onder' : 'lucht'); flash(j.onder ? FP.on ? 'Duiken! Kijk omhoog of omlaag om te stijgen of te dalen' : 'Duiken!' : 'Naar boven', 1100);
+  }
+  function diepte(j, dt) {   // how high the monster swims. The creatures of the deep come up until their back is out of the water
+    const s = j.s, g = j.g, top = WATER + (j.c === 'd' && HOOG[j.k] ? clamp(1.4 - HOOG[j.k], s.op, -0.6) : s.op * g), v = j.v, bodem = gh(v.x, v.z) + clamp(v.T.W * 0.42, 1.8, 14); let ty = top; if (j.k === 'hydra') ty = hydraY(v.x, v.z); else if (j.k === 'krab') ty = Math.max(gh(v.x, v.z) + 5.4, WATER - 4.6); else if (j.k === 'kolk') ty = WATER; else if (j.k === 'worm') ty = gh(v.x, v.z);
+    else { if (j.onder) { const r = mpTarget(); if (FP.on) { j.yd = clamp((j.yd ?? j.y) + Math.sin(FP.pit) * Math.max(6, Math.abs(v.speed)) * 0.7 * dt, bodem, top - 4); ty = j.yd; } else ty = r && Math.hypot(r.x - v.x, r.z - v.z) < 170 && r.y < WATER - 4 ? Math.min(top - 4, r.y) : top - 22; if (bodem > top - 4) { j.onder = false; ty = top; flash('Hier is het te ondiep: naar boven', 1300); } } ty = Math.min(top, Math.max(ty, bodem)); }
+    const k = j.k === 'hydra' || j.k === 'krab' ? 9 : j.k === 'worm' ? 60 : 13; j.y += clamp(ty - j.y, -k * dt, k * dt) * (Math.abs(ty - j.y) < 1.5 ? 0.5 : 1);
+  }
+  // ---------- what you aim at: the thief when they are close and more or less in front of you, otherwise the water ahead
+  function doel(j, max, lead, voor) {
+    const v = j.v, r = mpTarget(), o = MP.other && MP.other.presence, a = v.a + (FP.on ? FP.off : 0); if (r && o && !o.gh && !o.hk && r.hier !== false) { const d = Math.hypot(r.x - v.x, r.z - v.z); if (d < max && (d < 26 || Math.abs(angDiff(a, Math.atan2(r.x - v.x, r.z - v.z))) < 1.75)) { const w = Math.hypot(r.vx, r.vz), f = w > 1 ? Math.min(lead, 62 / w) : 0, y = (r.y || 0) + 1.3; return { r, x: r.x + r.vx * f, y, z: r.z + r.vz * f, d, vlieg: y > topY(r.x, r.z) + 8, onder: y < WATER - 4, mens: !r.T, vx: r.vx, vz: r.vz }; } }
+    const x = v.x + Math.sin(a) * voor, z = v.z + Math.cos(a) * voor, on = j.onder && !lucht(j); return { r: null, x, y: on ? j.y : topY(x, z) + 1, z, d: voor, vlieg: false, onder: on, vx: 0, vz: 0 };
+  }
+  const haal = (j, x, z) => { if (lucht(j)) return [x, z, 0]; const v = j.v; let gx = v.x, gz = v.z; for (let k = 1; k <= 14; k++) { const X = lerpN(v.x, x, k / 14), Z = lerpN(v.z, z, k / 14); if (!mag(j, X, Z)) break; gx = X; gz = Z; } return [gx, gz, Math.hypot(x - gx, z - gz)]; };   // how far it can swim that way
+  const draai = (v, x, z, k, dt) => { v.a += angDiff(v.a, Math.atan2(x - v.x, z - v.z)) * Math.min(1, k * dt); };
+  function beet(j, o = {}) {   // aim, a ring, and a leap forward with open jaws
+    const s = j.s, g = j.g, v = j.v, q = doel(j, o.max || (lucht(j) ? 70 : 46 + s.L * g * 0.5), (o.T || 0.8) * 0.9, 24 + s.L * g * 0.4), T = (o.T || 0.8) + (q.mens ? 0.45 : 0), rr = s.R * g * (o.r || 1), R1 = q.mens ? Math.min(rr, clamp(rr * 0.65, 4, 6)) : rr, rek = lucht(j) ? 0 : 5 + s.L * g * 0.32, [hx, hz, over] = haal(j, q.x, q.z); let x = q.x, z = q.z; if (over > rek) { const l = Math.hypot(q.x - hx, q.z - hz) || 1; x = hx + (q.x - hx) / l * rek; z = hz + (q.z - hz) / l * rek; }
+    const l = Math.hypot(x - v.x, z - v.z) || 1, kop = Math.min(l * 0.8, over > 0 ? over : lucht(j) ? 5 : s.L * g * 0.18), lo = lucht(j) ? topY(x, z) + (o.laag || 4.5) : -1e9, top = WATER + (lucht(j) ? 1e4 : 15), y = q.vlieg && !lucht(j) ? Math.min(q.y, top) : q.y; if (q.vlieg && !lucht(j) && q.y > top + 8) { flash(`${j.n} komt niet zo hoog` + (s.G === 'sprong' ? noKey(': spring! (G)') : ''), 1300); return null; }
+    klap(x, y, z, R1, T, o.s === undefined ? 2 : o.s); return { x, z, y, ex: x - (x - v.x) / l * kop, ez: z - (z - v.z) / l * kop, ey: lucht(j) ? Math.max(lo, y + (o.boven || 0)) : j.s.boven ? j.y : q.onder || q.vlieg ? y : WATER + s.op * g + 1.5, T, vast: 1 };
+  }
+  function beetStap(j, A, dt) {
+    const v = j.v, t0 = A.T - 0.36; if (A.t < t0) { draai(v, A.x, A.z, 8, dt); j.jaw = Math.min(1, A.t * 3); if (lucht(j)) { zet(j, 'mik'); v.y = j.y; } return false; }
+    if (!A.s) { A.s = [v.x, j.y, v.z]; A.baan = 1; zet(j, lucht(j) && j.k === 'lrok' ? 'val' : 'hap'); SND.sfx('brulgroot', { x: v.x, z: v.z }); if (lucht(j)) SND.sfx('vleugel', { x: v.x, z: v.z }); }
+    if (A.t < A.T) { const u = (A.t - t0) / 0.36, e = u * u * (3 - 2 * u); v.x = lerpN(A.s[0], A.ex, e); v.z = lerpN(A.s[2], A.ez, e); j.y = lerpN(A.s[1], A.ey, e); draai(v, A.x, A.z, 14, dt); if (j.y > WATER + 3 && !lucht(j) && !A.pl) { A.pl = 1; monPlons(v.x, v.z, 6, 24); } return false; }
+    j.jaw = 0; A.baan = 0; const a = v.a, f = Math.min(24, j.s.max * 0.4); if (!A.n) { A.n = 1; v.vx = Math.sin(a) * f; v.vz = Math.cos(a) * f; v.speed = f; zet(j, 'rijdt'); } return A.t > A.T + 0.3;
+  }
+  // ---------- everything a monster can do. n = text on the button, cd = seconds before it can do it again, ga = begin (null = not now), stap = every step (true = done)
+  const AV = {
+    hap: { n: 'Bijten', cd: 2.2, ga: j => beet(j), stap: beetStap },
+    keer2: { n: '2x bijten', cd: 3.4, ga: j => Object.assign(beet(j) || {}, { nog: 1 }), stap: (j, A, dt) => { if (!beetStap(j, A, dt)) return false; if (!A.nog) return true; const B = beet(j); if (!B) return true; j.at = Object.assign(B, { t: 0, w: A.w }); return false; } },
+    klauw: { n: 'Klauwen', cd: 2.3, ga: j => beet(j, { s: 7, boven: 3.4, T: 0.85 }), stap: (j, A, dt) => { const M = j.M; M.duik = A.t > 0.4 && A.t < 0.8 ? 1 : 0; M.grijp = A.t > 0.4 ? 1 : 0; return beetStap(j, A, dt); } },
+    pak: { n: 'Grijpen', cd: 4.5, ga: j => beet(j, { s: 9, boven: 4.4, T: 1, r: 0.9 }), stap: (j, A, dt) => { const M = j.M; if (A.t < 1.3) { M.duik = A.t > 0.55 && A.t < 0.95 ? 1 : 0; beetStap(j, A, dt); M.grijp = A.t > 0.5 ? 1 : 0; return false; } A.vast = 0; j.y += 9 * dt; M.grijp = 1; return A.t > 2.7; } },
+    bijt: { n: 'Zwerm bijt', cd: 2, ga: j => beet(j, { s: 8, T: 0.8 }), stap: beetStap },
+    wolk: { n: 'Insluiten', cd: 5, ga: j => { const q = doel(j, 70, 0.9, 22); klap(q.x, q.y, q.z, 15, 1.1, 10); return { x: q.x, y: q.y, z: q.z, ex: q.x, ez: q.z, ey: Math.max(topY(q.x, q.z) + 5, q.y + 1), T: 1.1, vast: 1 }; }, stap: (j, A, dt) => { A.t > 0.5 && (j.wijd = 1.6); return beetStap(j, A, dt); } },
+    groot: { n: 'Bijten', cd: 2.8, ga: j => { const q = doel(j, 120, 0.9, 40); if (q.r && q.d > 62 && !q.vlieg) { zet(j, 'zuig'); SND.sfx('zuig', { x: j.v.x, z: j.v.z }); return { zuig: 1, traag: 0.25, q }; } return beet(j, { T: 0.95 }); }, stap: (j, A, dt) => {
+      if (!A.zuig) return beetStap(j, A, dt); const v = j.v, r = mpTarget(); if (r) draai(v, r.x, r.z, 1.6, dt); j.jaw = 1; stroom(j.M, dt); if (A.t < 2.6) return false; j.jaw = 0; zet(j, 'rijdt'); return true;
+    } },
+    sprong: { n: 'Springen', cd: 4, ga: sprong, stap: sprongStap },
+    adem: { n: 'Bevriezen', cd: 5, ga: j => { zet(j, 'richt'); SND.sfx('laadop', { x: j.v.x, z: j.v.z }); return { vast: 1 }; }, stap: (j, A, dt) => {
+      const M = j.M, v = j.v, q = A.t < 0.7 || !A.q ? A.q = doel(j, 85, 0.75, 40) : A.q, on = j.onder; if (A.t < 0.72) { const a = Math.atan2(q.x - M.x, q.z - M.z); draai(v, q.x, q.z, 9, dt); M.bx = Math.sin(a); M.bz = Math.cos(a); M.by = clamp((q.y - M.y) / Math.max(8, Math.hypot(q.x - M.x, q.z - M.z)), -0.8, 0.8); if (!on && Math.abs(M.by) < 0.12) M.by = 0; } j.jaw = 1; const los = on || Math.abs(M.by) > 0.12;
+      if (A.t < 1.05) { ijsLijn(M, dt, A.t / 1.05, los); return false; } if (!A.n) { A.n = 1; zet(j, 'adem'); SND.sfx('ijsadem', { x: M.x, z: M.z }); shake = Math.max(shake, 0.4); } if (A.t < 2.55) { ijsAdem(M, dt, A.t - 1.05, los); return false; } j.jaw = 0; zet(j, 'rijdt'); return true;
+    } },
+    bij: { n: 'Bijten', cd: 2.4, ga: j => { const M = j.M, q = doel(j, 112, 0.5, 46); M.bij = { k: 0, t: 0, c: 0, x: q.x, z: q.z, sl: q.mens ? 0.1 : 0.23 }; hydraMik(M, M.bij, { x: q.x, z: q.z }, 0, 1); SND.sfx('brul', { x: M.x, z: M.z }); return { traag: 0.5 }; }, stap: (j, A, dt) => {
+      const M = j.M, B = M.bij; if (!B) return true; B.t += dt * 0.55; if (B.t < B.sl) { const q = doel(j, 118, B.sl < 0.2 ? 0.3 : 0.62, 46); hydraMik(M, B, { x: q.x, z: q.z }, 0, Math.min(1, dt * 8)); } if (!A.n) hydraRing(B, B.t / 0.5); if (B.t > 0.5 && !A.n) { A.n = 1; hydraKlap(M, B.x, B.z); } if (B.t < 1.05) return false; M.bij = null; return true;
+    } },
+    spuw: { n: 'Vuur spuwen', cd: 3.2, ga: j => { const M = j.M, q = doel(j, 150, 1.6, 60), a = Math.atan2(q.x - M.x, q.z - M.z), d = clamp(Math.hypot(q.x - M.x, q.z - M.z), 26, 126); if (j.beurt++ % 2) { M.lad = { k: 2, t: 0 }; SND.sfx('grom', { x: M.x, z: M.z }); return { gif: 1, traag: 0.8 }; } const b = clamp(40 / d, 0.34, 0.8), s = Math.random() < 0.5 ? 1 : -1; M.vuur = { t: 0, a0: a - s * b, a1: a + s * b, d }; SND.sfx('brulgroot', { x: M.x, z: M.z }); return { traag: 0.35 }; }, stap: (j, A, dt) => {
+      const M = j.M; if (!A.gif) { const V = M.vuur; if (!V) return true; V.t += dt; hydraVuur(M, V, dt, null); if (V.t < HVU.l1) return false; M.vuur = null; return true; } if (!M.lad) return true; M.lad.t += dt; if (M.lad.t < 0.62 || !M.K) return A.t > 2;
+      const h = V1.copy(M.K[2].h).multiplyScalar(MO.HS).applyAxisAngle(YAS, M.a), x0 = M.x + h.x, y0 = M.y + h.y, z0 = M.z + h.z, q = doel(j, 165, 0, 60), D = Math.hypot(q.x - x0, q.z - z0), tf = clamp(D / 56, 1.05, 1.9), ax = Math.random() * 6.28; for (let i = 0; i < 3; i++) { const r = i ? 15 : 0, a = ax + (i - 1) * 2.4, t2 = tf + i * 0.22, gx = q.x + q.vx * tf * 0.92 + rn(4) + Math.sin(a) * r, gz = q.z + q.vz * tf * 0.92 + rn(4) + Math.cos(a) * r; gifBal(x0, y0, z0, gx, gz, t2); mpEv('gif', x0, y0, z0, gx, gz, t2); } M.lad = null; return true;
+    } },
+    lok: { n: 'Lokken', cd: 2, ga: j => { j.lok = !j.lok; if (j.lok) { flash('Alleen je lampje is te zien: het lijkt een schat!', 2200); j.M.zicht = 0; zet(j, 'lok'); } else zet(j, 'rijdt'); return { kort: 1 }; }, stap: () => true },
+    eiland: { n: 'Eiland', cd: 2, ga: j => { j.lok = !j.lok; if (j.lok) { j.onder = false; flash('Stil! Zo lijk je net een eiland', 1900); zet(j, 'lok'); } else { zet(j, 'wek'); SND.sfx('schild', { x: j.v.x, z: j.v.z }); monPlons(j.v.x, j.v.z, 13, 30); } return { kort: 1 }; }, stap: (j, A) => { if (j.lok) return true; if (A.t < 0.6) return false; zet(j, 'rijdt'); return true; } },
+    snap: { n: 'Happen', cd: 2.4, ga: j => { const v = j.v, q = doel(j, 52, 0.8, 23), l = Math.hypot(q.x - v.x, q.z - v.z) || 1, a = Math.atan2(q.x - v.x, q.z - v.z), [ex, ez] = haal(j, q.x - Math.sin(a) * 22.5, q.z - Math.cos(a) * 22.5), n = l > 22.5 ? [ex, ez] : [v.x, v.z]; klap(n[0] + Math.sin(a) * 22.5, WATER, n[1] + Math.cos(a) * 22.5, 6.5, 0.9, 7, q); zet(j, 'rek'); SND.sfx('brul', { x: v.x, z: v.z }); return { a, n, s: [v.x, v.z], vast: 1, baan: 1 }; }, stap: (j, A, dt) => {
+      const v = j.v, u = Math.min(1, A.t / 0.8); v.a += angDiff(v.a, A.a) * Math.min(1, dt * 6); v.x = lerpN(A.s[0], A.n[0], u * u * (3 - 2 * u)); v.z = lerpN(A.s[1], A.n[1], u * u * (3 - 2 * u)); if (A.t > 0.78) zet(j, 'snap'); if (A.t < 1.35) return false; zet(j, 'rijdt'); return true;
+    } },
+    schaar: { n: 'Knijpen', cd: 1.6, ga: j => schaar(j, 0), stap: schaarStap }, dubbel: { n: '2x knijpen', cd: 3, ga: j => schaar(j, 1), stap: schaarStap },
+    schok: { n: 'Schok', cd: 4.5, ga: j => { SND.sfx('laadop', { x: j.v.x, z: j.v.z }); if (lucht(j)) { const v = j.v; klap(v.x + v.vx * 0.5, j.y, v.z + v.vz * 0.5, 16, 1.1, 1); return { traag: 0.35 }; } zet(j, 'laad'); return { traag: 0.4 }; }, stap: (j, A, dt) => {
+      const M = j.M; if (lucht(j)) { if (Math.random() < dt * 24) { const q = pick(M.W); bliksem(q, q.x + rn(9), q.y + rn(6), q.z + rn(9), 0.7); } return A.t > 1.1; } const g = M.gr; M.laad = clamp(A.t / 1.35, 0.05, 1); if ((M.rt = (M.rt || 0) - dt) <= 0) { M.rt = 0.3; fx.add({ kind: 'ring', x: M.x, y: j.onder ? M.y : WATER + 0.35, z: M.z, s0: 18.4 * g, s1: 19 * g, life: 0.42, c: '#6ff4ff', a: 0.35 + 0.5 * M.laad }); } if (Math.random() < M.laad * dt * 30) bliksem(M, M.x + rn(18) * g, M.y - Math.random() * 8, M.z + rn(18) * g, 0.6); if (A.t < 1.35) return false; M.st = 'rust'; M.tm = 0; spookWissel(M, 'laad'); M.laad = 0; return true;
+    } },
+    bliksem: { n: 'Bliksem', cd: 2.4, ga: j => { const q = doel(j, 85, 0.8, 30); klap(q.x, q.y, q.z, 6, 0.85, 1); SND.sfx('laadop', { x: j.v.x, z: j.v.z }); return { q, traag: 0.8 }; }, stap: (j, A, dt) => { const M = j.M, o = lucht(j) ? M.W[0] || M : M; if (Math.random() < dt * 16) bliksem(o, o.x + rn(8), o.y + rn(5), o.z + rn(8), 0.6); if (A.t < 0.85) return false; bliksem(o, A.q.x, A.q.y, A.q.z, 1.8); return true; } },
+    zuig: { n: 'Opzuigen', cd: 6, ga: j => { zet(j, 'zuig'); SND.sfx('kolk', { x: j.v.x, z: j.v.z }); return { traag: 0.4 }; }, stap: (j, A) => { j.R = 36; if (A.t < 7) return false; zet(j, 'rijdt'); return true; } },
+    geiser: { n: 'Waterstraal', cd: 2.8, ga: j => { const q = doel(j, 85, 0.9, 32); klap(q.x, q.y, q.z, 7, 0.95, 4, q); SND.sfx('zuig', { x: q.x, z: q.z }); return { traag: 0.8 }; }, stap: (j, A) => A.t > 0.9 },
+    schiet: { n: 'Uitschieten', cd: 2.2, ga: j => { const v = j.v, M = j.M, q = doel(j, 40, 0.7, 12), b = gh(v.x, v.z), l = Math.hypot(q.x - v.x, q.z - v.z), [hx, hz] = l > 14 ? haal(j, q.x - (q.x - v.x) / l * 12, q.z - (q.z - v.z) / l * 12) : [v.x, v.z], h = clamp(q.y - gh(hx, hz), 3, 25), k = Math.min(1, Math.sqrt(Math.max(1, 26 * 26 - h * h)) * 0.8 / (Math.hypot(q.x - hx, q.z - hz) || 1)); j.graaf = 0; A0 = { n: [hx, hz], s: [v.x, v.z], tx: (q.x - hx) * k, ty: h, tz: (q.z - hz) * k, vast: 1, baan: 1 }; klap(hx + A0.tx, gh(hx, hz) + h, hz + A0.tz, 5.5, 0.85, 3, q); zet(j, 'tril'); SND.sfx('zand', { x: hx, z: hz }); return A0; }, stap: (j, A, dt) => {
+      const M = j.M, v = j.v, u = Math.min(1, A.t / 0.55); v.x = lerpN(A.s[0], A.n[0], u); v.z = lerpN(A.s[1], A.n[1], u); draai(v, A.n[0] + A.tx, A.n[1] + A.tz, 8, dt); if (A.t < 0.7) { wormStof(M, dt * 60 + Math.random()); M.ext *= 1 - Math.min(1, dt * 8); M.tang = 1; if (M.ext < 0.15) { M.tx = A.tx; M.ty = A.ty; M.tz = A.tz; } return false; } if (!A.w1) { A.w1 = 1; Object.assign(M, { tx: A.tx, ty: A.ty, tz: A.tz }); zet(j, 'schiet'); wormStof(M, 16); SND.sfx('brulgroot', { x: M.x, z: M.z }); } const uit = A.t < 1.35; M.ext += ((uit ? 1 : 0.2) - M.ext) * Math.min(1, dt * (uit ? 24 : 7)); M.tang = 0; if (A.t < 1.7) return false; zet(j, 'rijdt'); return true;
+    } },
+    graaf: { n: 'Ingraven', cd: 6, ga: j => { j.graaf = 6; zet(j, 'graaf'); SND.sfx('zand', { x: j.v.x, z: j.v.z }); flash('Onder het zand ziet niemand je, en je gaat sneller', 2000); return { kort: 1 }; }, stap: () => true },
+    armen: { n: 'Armen', cd: 2.4, ga: j => greep(j, 0, 0.95), stap: greepStap }, greep: { n: 'Vastpakken', cd: 4.5, ga: j => greep(j, 5, 1.15), stap: greepStap },
+    eigen: { n: 'Aanval', cd: 2.6, ga: j => { const C = j.M, d = C.d, q = doel(j, d.reach + 24, 0, Math.min(30, d.best)); C.tgt = tgt(q); C.mik = null; C.dub = 0; C.zei = 0; C.zs = Math.random() < 0.5 ? 1 : -1; j.onder = q.r ? q.onder : j.onder; zet(j, 'mik'); SND.sfx('brul', { x: C.x, z: C.z }); return { vast: 1, baan: 1, q }; }, stap: eigenStap },
+    ringen: { n: 'Bliksem', cd: 4.2, ga: j => { zet(j, 'mik'); SND.sfx('donderver', { x: j.v.x, z: j.v.z }); return { traag: 0.7, i: 0, mt: 9 }; }, stap: (j, A, dt) => {
+      const M = j.M; j.jaw = 0.7; A.mt += dt; const m = M.mk; if (!m) { if (A.i >= 3) { zet(j, 'rijdt'); j.jaw = 0; return true; } const q = doel(j, 95, A.i === 1 ? 0.5 : 0.95, 30); M.mk = { x: q.x, y: q.y, z: q.z, t: 0, r: 0 }; return false; } m.t += dt; m.r -= dt; if (m.r <= 0) { m.r = 0.2; ringFx(m.x, m.y, m.z, 8.5, m.t > 0.6 ? '#ffffff' : '#ffe23f', 0.3); } fx.glow(m.x, m.y, m.z, 13, '#ffe23f', 0.12 + 0.3 * m.t); if (m.t > 1) { LUCHT.flitsen(M, m.x, m.y, m.z); mpEv('flits', m.x, m.y, m.z); M.mk = null; A.i++; } return false;
+    } },
+    ballen: { n: 'Vuurballen', cd: 3, ga: j => { zet(j, 'mik'); return { traag: 0.8, i: 0, pf: 0 }; }, stap: (j, A, dt) => { const M = j.M, q = doel(j, 110, 0, 40); A.pf += dt; j.jaw = A.pf > 0.15 ? 1 : 0.2; if (q.r) draai(j.v, q.x, q.z, 5, dt); fx.glow(M.x + Math.sin(M.a) * 11, M.y + 1, M.z + Math.cos(M.a) * 11, 3 + 9 * Math.min(0.5, A.pf), '#d05be0', 0.7); if (A.pf > 0.5) { A.pf = 0; LUCHT.vuur(M, { x: q.x, y: q.y - 1.3, z: q.z, vx: q.vx, vz: q.vz }); if (++A.i >= 3) { j.jaw = 0; zet(j, 'rijdt'); return true; } } return false; } },
+  };
+  let A0 = null; const tgt = q => ({ x: q.x, y: q.y, z: q.z, vx: q.vx, vz: q.vz, r: 1.6, c: { dead: true } });
+  function stroom(M, dt) { for (let n = heel(dt * 60); n > 0; n--) { const u = 30 + Math.random() * 70, w = rn(u * 0.35), x = M.x + M.D.x * u + M.D.z * w, z = M.z + M.D.z * u - M.D.x * w, bx = M.x + M.D.x * 16, bz = M.z + M.D.z * 16, q = Math.hypot(bx - x, bz - z) || 1; fx.add({ kind: 'smoke', x, y: WATER + 0.4 + Math.random() * 2, z, vx: (bx - x) / q * 55, vy: 0, vz: (bz - z) / q * 55, s0: 0.5, s1: 1.4, life: q / 55, c: '#d8f4ff', a: 0.6 }); } }
+  function sprong(j) {   // out of the water in a big arc. When the thief flies, it goes up right through the place where they are going to be
+    const s = j.s, v = j.v, g = j.g, tt = s.tt, max = j.k === 'kolos' ? 130 : 95; let q = doel(j, max, 0.4 + tt, 45), hoog = q.vlieg, th = tt; if (hoog) { th = tt * 0.55; q = doel(j, max, 0.4 + th, 45); if (q.y > WATER + (s.top * g > 40 || j.k === 'kolos' || j.k === 'mega' || j.k === 'koning' ? 100 : 62)) { flash('Zo hoog kan hij niet springen', 1200); return null; } }
+    if (j.onder) j.onder = false; let L = null; if (hoog) { for (const k of [0.8, 0.45, 0.15, 0]) { const x = q.x + (q.x - v.x) * k, z = q.z + (q.z - v.z) * k; if (gh(x, z) < s.d) { L = [x, z]; break; } } } else { let x = q.x, z = q.z; for (let k = 0; k < 12 && !(gh(x, z) < s.d); k++) { x = lerpN(x, v.x, 0.16); z = lerpN(z, v.z, 0.16); } if (gh(x, z) < s.d) { L = [x, z]; q.x = x; q.z = z; } }
+    if (!L) { flash('Hier is het te ondiep om te springen', 1300); return null; } SND.sfx(j.k === 'kolos' ? 'kolos' : 'diep', { x: v.x, z: v.z }); klap(q.x, hoog ? q.y : WATER, q.z, (hoog ? 0.95 : 1.25) * s.R * g * (j.k === 'mega' ? 1.05 : 1), 0.4 + th, 6); return { q, L, hoog, th, H: hoog ? 0 : s.top, vast: 1, baan: 1, s: [v.x, j.y, v.z] };
+  }
+  function sprongStap(j, A, dt) {
+    const v = j.v, q = A.q; if (A.t < 0.4) { draai(v, q.x, q.z, 9, dt); j.y += (WATER - 7 * Math.min(1.6, j.g) - j.y) * Math.min(1, dt * 6); monFoam(null, v.x, v.z, j.s.W * j.g, 2); A.s = [v.x, j.y, v.z]; return false; }
+    if (!A.n) { A.n = 1; zet(j, 'sprong'); SND.sfx('brulgroot', { x: v.x, z: v.z }); j.jaw = 1; j.M.tf = 0; } const u = (A.t - 0.4) / A.th, y0 = j.y, S = A.s; if (u < 1 && Math.hypot(q.x - S[0], q.z - S[2]) > 3) draai(v, q.x, q.z, 12, dt);
+    if (!A.hoog) { const k = Math.min(1, u); v.x = lerpN(S[0], q.x, k); v.z = lerpN(S[2], q.z, k); j.y = lerpN(S[1], WATER - 4, k) + A.H * 4 * k * (1 - k); } else if (u < 1) { v.x = lerpN(S[0], q.x, u); v.z = lerpN(S[2], q.z, u); j.y = S[1] + (q.y - S[1]) * (1 - (1 - u) * (1 - u)); } else { const w = Math.min(1, u - 1); v.x = lerpN(q.x, A.L[0], w); v.z = lerpN(q.z, A.L[1], w); j.y = q.y - (q.y - WATER + 4) * w * w; j.jaw = 0; }
+    if ((y0 < WATER) !== (j.y < WATER)) { monPlons(v.x, v.z, Math.min(17, 6 * j.g + j.s.W * 0.4), 40); shake = Math.max(shake, 0.6); } if (u < (A.hoog ? 2 : 1)) return false; j.jaw = 0; const f = v.T.max * 0.5; v.vx = Math.sin(v.a) * f; v.vz = Math.cos(v.a) * f; v.speed = f; j.y = Math.min(j.y, WATER - 3); zet(j, 'rijdt'); return true;
+  }
+  function schaar(j, dub) { const M = j.M, v = j.v, q = doel(j, 40, 0.75, 13), TT = (dub === 2 ? 0.7 : 0.88) + (q.mens ? 0.35 : 0), l = Math.hypot(q.x - v.x, q.z - v.z) || 1, a = Math.atan2(q.x - v.x, q.z - v.z), [ex, ez] = l > 13 ? haal(j, q.x - Math.sin(a) * 12, q.z - Math.cos(a) * 12) : [v.x, v.z], d = Math.min(15.5, Math.hypot(q.x - ex, q.z - ez)), x = ex + Math.sin(a) * d, z = ez + Math.cos(a) * d; M.ks = dub === 2 ? 1 - M.ks : angDiff(v.a, a) > 0 ? 1 : 0; M.tx = x; M.tz = z; klap(x, Math.max(q.y, topY(x, z)), z, j.s.R, TT, 7, q); zet(j, 'rijdt'); zet(j, 'hef'); SND.sfx('brul', { x: v.x, z: v.z }); return { dub, a, s: [v.x, v.z], n: [ex, ez], T: TT, vast: 1, baan: 1 }; }
+  function schaarStap(j, A, dt) { const v = j.v, u = Math.min(1, A.t / A.T); v.x = lerpN(A.s[0], A.n[0], u); v.z = lerpN(A.s[1], A.n[1], u); v.a += angDiff(v.a, A.a) * Math.min(1, dt * 7); if (A.t > A.T - 0.17) zet(j, 'sla'); if (A.t < A.T + 0.25) return false; if (A.dub === 1) { const w = A.w; j.at = Object.assign(schaar(j, 2), { t: 0, w }); return false; } if (A.t < A.T + 0.5) return false; zet(j, 'rijdt'); return true; }
+  function greep(j, s, T) { const K = j.M, q = doel(j, 60 + K.S * 14, T, 26); if (q.mens) T += 0.45; const r = j.s.R * (0.5 + K.S * 0.5); if (q.y > WATER + 80) { flash('Zo hoog komen de armen niet', 1200); return null; } let x = q.x, z = q.z; for (let k = 0; k < 10 && gh(x, z) > -1; k++) { x = lerpN(x, K.x, 0.12); z = lerpN(z, K.z, 0.12); } klap(x, q.y, z, r, T, s, q); K.qx = x; K.qz = z; K.sl = T; SND.sfx('diep', { x: K.x, z: K.z }); return { x, y: q.y, z, T, up: q.vlieg, traag: 0.5 }; }
+  function greepStap(j, A, dt) { const K = j.M; if (A.t < A.T - 0.3) { if (Math.random() < dt * 55) monFoam(K, K.qx, K.qz, 6.5 * (0.5 + K.S * 0.5), 2); return false; } if (!A.n) { A.n = 1; K.sl = 0; K.up = A.up; K.vic = { x: A.x, y: A.y, z: A.z }; K.st = 'grab'; K.t = 0; SND.sfx('brulgroot', { x: K.x, z: K.z }); } A.traag = 0.1; const r = A.s2 || mpTarget(); if (r && A.t > A.T && Math.hypot(r.x - A.x, r.z - A.z) < 16) { K.vic.x = r.x; K.vic.y = r.y; K.vic.z = r.z; } if (A.t < A.T + 0.9) return false; K.vic = null; K.up = false; K.st = 'hunt'; K.t = 0; return true; }
+  function eigenStap(j, A, dt) {   // the creatures of the deep: their very own attack
+    const C = j.M, d = C.d, v = j.v, mt = d.mik * (A.q && A.q.mens ? 1.1 : 0.85), volgt = A.t < mt * (A.q && A.q.mens ? 0.35 : 0.55) || !C.mik; if (C.st === 'mik') {
+      const q = volgt ? A.q = doel(j, d.reach + 24, d.doe === 'boog' ? 1.6 : ['stoot', 'ram', 'nek', 'klem'].includes(d.doe) ? 0.45 : 0.35, Math.min(30, d.best)) : A.q; C.tgt = tgt(q); if (volgt) { C.mik = { x: q.x, y: Math.min(q.y, WATER - 1), z: q.z }; if (d.doe === 'boog') for (let k = 0; k < 8 && !deepAt(C.mik.x, C.mik.z, -7); k++) { C.mik.x = lerpN(C.mik.x, C.x, 0.2); C.mik.z = lerpN(C.mik.z, C.z, 0.2); } } draai(v, q.x, q.z, 8, dt); if (q.onder || d.r > 5) j.y += clamp(Math.min(q.y, WATER + j.s.op) - j.y, -18 * dt, 18 * dt); if (d.doe === 'boog' && Math.random() < dt * 70) monFoam(null, C.mik.x, C.mik.z, 10, 1);
+      if (A.t > mt) { C.a = v.a; C.st = 'aanval'; C.tm = 0; DIEP.begin(C); } return false;
+    }
+    const q = doel(j, d.reach + 30, 0, 30); if (q.r) C.tgt = tgt(q); A.los = 1; return C.tm > C.duur + 0.15 ? (C.st = 'rijdt', C.tm = 0, C.tgt = null, C.boog = null, true) : false;
+  }
+  // ---------- the body follows the rider
+  function volg(j, dt) {
+    const v = j.v, M = j.M, k = Math.min(1, dt * 10); let A = j.at; if (j.c === 'd' && A && A.los) { v.x = M.x; v.z = M.z; v.a = M.a; j.y = M.y; }
+    const wx = v.x - j.px, wz = v.z - j.pz; if (Math.abs(wx) > 400 || Math.abs(wz) > 400) { if (M.tr) for (const q of M.tr) { q[0] += wx; q[2] += wz; } if (M.W) for (const q of M.W) { q.x += wx; q.z += wz; } j.px = v.x; j.pz = v.z;
+      if (A) { A = j.at = null; j.jaw = 0; if (j.c === 'k') { M.vic = null; M.up = false; M.sl = 0; M.st = 'hunt'; } else { if (j.c === 'd') Object.assign(M, { tgt: null, boog: null, mik: null, x: v.x, z: v.z }); if (j.k === 'hydra') M.bij = M.lad = M.vuur = null; if (lucht(j)) M.mk = null; zet(j, 'rijdt'); } } }   // round the world: an attack that was going on stops
+    const d1 = Math.max(dt, 1e-3), vx = (v.x - j.px) / d1, vz = (v.z - j.pz) / d1, vy = (j.y - j.py) / d1, hs = Math.hypot(vx, vz), da = angDiff(j.pa, v.a) / d1; j.vy = vy; j.px = v.x; j.py = j.y; j.pz = v.z; j.pa = v.a; M.tm += j.c === 'd' || j.c === 'k' ? 0 : dt; if (A && A.baan) { v.vx = vx; v.vz = vz; }
+    if (j.c === 'z') {
+      M.x = v.x; M.z = v.z; M.y = j.y; M.jaw += (j.jaw - M.jaw) * k; const t_ = M.t; if (t_ === 'hydra') { M.a = v.a; M.zw += ((hs > 15 && gh(M.x, M.z) < -8 ? 1 : 0) - M.zw) * Math.min(1, dt * 1.6); const s0 = M.st; M.st = 'vecht'; M.vt = 0; const r = mpTarget(), n = r && Math.hypot(r.x - M.x, r.z - M.z) < 150; hydraKop(M, n ? r : null); M.st = s0 === 'rijdt' ? 'vecht' : s0; }
+      else if (t_ === 'krab') { M.a = v.a; M.vx = vx; M.vz = vz; M.sp = Math.min(hs, 34); M.zak = 0; if (M.ks === undefined) M.ks = 0; krabPoot(M); if (Math.random() < dt * hs * 0.6 && isWaterAt(M.x, M.z)) monFoam(M, M.x + rn(12), M.z + rn(9), 1, 1); }
+      else if (t_ === 'kwal') { M.vx = vx; M.vz = vz; M.pols = (M.pols || 0) + dt * (M.st === 'laad' ? 7 : 2.3 + hs * 0.08); if (M.st !== 'laad') M.laad = Math.max(0, (M.laad || 0) - dt * 2); if (M.st === 'rust' && M.tm > 0.5) M.st = 'rijdt'; }
+      else if (t_ === 'kolk') { const Rw = M.st === 'zuig' ? 36 : 15; M.R += clamp(Rw - M.R, -24 * dt, 17 * dt); M.D2 = 14.5 * Math.min(1, M.R / 30); if (Math.random() < dt * 40) { const a = Math.random() * 6.28; monFoam(M, M.x + Math.sin(a) * M.R * 0.8, M.z + Math.cos(a) * M.R * 0.8, 1, 1); } for (let n = heel(dt * 34); n > 0; n--) fx.add({ kind: 'spray', x: M.x + rn(2.4), y: WATER - 3, z: M.z + rn(2.4), vx: rn(3) + vx * 0.7, vy: 12 + Math.random() * 7, vz: rn(3) + vz * 0.7, s0: 1, s1: 2.2, life: 0.8, c: '#e8fbff', g: 22, floor: WATER - 8 }); }
+      else if (t_ === 'schild') { M.a = v.a; const st = M.st, e = Math.min(1, dt * 6); M.out += ((j.lok ? 0 : 1) - M.out) * Math.min(1, dt * 3.5); M.op += ((st === 'rek' ? 1 : st === 'snap' ? 0.2 : 0) - M.op) * e; M.hap += ((st === 'snap' && M.tm < 0.45 ? 1 : 0) - M.hap) * Math.min(1, dt * 16); M.jaw += ((st === 'rek' ? 1 : 0) - M.jaw) * Math.min(1, dt * 14); if (st === 'lok') M.y = WATER + 0.3; }
+      else if (t_ === 'worm') { M.y = gh(M.x, M.z); if (j.graaf > 0) j.graaf -= dt; if (!A) { const g = j.graaf > 0; M.vo = (M.vo || 0) + ((g ? 0 : 1) - (M.vo || 0)) * Math.min(1, dt * 4); M.tang = (M.tang || 0) + (0.15 - (M.tang || 0)) * k; M.ext = (M.ext || 0) + ((g ? 0 : 0.55) - (M.ext || 0)) * Math.min(1, dt * 5); M.tx += (Math.sin(v.a) * (4 + hs * 0.16) - M.tx) * Math.min(1, dt * 4); M.tz += (Math.cos(v.a) * (4 + hs * 0.16) - M.tz) * Math.min(1, dt * 4); M.ty += (12 - M.ty) * Math.min(1, dt * 4); zet(j, g ? 'graaf' : 'rijdt'); if (hs > 3) wormStof(M, dt * hs + Math.random() * 0.8); } }
+      else {   // the long ones, and the angler fish
+        const p = Math.atan2(vy, hs + (A && A.baan ? 2 : 9)), c = Math.cos(p); M.s = (M.s || 0) + hs * dt; const w = A ? 0 : 0.1 * Math.sin(M.s * 0.3), a = v.a + w; M.D.lerp(V1.set(Math.sin(a) * c, Math.sin(p), Math.cos(a) * c), Math.min(1, dt * (A ? 16 : 8))).normalize(); M.up.set(-Math.sin(a) * M.D.y, Math.max(0.05, Math.hypot(M.D.x, M.D.z)), -Math.cos(a) * M.D.y).normalize(); M.hump += ((!j.onder && !A && t_ === 'slang' ? 0.7 : 0) - M.hump) * Math.min(1, dt * 2.5); M.neck += (1 - M.neck) * k; M.lk += (0 - M.lk) * k; M.la = v.a;
+        if (t_ === 'vis') { M.sw = 3 + hs * 0.25; if (j.lok && A && A.t < 0.1) { j.lok = false; } M.zicht = j.lok ? 0 : 1; M.y = j.y = Math.max(j.y, gh(M.x, M.z) + 3.2 * M.gr); } else monPush(M);
+      }
+    } else if (j.c === 'k') { M.x = v.x; M.z = v.z; M.t += dt; const ty = M.st === 'grab' ? WATER - 5 * M.S : j.y; M.y += (ty - M.y) * Math.min(1, dt * 4); if (M.st !== 'grab') { M.st = 'hunt'; } M.goal = { x: M.x + Math.sin(v.a) * 40, z: M.z + Math.cos(v.a) * 40 }; M.g.rotation.y += angDiff(M.g.rotation.y, v.a) * Math.min(1, dt * 4); if (hs > 8 && Math.random() < dt * 20) monFoam(M, M.x, M.z, 9 * M.S, 1); }
+    else if (j.c === 'd') { if (!(A && A.los)) { M.x = v.x; M.z = v.z; M.y = j.y; M.a = v.a; M.vx = vx; M.vy = vy; M.vz = vz; } DIEP.rijd(M, dt); }
+    else {
+      M.x = v.x; M.z = v.z; M.y = j.y; M.a = v.a; M.vx = vx; M.vy = vy; M.vz = vz; M.jw = j.jaw; if (!A) M.grijp = M.duik = 0; M.pit += (clamp(Math.atan2(vy, hs + 14), -1.1, 0.9) - M.pit) * Math.min(1, dt * 6); M.rol += (clamp(-da * 0.3, -0.75, 0.75) - M.rol) * Math.min(1, dt * 4); if (j.wijd > 0) j.wijd -= dt; M.R = lerpN(M.R || 9, j.wijd > 0 ? 17 : 8, Math.min(1, dt * 5));
+      if (M.k === 'kwal') M.W.forEach((q, i) => { if (q.dead) { if (i) return; q.dead = false; } const r = i ? 9 + (i % 3) * 4 : 0, a = i * 2.4 + j.t * 0.4, e = Math.min(1, dt * (i ? 2.4 : 14)); q.s = Math.min(1, q.s + dt); q.uit -= dt; q.x += (M.x + Math.sin(a) * r - q.x) * e; q.y += (j.y + (i ? Math.sin(j.t + i) * 2.4 : 0) - q.y) * e; q.z += (M.z + Math.cos(a) * r - q.z) * e; if (Math.random() < dt * 1.2) bliksem(q, q.x + rn(6), q.y - 3 + rn(4), q.z + rn(6), 0.5); });
+    }
+    const z = v.zit, onder = !lucht(j) && (z ? z.y < WATER - 1 : false); v.y = lucht(j) ? j.y : j.k === 'hydra' || j.k === 'krab' ? Math.max(gh(v.x, v.z), WATER - 0.5) : j.k === 'worm' ? j.y + 4 : j.y > WATER + 3 || j.onder ? j.y : WATER - 0.5; v.depth = v.dep = onder ? WATER - z.y : 0; v.under = v.dep > 1.1; v.air = lucht(j);
+  }
+  function step(dt, play) {
+    klapStep(dt); vastStep(dt); const j = R.J; if (j && (pc !== j.v || j.v.dead || !mpOn() || realm !== 'earth')) { const v = j.v; los(); if (pc === v) { pc = null; ped = makeHero(); Object.assign(ped, { x: v.x, z: v.z, a: v.a }); movePed(ped, 0, 0, 0, 0.016); } }
+    if (!R.J) { const b = R.w = play ? zoek() : null; if (b) bijt(b, dt); else R.wt = 0; return; } if (!play) { volg(j, dt); return; } R.w = null; j.t += dt; if (j.boks > 0) boks(j, dt); if (R.J !== j) return; j.cf -= dt; j.cg -= dt;
+    const A = j.at; if (A) { A.t += dt; const w = AV[A.w]; if (w.stap(j, A, dt) && j.at === A) { j.at = null; j.jaw = 0; } } if (!lucht(j) && !(j.at && (j.at.baan || j.at.los))) diepte(j, dt); volg(j, dt);
+  }
+  // ---------- the buttons
+  function doe(w, veld) {
+    const j = R.J; if (!j || j.boks > 0 || state !== 'play' || paused || MP.wait > 0 || MP.downT > 0) return; if (j[veld] > 0 || j.at) return; const X = AV[j.s[w]]; if (j.lok && !['lok', 'eiland'].includes(j.s[w])) { j.lok = false; zet(j, 'rijdt'); }
+    const A = X.ga(j); if (!A) { j[veld] = 0.5; j[veld === 'cf' ? 'cF' : 'cG'] = 0.5; return; } j[veld] = X.cd; j[veld === 'cf' ? 'cF' : 'cG'] = X.cd; if (!A.kort || A.t === undefined) j.at = Object.assign(A, { t: 0, w: j.s[w] }); mpSend();
+  }
+  const vuur = () => doe('F', 'cf'), kracht = () => doe('G', 'cg');
+  function knoppen() { const j = R.J; if (!j) return ['', '']; const g = j.s.G; return [j.c === 'd' ? { drietand: 'Drietand', web: 'Web', stekels: 'Stekels', stoot: 'Steken', inkt: 'Inkt', ram: 'Rammen', schok: 'Schok', straal: 'Waterstraal', zwerm: 'Zwerm', bol: 'Stekels', vuist: 'Vuistslag', staart: 'Staartslag', rol: 'Rollen', nek: 'Nekbeet', klem: 'Kaken', zaag: 'Zagen', boog: 'Springen' }[j.M.d.doe] || 'Aanval' : AV[j.s.F].n, g === 'spuw' ? j.beurt % 2 ? 'Gif spuwen' : 'Vuur spuwen' : g === 'lok' ? j.lok ? 'Laat je zien' : 'Lokken' : g === 'eiland' ? j.lok ? 'Opstaan' : 'Eiland' : AV[g].n]; }
+  const laad = () => { const j = R.J; return j ? [clamp(j.cf / j.cF * 100, 0, 100), clamp(j.cg / j.cG * 100, 0, 100)] : [0, 0]; };
+  function actie() {   // the E button
+    if (R.uit) return false; if (pc && pc.zm) { const j = R.J; if (j && (j.boks > 0 || (j.at && j.at.baan))) return true; eraf(false); return true; } if (ped && ped.air && !ped.fly && !(R.w && R.w.id[0] === 'l') && !(R.w && ped.y < WATER + 14)) return false; const b = zoek(); if (!b) return false; op(b); return true;
+  }
+  const tekst = () => pc && pc.zm ? 'Eraf springen (E)' : R.w ? 'Berijden: ' + naam(R.w).replace(/^De /, '') + ' (E)' : '';
+  const gevaar = () => { const p = R.kl.length && mij(); return p && R.kl.some(k => k.echt && k.t < k.T && Math.hypot(k.x - p.x, k.z - p.z) < k.r + 6 && Math.abs(k.y - lijfY(p)) < 16) ? 'Weg uit de ring!' : R.vast ? 'Vastgepakt! Hij laat je zo los' : ''; };
+  // ---------- where you sit: after the monster has been drawn
+  function plek(v, q) {
+    const M = q.c === 'l' ? (v === pc ? v.zm : LUCHT.U.S && LUCHT.U.S.rid && LUCHT.U.S.k === q.id.slice(1) ? LUCHT.U.S : null) : q.M; if (!M) return null; const s = q.s, g = M.gr || 1; let E = null, P = null, sc = 1; v.zp = 0; v.zr = 0;
+    if (q.c === 'z' && M.t === 'kolk') return M.m && M.m.root.visible ? V2.set(M.x, WATER + 1.4 + Math.sin(MON.t * 3) * 0.4, M.z) : null;
+    if (q.id === 'lkwal') { const o = M.W[0]; return o && !o.dead && o.s > 0.1 ? V2.set(o.x, o.y + 2.6, o.z) : null; } if (q.id === 'lzwerm') return V2.set(M.x, M.y + 2.2, M.z);
+    if (q.c === 'z') { E = M.m; if (!E || !E.root.visible) return null; if (M.P && M.t !== 'vis') { P = M.P; sc = M.t === 'worm' ? 1 : g; } } else if (q.id === 'lslang') { E = LUCHT.model('slang', v === pc); P = E && E.P; } else if (q.c === 'l') E = LUCHT.model(M.k, v === pc);
+    if (P) {
+      const n = P.length, i = q.k === 'worm' ? 2 : clamp(Math.round(s.u * (n - 1)), 2, n - 3), a = P[i - 1], b = P[i + 1], o = P[i]; let tx = a[0] - b[0], ty = a[1] - b[1], tz = a[2] - b[2]; const l = Math.hypot(tx, ty, tz) || 1; tx /= l; ty /= l; tz /= l; const eel = dik(E), rr = (eel ? eel.rr[Math.min(i, eel.rr.length - 1)] * (eel.wy || 1) : 1.6) * sc * 0.94; let ux, uy, uz; if (q.k === 'worm') { ux = -Math.sin(v.a) * 0.6; uy = 0.6; uz = -Math.cos(v.a) * 0.6; } else { ux = -tx * ty; uy = 1 - ty * ty; uz = -tz * ty; if (uy < 0.03) { ux = -Math.sin(v.a); uy = 0.05; uz = -Math.cos(v.a); } } const m = Math.hypot(ux, uy, uz) || 1;
+      v.zp = clamp(-Math.asin(clamp(ty, -1, 1)), -1.25, 1.25); return V2.set(M.x + o[0] * sc + ux / m * rr, M.y + o[1] * sc + uy / m * rr, M.z + o[2] * sc + uz / m * rr);
+    }
+    const root = q.c === 'k' ? M.g : q.c === 'd' ? M.m && M.m.root : E && E.root; if (!root || !root.visible) return null; const z0 = q.c === 'd' ? { wachter: -1.2, inktvis: -3.5 }[q.k] || 0 : s.u < 0 || s.u > 1 ? s.u : 0, key = q.c === 'k' ? 'kraken' : q.k; root.updateMatrixWorld(true); const sch = root.getWorldScale(V1).y; if (HOOG[key] === undefined) HOOG[key] = meet(root, z0, key); const h = HOOG[key]; if (q.c === 'l') { v.zp = -M.pit; v.zr = M.rol; } else if (q.c === 'd') v.zp = -M.pitch; return root.localToWorld(V2.set(0, h * 1, z0 / (key === 'hydra' ? 1 : 1)));
+  }
+  const EEL = new WeakMap(); function dik(E) { let e = EEL.get(E); if (e === undefined) { e = null; E.root.traverse(o => { if (!e && o.userData && o.userData.eel) e = o.userData.eel; }); EEL.set(E, e); } return e; }
+  function meet(root, z0, key) {   // how high its back is there: feel from above, once
+    const top = root.localToWorld(V1.set(0, 90, z0)).clone(); DOWN.set(0, -1, 0).transformDirection(root.matrixWorld); RC.set(top, DOWN); RC.far = 1e4; let L = []; try { L = RC.intersectObject(root, true).filter(o => o.object.visible); } catch (e) { } if (!L.length) return key === 'kraken' ? 18 : 3; return root.worldToLocal(L[0].point.clone()).y;
+  }
+  function draw(dt) {
+    const L = []; if (R.J && pc === R.J.v) L.push(pc); if (MP && MP.remote && MP.remote.T.rij) L.push(MP.remote);
+    for (const v of L) {
+      const q = info(v.zid), p = q && plek(v, q), eigen = v === pc; if (!p) { if (!eigen || !q) { v.g.visible = false; } if (eigen && !v.zit) v.zit = { x: v.x, y: v.y + 3, z: v.z }; if (eigen) v.g.position.set(v.x + (v.zo ? v.zo[0] : 0), v.y + (v.zo ? v.zo[1] : 3), v.z + (v.zo ? v.zo[2] : 0)); continue; }
+      if (q.c === 'z' && (q.M.st === 'lok' || q.M.st === 'graaf') && !eigen) { v.g.visible = false; continue; } let { x, y, z } = p; const j = eigen && R.J; if (j && j.van && j.t < 0.45) { const u = j.t / 0.45, e = u * u * (3 - 2 * u), h = Math.sin(u * Math.PI) * 5; x = lerpN(j.van.x, x, e); y = lerpN(j.van.y, y, e) + h; z = lerpN(j.van.z, z, e); }
+      if (eigen) v.g.visible = true; v.zit = { x, y, z }; v.zo = [x - v.x, y - v.y, z - v.z]; v.g.position.set(x, y, z); v.g.rotation.set(v.zp || 0, v.a, v.zr || 0); if (v.rider) v.rider.visible = !(eigen && FP.on);
+    }
+  }
+  function kader(v) { const o = v.zo || [0, 2, 0]; v.g.position.set(v.x + o[0], v.y + o[1], v.z + o[2]); v.g.rotation.set(v.zp || 0, v.a, v.zr || 0); }   // before the monster itself is drawn: the place of the previous picture
+  // ---------- the screen of the thief
+  function vreemd(v, id) { if (typeof id === 'string' && v.zid !== id && vorm(v, id)) { const n = info(id).n; if (MP.role === 'boef' && !(R.zg[id] > t)) { R.zg[id] = t + 12; flash(`De politie rijdt op ${kort(n)}!`, 2400); SND.sfx('brulgroot', { x: v.x, z: v.z }); } } }
+  function kolosZuig(M, dt) {   // the ridden Kolos breathes in
+    stroom(M, dt); const p = mij(); if (!p || p.air || p.fly) return; const dx = M.x + M.D.x * 14 - p.x, dz = M.z + M.D.z * 14 - p.z, d = Math.hypot(dx, dz) || 1; if (d > 105 || !isWaterAt(p.x, p.z) || -(dx * M.D.x + dz * M.D.z) / d < 0.7) return; const f = (p === ped ? 8 : 15) * dt / d; if (gh(p.x + dx * f, p.z + dz * f) < -1.5) { p.x += dx * f; p.z += dz * f; } if (d < 12 && !(M.S.heet > 0)) { M.S.heet = 2.6; monBite(M, p, 0.28, 170); }
+  }
+  function reset() { if (R.J) { const v = R.J.v; los(); if (pc === v) pc = null; } R.kl.length = 0; R.vast = null; R.w = null; R.wt = 0; R.zg = {}; }
+  const ZOOM = { kolos: 0.42, hydra: 0.42, koning: 0.55, mega: 0.52, lev: 0.62, kraken: 0.5, schild: 0.55, kolk: 0.55, ijs: 0.62, krab: 0.68, walvis: 0.62 };
+  const zoom = () => { const j = R.J; return !j ? 0.7 : lucht(j) ? 0.56 : (ZOOM[j.k] || 0.74) * (j.at && j.at.w === 'sprong' ? 0.86 : 1); };
+  return { R, SP, AV, KT, info, vorm, stuur, schuif, step, draw, kader, duik, vuur, kracht, knoppen, laad, actie, tekst, gevaar, eraf, au, neemKlap, vreemd, kolosZuig, mij, reset, zoom, zoek, op, los };
 })();
 
 // ================= the Sun Disc: the power you keep for ever once you have found the great treasure =================
@@ -14342,7 +14674,7 @@ const POW = {
     end(v) { if (v.beam) scene.remove(v.beam); for (const o of v.hold || []) { o.held = null; if (o.dead || o.done) continue; if (o.T) o.fall = { vx: v.vx * 0.7 + rn(16), vy: 5, vz: v.vz * 0.7 + rn(16) }; else knock(o); } v.hold = []; } },
 };
 function usePower() {
-  if (ped) { supUse(); return; } if (state !== 'play' || paused || shopOpen || !pc) return; const v = pc, P = POW[v.type]; if (!P || PWV) return;
+  if (ped) { supUse(); return; } if (state !== 'play' || paused || shopOpen || !pc) return; if (pc.zm) { ZR.kracht(); return; } const v = pc, P = POW[v.type]; if (!P || PWV) return;
   if (v.pcd > 0) { flash(P.n + ' laadt op… nog ' + Math.ceil(v.pcd) + ' s', 900); return; }
   const ok = P.can ? P.can(v) : true; if (!ok) return; if (ok === 'free') return;
   PWV = v; v.pon = P.dur; v.aim = null; flash(P.n + '!', 1100); if (!v.ph) crime(2); if (P.start) P.start(v);
@@ -14909,7 +15241,7 @@ function frame(now) {
   const dtF = dt;
   for (const c of DEC.length ? cars.concat(DEC) : MP && MP.dec && MP.dec.length ? cars.concat(MP.dec) : cars) {
     if (c.dead) continue; const dt = c === pc ? dtF : dtF * SLOW;
-    c.g.position.set(c.x, c.y, c.z);
+    c.g.position.set(c.x, c.y, c.z); if (c.T.rij) { ZR.kader(c); continue; }
     let pitch = 0, roll = 0;
     if (c.vorm) [pitch, roll] = mantaFrame(c, dt, T2);
     else if (isGround(c.kind) || (c.kind === 'plane' && !c.air)) {
@@ -14968,7 +15300,7 @@ function frame(now) {
   if (m) {
     const vx = m.vx || 0, vz = m.vz || 0, lk = pc && pc.air ? 0.8 : 0.35;
     if (!HOUSE) { look.x += (m.x + vx * lk - look.x) * Math.min(1, dt * 5); look.z += (m.z + vz * lk - look.z) * Math.min(1, dt * 5); look.y += ((m.y || 0) - look.y) * Math.min(1, dt * 4); }
-    zoomT = ped ? (ped.fly ? 0.8 : 1.4) : pc.vorm ? (pc.vorm === 'lucht' ? 0.6 : 0.78) : pc.type === 'mech' ? (pc.fly ? 0.5 : 0.8) : pc.kind === 'rocket' ? (pc.ph === 'space' ? 0.6 : pc.ph === 'pad' ? 0.9 : 0.55) : pc.kind === 'plane' && pc.air ? (pc.type === 'jet' ? 0.42 : 0.55) : pc.dragon ? (pc.air ? 0.46 : 0.62) : pc.kind === 'heli' && pc.air ? (pc.rug || pc.vleug ? 0.76 : 0.65) : pc.kind === 'boat' || pc.kind === 'sub' ? 0.85 : pc.type === 'loco' || pc.ry !== undefined ? 0.8 : pc.kind === 'hover' ? 0.85 : pc.type === 'f1' ? 0.8 : 1;
+    zoomT = ped ? (ped.fly ? 0.8 : 1.4) : pc.zm ? ZR.zoom() : pc.vorm ? (pc.vorm === 'lucht' ? 0.6 : 0.78) : pc.type === 'mech' ? (pc.fly ? 0.5 : 0.8) : pc.kind === 'rocket' ? (pc.ph === 'space' ? 0.6 : pc.ph === 'pad' ? 0.9 : 0.55) : pc.kind === 'plane' && pc.air ? (pc.type === 'jet' ? 0.42 : 0.55) : pc.dragon ? (pc.air ? 0.46 : 0.62) : pc.kind === 'heli' && pc.air ? (pc.rug || pc.vleug ? 0.76 : 0.65) : pc.kind === 'boat' || pc.kind === 'sub' ? 0.85 : pc.type === 'loco' || pc.ry !== undefined ? 0.8 : pc.kind === 'hover' ? 0.85 : pc.type === 'f1' ? 0.8 : 1;
   }
   if (m && !HOUSE && !FP.on) for (const M of SEAM) if (M.t === 'mega' && (M === MON.m || M.spook) && hunts(M) && M.st !== 'kom' && !isDown(m) && Math.hypot(M.x - m.x, M.z - m.z) < 150) zoomT = Math.min(zoomT, ped ? 0.8 : 0.6); else if (M.t === 'hydra' && (M.st === 'op' || M.st === 'vecht') && (M === MON.m || M.spook) && Math.hypot(M.x - m.x, M.z - m.z) < 170) zoomT = Math.min(zoomT, ped ? 0.6 : 0.5);
   if (HOUSE && m) { const q = houseView(), k = Math.min(1, dt * 5); look.x += (q[0] - look.x) * k; look.y += (q[1] - look.y) * k; look.z += (q[2] - look.z) * k; }
@@ -14983,7 +15315,7 @@ function frame(now) {
   }
   cam.updateMatrixWorld(); if (HOUSE) houseFrame(dt); fx.update(paused && !mpOn() ? 0 : dt * (SLOW < 1 ? 0.4 : 1), CAM);
   ART.CLOUD.value.x = -T2 * 0.05; ART.CLOUD.value.y = T2 * 0.012;
-  if (waterU) waterU.uT.value = T2; seaFrame(paused && !mpOn() ? 0 : dt, T2); monDraw(paused && !mpOn() ? 0 : dt, T2); DIEP.draw(paused && !mpOn() ? 0 : dt, T2); LUCHT.draw(paused && !mpOn() ? 0 : dt, T2);
+  if (waterU) waterU.uT.value = T2; seaFrame(paused && !mpOn() ? 0 : dt, T2); monDraw(paused && !mpOn() ? 0 : dt, T2); DIEP.draw(paused && !mpOn() ? 0 : dt, T2); LUCHT.draw(paused && !mpOn() ? 0 : dt, T2); ZR.draw(dt);
   // HUD
   if (state !== 'loading') {
     if (!mpOn()) put('score', score().toLocaleString('nl-NL'));
@@ -15006,23 +15338,25 @@ function frame(now) {
       else if (HOUSE) { const s = nearSpot(), n = HOUSE.hide ? 'Kom tevoorschijn' : s && spotName(s); act = n ? n + ' (E)' : ''; }
       else if (nearTrain()) act = 'Instappen: Trein';
       else { const c = nearCar(), h = c || (DOORM.s && !ped.fly) ? null : hookCar(); if (h) act = 'Enterhaak: ' + h.T.name; if (c) act = (c.role === 'traffic' || c.police ? 'Stelen: ' : c.T.animal || c.dragon ? 'Opstappen: ' : 'Instappen: ') + c.T.name; }
+      const zt = ZR.tekst(); if (zt) act = zt;
     }
     if (fireHeld || keys.f) playerFire();
-    $('fire').style.setProperty('--cd', (fireT > 0 ? Math.min(100, fireT / fireMax() * 100) : 0).toFixed(1) + '%');
+    $('fire').style.setProperty('--cd', (pc && pc.zm ? ZR.laad()[0] : fireT > 0 ? Math.min(100, fireT / fireMax() * 100) : 0).toFixed(1) + '%');
     if (realm === 'space' && pc && (pc.kind === 'rocket' || pc.type === 'pufo') && pc.ph === 'space') $('spacebar').textContent = (pc.dest === 'moon' ? 'Naar de maan ' : 'Naar de aarde ') + Math.min(100, Math.floor(pc.spaceT / pc.dur * 100)) + '%' + (keys.u ? ' · turbo' : '');
     if (realm === 'tunnel') { const m = me(), T = m && tubeAt(m.x, m.z); if (T) { const al = tubeAl(T, m), fw = Math.abs(angDiff(m.a, Math.atan2(T.ux, T.uz))) < 1.571, tx = `Zeetunnel · nog ${Math.max(0, Math.round((fw ? T.L - al : al) / 10) * 10)} m naar ${isleName(fw ? T.ib : T.ia)}`; if ($('spacebar').textContent !== tx) $('spacebar').textContent = tx; } }
-    if (realm === 'earth') { const mt = state === 'play' ? monText() || LUCHT.text() || DIEP.text() || HOL.tx : '', on = mt || (state === 'play' && UW.p && UW.p.under && UW.p === me()), e = $('spacebar'), tx = mt || (on ? seaText() + DIEP.hint(UW.p) : ''); if (tx !== frame.sx) { frame.sx = tx; e.textContent = tx; e.style.display = on ? 'block' : 'none'; } } else frame.sx = null;
+    if (realm === 'earth') { const mt = state === 'play' ? ZR.gevaar() || monText() || LUCHT.text() || DIEP.text() || HOL.tx : '', on = mt || (state === 'play' && UW.p && UW.p.under && UW.p === me()), e = $('spacebar'), tx = mt || (on ? seaText() + DIEP.hint(UW.p) : ''); if (tx !== frame.sx) { frame.sx = tx; e.textContent = tx; e.style.display = on ? 'block' : 'none'; } } else frame.sx = null;
     const fv = state === 'play' && playerGun() ? 'block' : 'none'; if ($('fire').style.display !== fv) $('fire').style.display = fv;
-    const ft = playerGun() === 'rifle' ? 'Schiet (F)' : pc && pc.T.gun === 'shell' ? 'Vuur (F)' : pc && pc.T.gun === 'bullet' ? 'Schiet (F)' : pc && pc.T.gun === 'torpedo' ? 'Torpedo (F)' : pc && pc.T.gun === 'laser' ? 'Laser (F)' : pc && pc.T.gun === 'fireball' ? 'Vuur (F)' : pc && pc.T.gun === 'acid' ? 'Gif (F)' : 'Raket (F)'; if (ft !== lastFt) { lastFt = ft; $('fire').textContent = noKey(ft); }
-    const PW = state === 'play' && pc && POW[pc.type], SD = state === 'play' && ped && !HOUSE && !ped.ride && realm !== 'space' && SUPD[SUP.id], wv = PW || SD ? 'block' : 'none', wb = $('pow'); if (wb.style.display !== wv) wb.style.display = wv;
+    const zk = pc && pc.zm ? ZR.knoppen() : null, ft = zk ? zk[0] + ' (F)' : playerGun() === 'rifle' ? 'Schiet (F)' : pc && pc.T.gun === 'shell' ? 'Vuur (F)' : pc && pc.T.gun === 'bullet' ? 'Schiet (F)' : pc && pc.T.gun === 'torpedo' ? 'Torpedo (F)' : pc && pc.T.gun === 'laser' ? 'Laser (F)' : pc && pc.T.gun === 'fireball' ? 'Vuur (F)' : pc && pc.T.gun === 'acid' ? 'Gif (F)' : 'Raket (F)'; if (ft !== lastFt) { lastFt = ft; $('fire').textContent = noKey(ft); }
+    const PW = state === 'play' && pc && POW[pc.type], SD = state === 'play' && ped && !HOUSE && !ped.ride && realm !== 'space' && SUPD[SUP.id], ZK = state === 'play' && pc && pc.zm, wv = PW || SD || ZK ? 'block' : 'none', wb = $('pow'); if (wb.style.display !== wv) wb.style.display = wv;
     if (SD) { const tx = noKey((ped.fly ? (ped.down ? 'Niet landen' : 'Landen') : SD.n) + ' (G)'), on = !!ped.fly || SUP.on > 0; if (wb.textContent !== tx) wb.textContent = tx; wb.classList.toggle('on', on); wb.style.setProperty('--cd', (SD.top ? 100 - SUP.e * 100 : SUP.on > 0 ? 100 - SUP.on / SD.dur * 100 : SUP.cd / (SD.cd + SD.dur) * 100).toFixed(1) + '%'); }
+    if (ZK) { const tx = noKey(ZR.knoppen()[1] + ' (G)'); if (wb.textContent !== tx) wb.textContent = tx; wb.classList.toggle('on', !!ZR.R.J && !!ZR.R.J.lok); wb.style.setProperty('--cd', ZR.laad()[1].toFixed(1) + '%'); }
     if (PW) { const tx = noKey(PW.n + ' (G)'), on = PWV === pc; if (wb.textContent !== tx) wb.textContent = tx; wb.classList.toggle('on', on); wb.style.setProperty('--cd', (on ? 100 - pc.pon / PW.dur * 100 : pc.pcd > 0 ? Math.min(100, pc.pcd / PW.cd * 100) : 0).toFixed(1) + '%'); }
     { const zb = $('zon'), zv = state === 'play' && ZON.lv() && !HOUSE ? 'block' : 'none'; if (zb.style.display !== zv) zb.style.display = zv; if (zv === 'block') zb.style.setProperty('--cd', (ZON.Z.cd / ZON.vol() * 100).toFixed(1) + '%'); }
     const jv = state === 'play' && ped && !(HOUSE && (HOUSE.hide || HOUSE.rit)) && !ped.swim && !ped.ride && !ped.fly && realm !== 'space' ? 'block' : 'none'; if ($('jump').style.display !== jv) $('jump').style.display = jv;
-    const lv = state === 'play' && pc && (((pc.kind === 'heli' || pc.kind === 'plane') && (pc.air || pc.dragon || pc.vleug) && !pc.ph) || pc.type === 'mech' || (pc.vorm && realm !== 'tunnel') || (pc.type === 'pufo' && realm === 'moon' && !pc.ph)) ? 'block' : 'none'; if ($('land').style.display !== lv) $('land').style.display = lv;
+    const lv = state === 'play' && pc && !pc.zm && (((pc.kind === 'heli' || pc.kind === 'plane') && (pc.air || pc.dragon || pc.vleug) && !pc.ph) || pc.type === 'mech' || (pc.vorm && realm !== 'tunnel') || (pc.type === 'pufo' && realm === 'moon' && !pc.ph)) ? 'block' : 'none'; if ($('land').style.display !== lv) $('land').style.display = lv;
     if (lv === 'block') { const tx = noKey(pc.type === 'mech' ? (pc.fly ? 'Landen' : 'Jetpack') + ' ' + Math.floor(pc.jf * 100) + '% (L)' : pc.type === 'pufo' && realm === 'moon' && !pc.air ? 'Naar aarde (L)' : pc.type === 'pufo' && realm === 'moon' ? 'Naar aarde (L)' : (pc.dragon || pc.vleug || pc.vorm) && !pc.air ? 'Vliegen (L)' : pc.landing ? 'Niet landen (L)' : 'Landen (L)'); if ($('land').textContent !== tx) $('land').textContent = tx; }
-    const dq = state === 'play' && canDive(ped) && (ped.dive || diveRoom(ped) > 2), dv = dq || (state === 'play' && pc && (pc.kind === 'sub' || (pc.vorm === 'lucht' && isWaterAt(pc.x, pc.z) && gh(pc.x, pc.z) < -7))) ? 'block' : 'none'; if ($('dive').style.display !== dv) $('dive').style.display = dv;
-    if (dv === 'block') { const tx = noKey(!dq && subKan(pc) ? 'Dieper (Q)' : (dq ? ped.dive : pc.diveT > 0) ? 'Boven (Q)' : 'Duiken (Q)'); if ($('dive').textContent !== tx) $('dive').textContent = tx; }
+    const dq = state === 'play' && canDive(ped) && (ped.dive || diveRoom(ped) > 2), dv = dq || (state === 'play' && pc && (!pc.zm || !ZR.R.J || !ZR.R.J.s.boven) && (pc.kind === 'sub' || (pc.vorm === 'lucht' && isWaterAt(pc.x, pc.z) && gh(pc.x, pc.z) < -7))) ? 'block' : 'none'; if ($('dive').style.display !== dv) $('dive').style.display = dv;
+    if (dv === 'block') { const tx = noKey(!dq && subKan(pc) ? 'Dieper (Q)' : (dq ? ped.dive : pc.zm ? ZR.R.J && ZR.R.J.onder : pc.diveT > 0) ? 'Boven (Q)' : 'Duiken (Q)'); if ($('dive').textContent !== tx) $('dive').textContent = tx; }
     const gw = MP ? agentWant() : null, gv = gw ? 'block' : 'none', gb = $('mpgo'); if (gb.style.display !== gv) gb.style.display = gv;
     if (gw) { const tx = noKey(gw[1] + ' (R)'); if (gb.textContent !== tx) gb.textContent = tx; gb.style.opacity = MP.swT > 0 ? 0.55 : 1; }
     const hb = $('house'), ht = state !== 'play' ? '' : HOUSE ? (atMat() ? 'Naar buiten (I)' : '') : DOORM.s ? 'Naar binnen (I)' : ''; if (ht !== frame.ht) { frame.ht = ht; hb.textContent = noKey(ht); hb.style.display = ht ? 'block' : 'none'; }
@@ -15119,7 +15453,7 @@ function mpSend() {
   const p = { v: 1, ver: VERSIE, code: MP.code, n: MP.n = (MP.n + 1) % 1000, role: MP.role, veh: MP.veh, ready: MP.ready, phase: MP.phase, seed: MP.seed, mid: MP.mid, res: MP.res || null, why: MP.why || null, ft: MP.res ? Math.round(Math.max(0, MP.t - MP_HEAD)) : null };
   if (MP.on) {
     const m = me();
-    if (m) Object.assign(p, { x: +m.x.toFixed(2), y: +(m.y || 0).toFixed(2), z: +m.z.toFixed(2), a: +m.a.toFixed(3), t: pc ? pc.type : 'ped', vf: (pc && pc.vorm) || null, c: pc ? pc.col || null : null, sw: !!(ped && ped.swim), dv: ped ? +(ped.dep || 0).toFixed(1) : 0, su: ped && ped.suit ? 1 : 0, vx: +(m.vx || 0).toFixed(1), vz: +(m.vz || 0).toFixed(1), gh: PU.ghost > 0 || (hidden() && !DEC.length) || (HOUSE && HOUSE.hide) ? 1 : 0, tc: MP.tc || 0, fq: UP.fins || pakAan() ? 1 : 0, tk: pc && pc.tik > 0 ? Math.ceil(pc.tik) : 0, mx: pc ? +(pc.T.max * (UP.nitro && isGround(pc.kind) ? 1.2 : 1)).toFixed(1) : 0, xp: MP.xp || 0, sh: MP.sh ? MP.sh.n : 0, sk: MP.sh ? MP.sh.k : null, sa: MP.sh ? MP.sh.a : 0, se: MP.sh ? MP.sh.e : 0, pw: PWV && PWV === pc ? 1 : 0, tr: ped && ped.ride ? treinPak(ped.ride) : null, dr: dierPak(), vd: DEC.length ? DEC.map(q => [af1(q.x), af1(q.y), af1(q.z), af2(q.a)]) : null, dmg: Math.round(MP.dmg), hp: Math.round(hp), rl: mpRl(), ds: realm === 'space' && pc ? pc.dest || null : null, sl: MP.sl || 0, zs: af2(ZON.snel()), hk: mpHuis(), hx: HOUSE ? af1(HOUSE.out.x) : null, hz: HOUSE ? af1(HOUSE.out.z) : null, hd: HOUSE && HOUSE.hide ? 1 : null }, spookPak());
+    if (m) Object.assign(p, { x: +m.x.toFixed(2), y: +(m.y || 0).toFixed(2), z: +m.z.toFixed(2), a: +m.a.toFixed(3), t: pc ? pc.type : 'ped', vf: (pc && (pc.vorm || pc.zid)) || null, c: pc ? pc.col || null : null, sw: !!(ped && ped.swim), dv: ped ? +(ped.dep || 0).toFixed(1) : 0, su: ped && ped.suit ? 1 : 0, vx: +(m.vx || 0).toFixed(1), vz: +(m.vz || 0).toFixed(1), gh: PU.ghost > 0 || (hidden() && !DEC.length) || (HOUSE && HOUSE.hide) ? 1 : 0, tc: MP.tc || 0, fq: UP.fins || pakAan() ? 1 : 0, tk: pc && pc.tik > 0 ? Math.ceil(pc.tik) : 0, mx: pc ? +(pc.T.max * (UP.nitro && isGround(pc.kind) ? 1.2 : 1)).toFixed(1) : 0, xp: MP.xp || 0, sh: MP.sh ? MP.sh.n : 0, sk: MP.sh ? MP.sh.k : null, sa: MP.sh ? MP.sh.a : 0, se: MP.sh ? MP.sh.e : 0, pw: PWV && PWV === pc ? 1 : 0, tr: ped && ped.ride ? treinPak(ped.ride) : null, dr: dierPak(), vd: DEC.length ? DEC.map(q => [af1(q.x), af1(q.y), af1(q.z), af2(q.a)]) : null, dmg: Math.round(MP.dmg), hp: Math.round(hp), rl: mpRl(), ds: realm === 'space' && pc ? pc.dest || null : null, sl: MP.sl || 0, zs: af2(ZON.snel()), hk: mpHuis(), hx: HOUSE ? af1(HOUSE.out.x) : null, hz: HOUSE ? af1(HOUSE.out.z) : null, hd: HOUSE && HOUSE.hide ? 1 : null }, spookPak());
   }
   MP.ch.presence(p).catch(() => { });
 }
@@ -15210,11 +15544,11 @@ function mpEv(k, ...a) { if (!mpOn()) return; MP.en = (MP.en || 0) + 1; const L 
 function spookPak() {   // everything that is after me
   const q = { sm: null, km: null, am: null, dm: null, ev: MP.ev && MP.ev.length ? MP.ev : null }; if (HOUSE || realm !== 'earth') return q;
   const S = [], K = [];
-  for (const M of SEAM) {
-    if (M.spook || S.length > 1 || M.x > 9e4 || !(M === MON.m || M.st === 'weg' || M.st === 'rijs' || M.eig || M.jaagt)) continue; const o = { i: M.i, s: M.st, t: af2(M.tm), p: [af1(M.x), af1(M.y), af1(M.z)], d: [af3(M.D.x), af3(M.D.y), af3(M.D.z)], j: af2(M.jaw), g: af2(M.gr), v: ZV[M.t].map(k => af2(+M[k.split(':')[0]])) };
+  for (const M of [...SEAM.filter(M => M.rij), ...SEAM.filter(M => !M.rij)]) {
+    if (M.spook || S.length > 1 || M.x > 9e4 || !(M.rij || M === MON.m || M.st === 'weg' || M.st === 'rijs' || M.eig || M.jaagt)) continue; const o = { i: M.i, s: M.st, t: af2(M.tm), p: [af1(M.x), af1(M.y), af1(M.z)], d: [af3(M.D.x), af3(M.D.y), af3(M.D.z)], j: af2(M.jaw), g: af2(M.gr), v: ZV[M.t].map(k => af2(+M[k.split(':')[0]] || 0)), r: M.rij ? 1 : 0 };
     if (M.sp && typeof M.sp === 'object') o.o = [af1(M.sp.x), af1(M.sp.z), M.pl && M.pl.up ? af1(preyHoog()) : 0]; if (M.t === 'hydra') { o.k = M.kop; o.l = M.lad ? [M.lad.k, af2(M.lad.t)] : null; o.b = M.bij ? [M.bij.k, af2(M.bij.t), af1(M.bij.x), af1(M.bij.z)] : null; o.f = M.vuur ? [af2(M.vuur.t), af2(M.vuur.a0), af2(M.vuur.a1), af1(M.vuur.d)] : null; } S.push(o);
   }
-  for (const R of KRS) if (!R.spook && (R.st === 'dive' || (R.st === 'hunt' || R.st === 'grab') && pc && (R.prey === pc || R.vic === pc))) K.push([R.k, R.st, af2(R.t), af1(R.x), af1(R.y), af1(R.z), R.up ? 1 : 0, R.sl > 0 ? 1 : 0, af1(R.qx), af1(R.qz)]);
+  for (const R of KRS) if (R.rij) K.unshift([R.k, R.st, af2(R.t), af1(R.x), af1(R.y), af1(R.z), R.up ? 1 : 0, R.sl > 0 ? 1 : 0, af1(R.vic ? R.vic.x : R.qx), af1(R.vic ? R.vic.z : R.qz), 1, af1(R.vic ? R.vic.y : 0)]); else if (!R.spook && (R.st === 'dive' || (R.st === 'hunt' || R.st === 'grab') && pc && (R.prey === pc || R.vic === pc))) K.push([R.k, R.st, af2(R.t), af1(R.x), af1(R.y), af1(R.z), R.up ? 1 : 0, R.sl > 0 ? 1 : 0, af1(R.qx), af1(R.qz)]);
   if (S.length) q.sm = S; if (K.length) q.km = K.slice(0, 2); q.am = LUCHT.pak(); q.dm = DIEP.pak(); return q;
 }
 const preyHoog = () => { const m = me(); return m ? m.y || 0 : 0; };
@@ -15223,27 +15557,27 @@ function spookNeem(o, dts) {   // news from the other screen
   const nu = new Set(), ik = MP.role === 'boef';
   for (const q of Array.isArray(o.sm) ? o.sm.slice(0, 3) : []) {
     const M = q && SEAM[q.i]; if (!M || typeof q.s !== 'string' || !isGetal(q.p) || !isGetal(q.d) || !isGetal(q.v) || q.p.length !== 3 || q.d.length !== 3) continue;
-    if (!M.spook) {   // there is only one of each: when it is after both of us, the thief keeps it
-      if (M.st === 'rijs' || (M === MON.m && ik)) continue; if (M === MON.m) { MON.m = null; MON.cool = 9; } if (M.t === 'kolos') kolLos(M); M.eig = null; M.jaagt = false; M.spook = 1; M.S = { d: new THREE.Vector3(), a: 0, v: [], heet: 0 }; M.st = 'roam';
+    if (M.rij) continue; if (!M.spook) {   // there is only one of each: when it is after both of us, the thief keeps it, but not when the police sits on it
+      if (!q.r && (M.st === 'rijs' || (M === MON.m && ik))) continue; if (M === MON.m) { MON.m = null; MON.cool = 9; } if (M.t === 'kolos') kolLos(M); M.eig = null; M.jaagt = false; M.spook = 1; M.S = { d: new THREE.Vector3(), a: 0, v: [], heet: 0 }; M.st = 'roam';
     }
-    nu.add(M); const T = M.S, [x, y, z] = q.p, los = M.st === 'roam' || Math.hypot(x - M.x, y - M.y, z - M.z) > 60 || (q.s === 'rijs' && M.st !== 'rijs'); T.vx = los ? 0 : clamp((x - T.x) / dts, -100, 100); T.vy = los ? 0 : clamp((y - T.y) / dts, -100, 100); T.vz = los ? 0 : clamp((z - T.z) / dts, -100, 100); T.x = x; T.y = y; T.z = z; T.a = 0; T.d.set(q.d[0], q.d[1], q.d[2]); T.j = num(q.j); T.v = q.v; M.tm = num(q.t); M.gr = clamp(num(q.g, 1), 0.5, 3); if (M.t !== 'krab') M.sp = isGetal(q.o) ? { x: q.o[0], z: q.o[1] } : null; T.oy = isGetal(q.o) ? q.o[2] : 0;
+    nu.add(M); M.rid = q.r ? 1 : 0; const T = M.S, [x, y, z] = q.p, los = M.st === 'roam' || Math.hypot(x - M.x, y - M.y, z - M.z) > 60 || (q.s === 'rijs' && M.st !== 'rijs'); T.vx = los ? 0 : clamp((x - T.x) / dts, -100, 100); T.vy = los ? 0 : clamp((y - T.y) / dts, -100, 100); T.vz = los ? 0 : clamp((z - T.z) / dts, -100, 100); T.x = x; T.y = y; T.z = z; T.a = 0; T.d.set(q.d[0], q.d[1], q.d[2]); T.j = num(q.j); T.v = q.v; M.tm = num(q.t); M.gr = clamp(num(q.g, 1), 0.5, 3); if (M.t !== 'krab') M.sp = isGetal(q.o) ? { x: q.o[0], z: q.o[1] } : null; T.oy = isGetal(q.o) ? q.o[2] : 0;
     if (M.t === 'hydra') { M.kop = Array.isArray(q.k) ? q.k : [1, 1, 1]; M.lad = isGetal(q.l) ? { k: q.l[0], t: q.l[1] } : null; M.bij = isGetal(q.b) ? { k: q.b[0], t: q.b[1], x: q.b[2], z: q.b[3] } : null; M.vuur = isGetal(q.f) ? { t: q.f[0], a0: q.f[1], a1: q.f[2], d: q.f[3] } : null; }
     if (los) { M.x = x; M.y = y; M.z = z; M.D.copy(T.d); ZV[M.t].forEach((k, i) => { M[k.split(':')[0]] = num(T.v[i]); }); if (q.s === 'rijs') M.up.set(-Math.sin(M.ha || 0), 0, -Math.cos(M.ha || 0)); monTrail(M); }
     if (q.s !== M.st) { const was = M.st; M.st = q.s; spookWissel(M, was); }
   }
   for (const M of SEAM) if (M.spook && !nu.has(M)) spookUit(M);
   const kr = new Set(); for (const q of Array.isArray(o.km) ? o.km.slice(0, 3) : []) {
-    const R = Array.isArray(q) && KRS[q[0]]; if (!R || typeof q[1] !== 'string' || !isGetal(q.slice(2))) continue; if (!R.spook) { if ((R.st === 'hunt' || R.st === 'grab') && pc && (R.prey === pc || R.vic === pc) && (ik || R.st === 'grab')) continue; R.spook = 1; R.prey = R.vic = null; R.N = {}; }
-    kr.add(R); if (Math.hypot(q[3] - R.x, q[5] - R.z) > 90) { R.x = q[3]; R.z = q[5]; R.y = q[4]; } if (R.st !== q[1] && (q[1] === 'grab' || q[1] === 'hunt')) { SND.sfx(q[1] === 'grab' ? 'brulgroot' : 'diep', { x: q[3], z: q[5] }); spookZeg(R, q[1] === 'grab' ? 'grijpt' : 'jaagt op'); } R.st = q[1]; R.t = q[2]; Object.assign(R.N, { x: q[3], y: q[4], z: q[5] }); R.up = !!q[6]; R.N.sl = q[7]; R.qx = q[8]; R.qz = q[9];
+    const R = Array.isArray(q) && KRS[q[0]]; if (!R || typeof q[1] !== 'string' || !isGetal(q.slice(2)) || R.rij) continue; if (!R.spook) { if (!q[10] && (R.st === 'hunt' || R.st === 'grab') && pc && (R.prey === pc || R.vic === pc) && (ik || R.st === 'grab')) continue; if (R.vic && R.vic.held) R.vic.held = null; R.spook = 1; R.prey = R.vic = null; R.N = {}; }
+    kr.add(R); if (Math.hypot(q[3] - R.x, q[5] - R.z) > 90) { R.x = q[3]; R.z = q[5]; R.y = q[4]; } R.rid = q[10] ? 1 : 0; R.N.vy = num(q[11]); if (R.st !== q[1] && !R.rid && (q[1] === 'grab' || q[1] === 'hunt')) { SND.sfx(q[1] === 'grab' ? 'brulgroot' : 'diep', { x: q[3], z: q[5] }); spookZeg(R, q[1] === 'grab' ? 'grijpt' : 'jaagt op'); } R.st = q[1]; R.t = q[2]; Object.assign(R.N, { x: q[3], y: q[4], z: q[5] }); R.up = !!q[6]; R.N.sl = q[7]; R.qx = q[8]; R.qz = q[9];
   }
-  for (const R of KRS) if (R.spook && !kr.has(R)) { R.spook = 0; R.vic = R.prey = null; R.st = 'roam'; R.cd = 20; R.sl = 0; R.goal = krakenGoal(R); }
+  for (const R of KRS) if (R.spook && !kr.has(R)) { R.spook = R.rid = 0; R.vic = R.prey = null; R.st = 'roam'; R.cd = 20; R.sl = 0; R.goal = krakenGoal(R); }
   LUCHT.neem(o.am, dts); DIEP.neem(o.dm);
   for (const e of Array.isArray(o.ev) ? o.ev : []) if (Array.isArray(e) && num(e[0]) > (MP.es || 0)) { MP.es = num(e[0]); if (isGetal(e.slice(2))) spookEv(e[1], e.slice(2)); }
 }
 function spookEv(k, a) {   // something that happens once
   if (state !== 'play') return; const m = me();
   if (k === 'gif' && a.length === 6) gifBal(...a); else if (k === 'vuur' && a.length === 6) LUCHT.bal(a); else if (k === 'flits' && a.length === 3) LUCHT.flitsA(a); else if (k === 'diep' && a.length === 5) DIEP.beginA(a);
-  else if (k === 'raakz') { const M = SEAM[a[0]]; if (M && M === MON.m) monShock(M.x, M.y, M.z); } else if (k === 'raakl' && a.length === 3) LUCHT.geraakt(a); else if (k === 'torp' && a.length === 7) DIEP.torp(a); else if (k === 'raakd') DIEP.geraakt(a[0]); else if (k === 'raakk') { const K = KRS[a[0]]; if (K && !K.spook && (K.st === 'hunt' || K.st === 'grab')) golfFree(K); }
+  else if (k === 'klap' && a.length === 6) { if (!HOUSE) ZR.neemKlap(a); } else if (k === 'raakz') { const M = SEAM[a[0]]; if (M && M.rij) ZR.au(); else if (M && M === MON.m) monShock(M.x, M.y, M.z); } else if (k === 'raakl' && a.length === 3) LUCHT.geraakt(a); else if (k === 'torp' && a.length === 7) DIEP.torp(a); else if (k === 'raakd') DIEP.geraakt(a[0]); else if (k === 'raakk') { const K = KRS[a[0]]; if (K && K.rij) ZR.au(); else if (K && !K.spook && (K.st === 'hunt' || K.st === 'grab')) golfFree(K); }
   else if (k === 'stil' && a.length === 4 && m && !HOUSE && Math.hypot(m.x - a[0], m.z - a[1]) < a[2] && !(PU.shield > 0)) { if (m === ped) m.ijs = Math.max(m.ijs || 0, a[3] * 0.7), MP.ijs = a[3] * 0.7; else { m.uit = a[3]; if (m.kind === 'heli' || m.kind === 'plane') MP.traag = Math.max(MP.traag, a[3]); } hitFlash(); shake = Math.max(shake, 0.6); SND.sfx('zap'); flash('Verlamd door de kracht van de ander!', 1600); }
   else if (k === 'traag' && a.length === 4 && m && !HOUSE && Math.hypot(m.x - a[0], m.z - a[1]) < a[2]) { MP.traag = a[3]; SND.sfx('traagaan'); flash('De ander remt de tijd: jij gaat langzamer!', 1800); }
 }
@@ -15252,44 +15586,45 @@ function spookZeg(M, w) { const m = me(); if (!m || HOUSE || Math.hypot(M.x - m.
 function spookWissel(M, was) {   // it starts something else: sound, splash
   const o = { x: M.x, z: M.z }, m = me(), nb = m ? clamp(1.2 - Math.hypot(M.x - m.x, M.z - m.z) / 190, 0, 1) : 0, S = M.st;
   const G = { cirkel: 'brulgroot', dreig: 'brulgroot', rond: 'brulgroot', loer: 'kolos', onder: M.t === 'kolos' ? 'kolos' : 'diep', richt: M.t === 'ijs' ? 'laadop' : 'brul', rijs: 'brulgroot', sprong: 'brulgroot', hap: 'hap', zuig: M.t === 'kolos' ? 'zuig' : null, laad: 'laadop', adem: 'ijsadem', op: 'brulgroot', sla: 'botsing', hef: 'brul', tril: 'zand', schiet: 'brulgroot', groei: 'kolk', wek: 'schild', snap: 'hap', open: 'brulgroot' }[S]; if (G) SND.sfx(G, o);
-  if (hunts(M) && !['kom', 'lok'].includes(S)) spookZeg(M, 'jaagt op');
+  if (hunts(M) && !M.rid && !['kom', 'lok'].includes(S)) spookZeg(M, 'jaagt op');
   if (S === 'op') { monPlons(M.x, M.z, 22, 70); shake = Math.max(shake, 1.1 * nb); } if (S === 'wek') monPlons(M.x, M.z, 13, 30); if (S === 'sla') { monPlons(M.tx, M.tz, 4, 22); shake = Math.max(shake, 0.5 * nb); } if (S === 'snap') monPlons(M.x + Math.sin(M.a) * 22.5, M.z + Math.cos(M.a) * 22.5, 5, 20); if (S === 'schiet') wormStof(M, 16);
   if (M.t === 'kwal' && was === 'laad' && S === 'rust') { const g = M.gr, R = 19 * g, dv = M.y < WATER - 8 * g; SND.sfx('zap', o); shake = Math.max(shake, 0.6 * nb); fx.add({ kind: 'ring', x: M.x, y: dv ? M.y : WATER + 0.5, z: M.z, s0: 3, s1: R * 1.08, life: 0.5, c: '#8ff8ff', a: 1 }); fx.glow(M.x, M.y + 2, M.z, 34 * g, '#c8f6ff', 0.8); for (let k = 0; k < 12; k++) { const a = k / 12 * 6.283; bliksem(M, M.x + Math.sin(a) * R * 0.95, dv ? M.y + rn(12) : WATER + 0.6, M.z + Math.cos(a) * R * 0.95, 1.2); }
-    const p = seaPrey(); if (p && Math.hypot(p.x - M.x, p.z - M.z, (p.y - M.y) * 0.5) < R && monHurt(p, 0.1, 75, 0, 0, 'Een schok! Blijf uit de blauwe ring') && p !== ped) p.uit = 1.5; }
+    const p = M.rid ? ZR.mij() : seaPrey(); if (p && Math.hypot(p.x - M.x, p.z - M.z, ((p.y || 0) - M.y) * 0.5) < R && monHurt(p, 0.1, 75, 0, 0, 'Een schok! Blijf uit de blauwe ring') && p !== ped) p.uit = 1.5; }
 }
-function spookUit(M) { M.spook = 0; M.S = null; M.st = 'roam'; M.tm = 0; M.goal = null; M.eig = null; M.sp = null; M.jaw = 0; if (ZVER.has(M.t)) { M.x = 1e5; M.R = 0; } else if (M.t === 'kolos') { M.sj = 14; kolThuis(M); } else M.y = Math.min(M.y, WATER - 6); }
-function spookWeg() { for (const M of SEAM) if (M.spook) spookUit(M); for (const R of KRS) if (R.spook) { R.spook = 0; R.vic = R.prey = null; R.st = 'roam'; R.goal = krakenGoal(R); } LUCHT.neem(null, 1); DIEP.neem(null); }
+function spookUit(M) { M.spook = M.rid = 0; M.S = null; M.st = 'roam'; M.tm = 0; M.goal = null; M.eig = null; M.sp = null; M.jaw = 0; if (ZVER.has(M.t)) { M.x = 1e5; M.R = 0; } else if (M.t === 'kolos') { M.sj = 14; kolThuis(M); } else M.y = Math.min(M.y, WATER - 6); }
+function spookWeg() { for (const M of SEAM) if (M.spook) spookUit(M); for (const R of KRS) if (R.spook) { R.spook = R.rid = 0; R.vic = R.prey = null; R.st = 'roam'; R.goal = krakenGoal(R); } LUCHT.neem(null, 1); DIEP.neem(null); }
 function spookZee(M, dt) {
-  const T = M.S, k = Math.min(1, dt * 11), y0 = M.y, S = M.st, r = mpTarget(), g = M.gr; T.a += dt; M.tm += dt; T.heet -= dt; const e = Math.min(T.a, 0.35), t2 = M.tm;
-  M.x += (T.x + T.vx * e - M.x) * k; M.y += (T.y + T.vy * e - M.y) * k; M.z += (T.z + T.vz * e - M.z) * k; M.D.lerp(T.d, k).normalize(); if (M.D.lengthSq() < 0.5) M.D.copy(T.d); M.jaw += (T.j - M.jaw) * k;
+  const T = M.S, k = Math.min(1, dt * 11), y0 = M.y, S = M.st, r = mpTarget(), g = M.gr; T.a += dt; M.tm += dt; T.heet -= dt; const e = Math.min(T.a, M.rid ? 0.16 : 0.35), t2 = M.tm;
+  M.x += (T.x + T.vx * e - M.x) * k; M.y += (T.y + T.vy * e - M.y) * k; M.z += (T.z + T.vz * e - M.z) * k; M.D.lerp(T.d, k).normalize(); if (M.D.lengthSq() < 0.5) M.D.copy(T.d); if (M.rid) { const a = MP.remote && MP.remote.T.rij ? MP.remote.a : Math.atan2(M.D.x, M.D.z); M.up.set(-Math.sin(a) * M.D.y, Math.max(0.05, Math.hypot(M.D.x, M.D.z)), -Math.cos(a) * M.D.y).normalize(); } M.jaw += (T.j - M.jaw) * k;
   ZV[M.t].forEach((f, i) => { const [n, h] = f.split(':'), v = num(T.v[i]); if (h === 'a') M[n] = num(M[n]) + angDiff(num(M[n]), v) * k; else if (h === '+') M[n] = v + (n === 'pols' ? T.a * (S === 'laad' ? 7 : 2.3) : n === 's' ? T.a * 12 : 0); else M[n] = num(M[n]) + (v - num(M[n])) * k; });
   if (M.t === 'kolos' ? !M.tr[0] || (M.tr[0][0] - M.x) ** 2 + (M.tr[0][1] - M.y) ** 2 + (M.tr[0][2] - M.z) ** 2 > 3 : 1) monPush(M);
   const m = me(), d = m ? Math.hypot(M.x - m.x, M.z - m.z) : 1e9; if (d > 420) return; const nb = clamp(1.25 - d / 200, 0, 1), lang = S === 'rijs' || S === 'sprong', kl = M.t === 'kolos';
   if (lang && (y0 < WATER - 1) !== (M.y < WATER - 1)) { monPlons(M.x, M.z, kl ? 17 : 7 * g, kl ? 60 : 32); shake = Math.max(shake, (kl ? 1.4 : 0.7) * nb); }
   if (S === 'onder' && M.sp) { if (kl) kolRing(M, { up: T.oy > WATER + 6 }, 14, t2, T.oy); else monFoam(M, M.sp.x, M.sp.z, 8.5 * Math.min(1.35, g), t2 > 1.5 ? 3 : 1); }
   if (M.t === 'mega' && S === 'sprong' && t2 < M.tf) megaRing(M, t2 / M.tf);
-  if (M.t === 'hydra') { if (S === 'kom') { monFoam(M, M.x, M.z, 24, 4); fx.glow(M.x, WATER + 0.4, M.z, 50, '#a8ff3f', 0.12); } if (S === 'op' || S === 'weg') monFoam(M, M.x, M.z, 21, 2); if (M.bij && M.bij.t < 0.5) hydraRing(Object.assign(T.bk || (T.bk = {}), { x: M.bij.x, z: M.bij.z }), M.bij.t / 0.5); M.vh = (M.vh || 0) - dt; if (M.vuur) { M.vuur.t += dt; if (M.vuur.t < HVU.l1) hydraVuur(M, M.vuur, dt, hyPrey()); } else M.vb = 0; if (r) hydraKop(M, r); }
+  if (M.t === 'hydra') { if (S === 'kom') { monFoam(M, M.x, M.z, 24, 4); fx.glow(M.x, WATER + 0.4, M.z, 50, '#a8ff3f', 0.12); } if (S === 'op' || S === 'weg') monFoam(M, M.x, M.z, 21, 2); if (M.bij && M.bij.t < 0.5) hydraRing(Object.assign(T.bk || (T.bk = {}), { x: M.bij.x, z: M.bij.z }), M.bij.t / 0.5); M.vh = (M.vh || 0) - dt; if (M.vuur) { M.vuur.t += dt; if (M.vuur.t < HVU.l1) hydraVuur(M, M.vuur, dt, hyPrey()); } else M.vb = 0; const kp = M.rid ? me() : r; if (kp) hydraKop(M, kp); }
   if (M.t === 'krab') { if (S === 'hef') { monFoam(M, M.tx, M.tz, 4.2, 2); fx.glow(M.tx, WATER + 0.4, M.tz, 11, '#ff8a5a', 0.2); } krabPoot(M); }
   if (M.t === 'kwal' && S === 'laad') { if ((T.r = (T.r || 0) - dt) <= 0) { T.r = 0.3; fx.add({ kind: 'ring', x: M.x, y: WATER + 0.35, z: M.z, s0: 18.4 * g, s1: 19 * g, life: 0.42, c: '#6ff4ff', a: 0.35 + 0.5 * M.laad }); } if (Math.random() < M.laad * dt * 30) bliksem(M, M.x + rn(18) * g, M.y - Math.random() * 8, M.z + rn(18) * g, 0.6); }
   if (M.t === 'ijs') { const dv = M.y < WATER - 2.5; if (S === 'richt') ijsLijn(M, dt, Math.min(1, t2 / 1.1), dv); else if (S === 'adem') ijsAdem(M, dt, t2, dv); }
   if (M.t === 'schild' && S === 'rek' && (T.r = (T.r || 0) - dt) <= 0) { T.r = 0.16; fx.add({ kind: 'ring', x: M.x + Math.sin(M.a) * 23, y: WATER + 0.35, z: M.z + Math.cos(M.a) * 23, s0: 6, s1: 6.4, life: 0.24, c: '#ffb14a', a: 0.8 }); }
   if (M.t === 'worm' && (S === 'graaf' || S === 'tril')) wormStof(M, dt * (S === 'tril' ? 60 : 26) + Math.random()); if (M.t === 'kolk' && Math.random() < dt * 40) { const a = Math.random() * 6.28; monFoam(M, M.x + Math.sin(a) * M.R * 0.8, M.z + Math.cos(a) * M.R * 0.8, 1, 1); }
+  if (kl && M.rid && S === 'zuig') ZR.kolosZuig(M, dt);
   // come too close and it takes you as well
-  const p = kl && lang ? seaPrey() || vlieger(WATER + 78) : M.t === 'hydra' ? hyPrey() : seaPrey(); if (!p || T.heet > 0) return; const px = p.x - M.x, pz = p.z - M.z, h = Math.hypot(px, pz);
-  if (M.t === 'kolk') { if (!isDown(p) && kolkHap(M, p, S === 'zuig' ? 7.2 : 0, dt)) T.heet = 3; return; }
+  const p = M.rid && M.t === 'ijs' ? ZR.mij() : kl && lang ? seaPrey() || vlieger(WATER + 78) : M.t === 'hydra' ? hyPrey() : seaPrey(); if (!p || T.heet > 0) return; const px = p.x - M.x, pz = p.z - M.z, h = Math.hypot(px, pz);
+  if (M.t === 'kolk') { if (!isDown(p) && kolkHap(M, p, S === 'zuig' ? 7.2 : 0, dt)) T.heet = 3; return; } if (M.rid && M.t !== 'hydra' && M.t !== 'ijs') return;   // the blows of a ridden monster are announced (ZR)
   let raak = false, f = 0.2, n = 105;
   if (kl && lang) { const bx = M.x + M.D.x * 19, by = M.y + M.D.y * 19, bz = M.z + M.D.z * 19; raak = p.y > WATER + 5 ? Math.hypot(p.x - bx, p.z - bz) < 11 && Math.abs(p.y - by) < 12 : !isDown(p) && h < 12 + preyR(p) * 0.4 && M.y > WATER - 24 && M.y < WATER + 8; f = 0.33; n = 220; }
   else if (lang) raak = !isDown(p) && M.y > WATER - 5 * Math.min(g, 1.5) && M.y < WATER + 7 && (M.t !== 'mega' || t2 > M.tf * 0.8) && h < (M.t === 'mega' ? 4.2 : 5) * g + preyR(p) * 0.5; else if (S === 'hap' || S === 'stoot') raak = Math.hypot(px, preyY(p) - M.y, pz) < (kl ? 14 : 3.4 * g) + preyR(p) * 0.8;
   else if (M.t === 'hydra') { raak = !!M.bij && M.bij.t > 0.5 && M.bij.t < 0.7 && (!isDown(p) || preyY(p) > WATER - 27) && Math.hypot(p.x - M.bij.x, p.z - M.bij.z) < 6 + preyR(p) * 0.6; f = 0.17; n = 90; if (S === 'vecht') monBots(M, p, 17); } else if (M.t === 'krab' && S === 'sla') raak = t2 < 0.5 && Math.hypot(p.x - M.tx, p.z - M.tz) < 4.2 + preyR(p) * 0.7 && !isDown(p); else if (M.t === 'schild' && S === 'snap') raak = t2 < 0.5 && Math.hypot(px - Math.sin(M.a) * 22.5, pz - Math.cos(M.a) * 22.5) < 5 + preyR(p) * 0.7;
-  else if (M.t === 'ijs' && S === 'adem') { const al = px * M.bx + pz * M.bz; if (t2 > 0.3 && t2 < 1.3 && al > 3 && al < 60 && Math.abs(px * M.bz - pz * M.bx) < 4 + preyR(p) * 0.5) { T.heet = 3; vries(p); } return; }
+  else if (M.t === 'ijs' && S === 'adem') { const al = px * M.bx + pz * M.bz; if (t2 > 0.3 && t2 < 1.3 && al > 3 && al < 60 && Math.abs(px * M.bz - pz * M.bx) < 4 + preyR(p) * 0.5 && (!M.rid || Math.abs((p.y || 0) + 1 - M.y - M.by * al) < 11)) { T.heet = 3; vries(p); } return; }
   if (raak) { T.heet = 2.6; monBite(M, p, f, n); }
 }
 function spookKraak(R, dt, m) {
-  const T = R.N, k = Math.min(1, dt * 9); R.t += dt; R.x += (T.x - R.x) * k; R.z += (T.z - R.z) * k; R.y += (T.y - R.y) * k; R.vic = R.st === 'grab' ? MP && MP.remote : null; R.prey = null; if (R.st === 'grab' && !R.vic) R.vic = { x: R.qx || R.x + 6, y: WATER, z: R.qz || R.z + 6 }; const r = mpTarget(); R.goal = r ? { x: r.x, z: r.z } : null;
+  const T = R.N, k = Math.min(1, dt * 9); R.t += dt; R.x += (T.x - R.x) * k; R.z += (T.z - R.z) * k; R.y += (T.y - R.y) * k; if (R.rid) { const c = MP && MP.remote, a = c ? c.a : R.g.rotation.y; R.vic = R.st === 'grab' ? { x: R.qx, y: T.vy, z: R.qz } : null; R.prey = null; R.goal = { x: R.x + Math.sin(a) * 40, z: R.z + Math.cos(a) * 40 }; if (T.sl && Math.random() < dt * 55) monFoam(R, R.qx, R.qz, 6.5 * (0.5 + R.S * 0.5), 2); krakenDraw(R, dt, m); return; } R.vic = R.st === 'grab' ? MP && MP.remote : null; R.prey = null; if (R.st === 'grab' && !R.vic) R.vic = { x: R.qx || R.x + 6, y: WATER, z: R.qz || R.z + 6 }; const r = mpTarget(); R.goal = r ? { x: r.x, z: r.z } : null;
   if (T.sl && Math.random() < dt * 55) monFoam(R, R.qx, R.qz, (R.up ? 9 : 6.5) * (0.5 + R.S * 0.5), 2); if (R.st === 'grab' && Math.random() < dt * 30) burst(R.x + rn(14), WATER + 0.2, R.z + rn(14), 1, ['#ffffff', '#dff6ff'], 4, 0.9, 0.6, 'smoke'); krakenDraw(R, dt, m);
 }
 function spookSchok(x, y, z) {   // you blow something up next to a monster that is after the other one
-  for (const M of SEAM) if (M.spook && M.st !== 'onder' && M.st !== 'weg' && M.t !== 'kolk' && Math.hypot(M.x - x, M.z - z) < (M.t === 'kolos' ? 28 : M.t === 'hydra' ? 46 : 15) && !(M.S.rk > t)) { M.S.rk = t + 0.6; mpEv('raakz', M.i); flash('Raak! Je helpt ' + mpDer(), 1500); SND.sfx('brulgroot', { x, z }); }
+  for (const M of SEAM) if (M.spook && M.st !== 'onder' && M.st !== 'weg' && M.t !== 'kolk' && Math.hypot(M.x - x, M.z - z) < (M.t === 'kolos' ? 28 : M.t === 'hydra' ? 46 : 15) && !(M.S.rk > t)) { M.S.rk = t + 0.6; mpEv('raakz', M.i); flash(M.rid ? 'Raak!' : 'Raak! Je helpt ' + mpDer(), 1500); SND.sfx('brulgroot', { x, z }); }
 }
 function mpRemoveRemote() {
   if (!MP) return;
@@ -15345,7 +15680,7 @@ function mpRemote(dt) {
     if (xp && ov) mpBoem(ov.x, ov.y, ov.z); if (sl && ov) { burst(ov.x, WATER + 1, ov.z, 26, ['#ffffff', '#dff6ff'], 16, 1.3, 1.2, 'smoke'); SND.sfx('slang', { x: ov.x, z: ov.z }); }
     mpLeft(ov, ty, xp || sl); if (ty !== 'ped') mpTaken(ty, o);
     if (ty === 'ped') { MP.rp = MP.role === 'boef' ? makeCop() : makeHero(); Object.assign(MP.rp, { x: o.x, z: o.z, y: o.y, a: o.a }); }
-    else { const v = newVeh(ty, col); place(v, o.x, o.z, o.a); v.y = o.y; v.role = 'remote'; v.hp = 1e9; MP.remote = v; cars.push(v); }
+    else { const v = newVeh(ty, col); place(v, o.x, o.z, o.a); v.y = o.y; v.role = 'remote'; v.hp = 1e9; MP.remote = v; cars.push(v); if (v.T.rij) ZR.vreemd(v, o.vf); }
     MP.tgt = { x: o.x, y: o.y, z: o.z, vx: 0, vz: 0, u: MP.other.updatedAt };
   }
   const T = MP.tgt;
@@ -15359,7 +15694,7 @@ function mpRemote(dt) {
   if (r.kind === 'rocket') { const sp = o.rl === 'space', fl = sp || r.y - Math.max(groundY(r.x, r.z), WATER) > 2; r.tilt = (r.tilt || 0) + ((sp ? Math.PI / 2 : 0) - (r.tilt || 0)) * Math.min(1, dt * 2); if (r.flame) { r.flame.visible = fl; if (fl) { const l = 5.4 * (0.85 + Math.random() * 0.3); r.flame.scale.set(1.35, l, 1.35); r.flame.position.y = -8 - l / 2; } } }
   r.hier = mpSamen(o); const hide = !r.hier || MP.role === 'cop' && o.gh;
   r.g.visible = !hide; mpShots(o, r);
-  if (MP.remote) { const v = MP.remote; if (v.vorm && typeof o.vf === 'string' && ['land', 'lucht', 'zee'].includes(o.vf) && o.vf !== v.vorm) { const y = v.y; mantaVorm(v, o.vf); v.y = y; v.yo = 0; } v.speed = Math.hypot(v.vx, v.vz); v.air = (v.kind === 'heli' || v.kind === 'plane') && v.y > groundY(v.x, v.z) + 1; if (v.rider) v.rider.visible = true; v.hp = 1e9; const P = o.pw && POW[v.type]; if (P && P.look) P.look(v, dt); else if (v.roar) v.roar = 0; }
+  if (MP.remote) { const v = MP.remote; if (v.vorm && typeof o.vf === 'string' && ['land', 'lucht', 'zee'].includes(o.vf) && o.vf !== v.vorm) { const y = v.y; mantaVorm(v, o.vf); v.y = y; v.yo = 0; } v.speed = Math.hypot(v.vx, v.vz); v.air = (v.kind === 'heli' || v.kind === 'plane') && v.y > groundY(v.x, v.z) + 1; if (v.T.rij) ZR.vreemd(v, o.vf); else if (v.rider) v.rider.visible = true; v.hp = 1e9; const P = o.pw && POW[v.type]; if (P && P.look) P.look(v, dt); else if (v.roar) v.roar = 0; }
   else { const q = MP.rp; q.swim = !!o.sw; q.deep = q.swim && gh(q.x, q.z) < WATER - 2.4; q.dep = num(o.dv); q.under = q.dep > 1.1; if (q.hero) wear(q, !!o.su); animPed(q, dt); }
 }
 function mpTrein(o) {
@@ -15377,7 +15712,7 @@ function mpTaken(ty, o) {   // the other one got into something that stands here
   if (!c) return; c.dead = true; scene.remove(c.g); const s = c.home; if (s && s.v === c) { MP.spot = s; s.v = { role: 'me', x: s.wx, z: s.wz, dead: false }; }   // its place stays empty for as long as it is in use
 }
 function mpLeft(ov, ty, xp) {   // got out: the empty vehicle stays behind
-  const s = MP.spot; if (s && ov) { MP.spot = null; s.v = null; } if (!ov || ty !== 'ped' || xp || !VT[ov.t] || VT[ov.t].kind === 'rocket' || ov.t === 'pufo') return;
+  const s = MP.spot; if (s && ov) { MP.spot = null; s.v = null; } if (!ov || (ty !== 'ped' && !VT[ty].rij) || xp || !VT[ov.t] || VT[ov.t].rij || VT[ov.t].kind === 'rocket' || ov.t === 'pufo') return;
   const v = place(newVeh(ov.t, ov.c || undefined), ov.x, ov.z, ov.a); v.y = ov.y; v.role = 'parked'; v.vx = ov.vx || 0; v.vz = ov.vz || 0; v.speed = Math.hypot(v.vx, v.vz); cars.push(v); if (s) { s.v = v; v.home = s; }
   if (ov.air) { v.air = true; v.abandoned = !v.dragon && !v.rug && !v.vleug; } else { v.coast = v.speed > 1; v.ct = 0; } if (v.T.animal || v.dragon) { v.calm = 9; v.bx = v.x; v.bz = v.z; v.wt = 0; v.mt = 6; v.ft = 0; v.md = 'rust'; }
 }
@@ -15505,7 +15840,7 @@ function mpRespawnCop() {
   pc = place(newVeh(h.ty), h.x, h.z, h.a); pc.role = 'me'; cars.push(pc); hp = HPMAX; look.set(h.x, 0, h.z); updateCells(h.x, h.z, true);
   flash('Nieuw politievoertuig!', 1500);
 }
-function clearMine() { if (ped) { scene.remove(ped.g); ped = null; } if (pc) { pc.role = 'parked'; pc = null; } }
+function clearMine() { if (ped) { scene.remove(ped.g); ped = null; } if (pc && pc.zm) ZR.reset(); if (pc) { pc.role = 'parked'; pc = null; } }
 function mpDown(reason) {   // character lost all health
   if (MP.role === 'boef') { const s = MP.t - MP.sht < 9, g = !s && (!!MON.m || LUCHT.bezig() || DIEP.bezig() || SEAM.some(M => M.spook) || t - bitten.t < 6); MP.why = s ? 'shot' : g ? 'dier' : 'af'; return mpEnd('cop', (s ? 'Neergeschoten na ' : g ? 'Een monster kreeg je te pakken na ' : 'Uitgeschakeld na ') + mpClock()); }
   if (MP.downT > 0) return;
