@@ -244,7 +244,7 @@ body.slim #map{width:84px;height:84px}body.slim .bars{width:126px}body.slim .bar
 </div></div>
 <div id="ov"><div id="card">
   <h1 id="title">Blokken&shy;bende</h1>
-  <p id="vers">Versie 77 · 30 december 2026</p>
+  <p id="vers">Versie 78 · 30 december 2026</p>
   <p id="bij" role="status"></p>
   <p id="sub">Steel auto's, tanks, draken en ufo's, ontdek 23 eilanden en blijf uit handen van de politie.</p>
   <button id="nieuw">Nieuwe versie laden</button>
@@ -313,6 +313,10 @@ body.slim #map{width:84px;height:84px}body.slim .bars{width:126px}body.slim .bar
     <dt>Auto's in de stad</dt><dd>Overal in de stad liggen parkeerplaatsen met auto's die je kunt pakken: een superauto, cabrio, limousine, oldtimer, camper, strandbuggy, quad, ambulance, brandweerwagen, ijscowagen en meer. In de ambulance word je langzaam beter. Met de brandweerwagen spuit je (F) de politie weg met water. Rijd met de ijscowagen langs mensen: elke klant geeft 5 munten.</dd>
     <dt>Havens en ponten</dt><dd>De haven van de stad heeft een lange kade, kranen, een terminal, een jachthaven en een vuurtoren. Ook andere eilanden hebben een grotere haven (het anker op de kaart). Ponten varen heen en weer volgens een vaste dienst: volg de witte stippen op de kaart. Ligt de pont aan de kant, loop of rijd er dan op. Je auto mag mee.</dd>
     <dt>Grote schepen</dt><dd>Cruiseschepen en containerschepen varen rond de eilanden en liggen soms aan de kade. Kies <i>Aan boord</i> als je ernaast staat of zwemt. Aan boord loop je vrij rond. Loop je naar de brug, dan kun je het schip zelf besturen. Ze zijn langzaam en varen niet onder een brug door.</dd>
+    <dt>In het cruiseschip</dt><dd>Loop op het dek naar het huisje met de trap en kies <i>Naar binnen</i>. Er zijn vijf verdiepingen: de hal, een gang met hutten, het restaurant, de stuurhut en de machinekamer. In de stuurhut kun je achter het roer gaan staan en het schip stelen. Het schip vaart gewoon door terwijl jij binnen bent.</dd>
+    <dt>Zwembaddek</dt><dd>Boven op het cruiseschip kun je zwemmen, van de blauwe en de rode glijbaan, in een bubbelbad zitten, zonnen en basketballen.</dd>
+    <dt>Verstoppen op het schip</dt><dd>Binnen verstop je je onder een bed, in bad, in een kast, achter een gordijn, in een koffer of in een ton. Buiten kan het in een reddingsboot of in een handdoekenkist. Is er al een agent vlakbij, dan ziet die je gaan.</dd>
+    <dt>Haltes van het cruiseschip</dt><dd>Het schip stopt bij de stad en bij andere eilanden. De gele strepen op de kaart zijn de route en de cijfers zijn de haltes. Je kunt bij elke halte op- en afstappen.</dd>
     <dt>Drukte op zee en in de lucht</dt><dd>Mensen varen met zeilboten, jachten, vissersboten en sleepboten, en vliegen met helikopters, vliegtuigjes, luchtballonnen en zeppelins. Je mag ze pakken: zwem naar een boot, of gebruik de <i>Enterhaak</i> als iemand boven je vliegt. Op het vliegveld landt om de paar minuten een groot passagiersvliegtuig. Staat het stil, dan kun je instappen en ermee wegvliegen.</dd>
     <dt>Vliegen en varen</dt><dd>Naast helikopters, vliegtuigen en gewone boten vind je op de eilanden een luchtballon, zeppelin, passagiersdrone en dubbeldekker. In zee liggen een zeilboot, een jacht, een razendsnelle raceboot en een zwanenboot. De luchtkussenboot rijdt over land én over water. Komt er een station op hoge poten aan? Je rijdt er gewoon onderdoor.</dd>
     <dt>Politieauto's</dt><dd>De politie rijdt in sportwagens, motoren, pick-ups en busjes. Vanaf 3 sterren komt ook de razendsnelle Interceptor. Je kunt ze allemaal stelen.</dd>
@@ -1330,7 +1334,17 @@ function railway(b, P, water) {
     for (const s of [-1.25, 1.25]) { band(s - 0.09, 0.36, s + 0.09, 0.36, '#b9bdc4'); band(s + 0.09, 0.36, s + 0.09, 0.05, '#6d6a66'); band(s - 0.09, 0.05, s - 0.09, 0.36, '#6d6a66'); }
     for (let i = 0; i < P.length - 1; i++) { const p = P[i]; b.at(p.x, p.h + 0.03, p.z, () => b.box(0, 0, 0, 3.2, 0.15, 0.62, '#6b4a34', 'planks', { s: 'XYZ' }), Math.atan2(p.tx, p.tz)); }
   });
-  for (let i = 0; i < P.length - 1; i++) if (P[i].k % 8 === 0) { const p = P[i], lo = Math.max(p.g, water - 4) - 0.5, h = p.h - 1.3 - lo; if (h > 0.8) b.at(p.x, lo, p.z, () => { b.cyl(0, 0, 0, 1.15, 0.95, h - 0.7, 12, '#a9a295', 'plaster', { noTop: true, ao: 0.2 }); b.box(0, h - 0.75, 0, 5, 0.75, 1.9, '#b3ac9f', 'plain'); }, Math.atan2(p.tx, p.tz)); }
+  for (let i = 0; i < P.length - 1; i++) if (P[i].k % 8 === 0 && !P[i].poort) { const p = P[i], lo = Math.max(p.g, water - 4) - 0.5, h = p.h - 1.3 - lo; if (h > 0.8) b.at(p.x, lo, p.z, () => { b.cyl(0, 0, 0, 1.15, 0.95, h - 0.7, 12, '#a9a295', 'plaster', { noTop: true, ao: 0.2 }); b.box(0, h - 0.75, 0, 5, 0.75, 1.9, '#b3ac9f', 'plain'); }, Math.atan2(p.tx, p.tz)); }
+}
+function spoorpoort(b, L, d) {   // the steel arch over the opening for the ships; y = 0 is the rail, z along the railway, d = how deep the legs go
+  const R = '#c8452f', D = '#8f2f22', bg = z => 15 * (1 - (z / L) ** 2) + 0.6;
+  for (const e of [-1, 1]) {
+    for (const s of [-1, 1]) { b.at(s * 4.6, -d, e * L, () => { b.cyl(0, 0, 0, 1.35, 1.05, d + 2.6, 14, '#b3ac9f', 'plaster', { ao: 0.2 }); b.cyl(0, 0, 0, 2.6, 2.3, 7.4, 14, '#8f897d', 'stone', { ao: 0.2 }); }); }
+    b.box(0, -3.4, e * L, 12.4, 2, 3, '#b3ac9f', 'plain'); b.box(0, 1.8, e * L, 11.4, 0.8, 1.6, '#d8d2c6', 'plain', { s: 'XxZzYy' });
+  }
+  for (const s of [-1, 1]) { const P = []; for (let k = 0; k <= 20; k++) { const z = -L + k * L / 10; P.push([s * 4.6, bg(z), z]); } b.tube(P, 0.62, 7, R); quiet(b, () => { for (let k = 1; k < 20; k += 1) { const z = -L + k * L / 10; b.cyl(s * 4.6, -0.8, z, 0.13, 0.13, bg(z) + 0.8, 5, D); } }); b.box(s * 4.4, -1.4, 0, 0.7, 1.5, L * 2, R, 'plain', { s: 'XxYyZz' }); }
+  quiet(b, () => { for (let k = 5; k <= 15; k += 2) { const z = -L + k * L / 10; b.box(0, bg(z) - 0.25, z, 9.2, 0.5, 0.5, R, 'plain'); } });
+  for (const s of [-1, 1]) { b.box(s * 5.3, -2.6, 0, 0.2, 1.4, 5, '#ffd23f', 'plain', { s: 'XxYyZz' }); quiet(b, () => { b.ball(s * 5.1, 16.4, 0, 0.45, 0.45, 0.45, '#ff5a4a', 'plain', { f: 'g', u: 8, w: 6 }); }); }
 }
 function station(b) {   // platform roof, benches and a sign on a 12 x 12 deck (y = 0 is the platform)
   b.box(0, -1.2, 0, 12, 1.2, 12, '#cfc8ba', 'paving'); quiet(b, () => { b.box(0, 0, 5.8, 12, 0.03, 0.4, '#e8c23a'); b.box(5.8, 0, 0, 0.4, 0.03, 12, '#e8c23a'); });
@@ -2227,7 +2241,7 @@ function krakenModel(kind) {
 }
 
 
-return { mats, LICHT, lichtKaart, straatlamp, skyDome, cockpit, jetPit, steeringWheel, SNOW, CLOUD, groundMat, waterMat, strip, LIN, K, FAM, mat, tex, shiny, glow, glass, rgb, shade, mix, makeEnv, MB, proto, inst, meshes, bake, rnd, patch, PAT_F, PROTO , win, door, gable, hip, chimney, dormer, awning, rowHouses, flats, office, cornerShop, loft, familyHouse, villa, garden, cabin, hut, beachHouse, adobe, timber, leafTree, poplar, fir, palmTree, cactus, deadTree, rock, clutter, hedge, fence, parapet, solar, acUnit, quiet, FL, hangar, container, crane, barn, hayBale, tower, keepDet, hauntedHouse, barracks, beachSpot, park, bench, lamp, plaza, tomb, lot, lotGrass, cityExtras, railway, station, CARS, carBody, busBody, motorBody, polMotor, f1Body, monsterBody, wheelAt, hull, seat, fus, patch2, wing, lathe, cbox, pipe, drum, orb, frus, sym, heliBody, rotor, tailRotor, planeBody, propeller, jetBody, tankHull, tankTurret, tankBarrel, speedBoat, fishBoat, jetSki, subBody, subProp, tractorBody, ufoBody, alienCar, alienHead, rocketBody, hoverBody, goldBody, laserBody, ringWheel, ghostCar, mechLeg, mechShin, mechBody, pirateShip, rexBody, rexJaw, rexTail, rexThigh, rexShin, yetiBody, yetiArm, yetiLeg, beast, beastLeg, saddle, torso, limbArm, limbLeg, sitting, HERO, COP, SOLDIER, ALIEN, FOLK, SWIM, ANI, kangaroo, rooLeg, ostrich, ostLeg, SEA, seaBody, seaTail, turtle, flipper, RIJ, makeDragon, poseDragon, makeFX, flame, FLAMEG, flameMat, beam, makeTrail, iceBlock, goldMat, krakenModel, dragonNest, miniRocket, moonMat, moonBase, pad, launchTower, gasTank, controlRoom, lander, astroid, planet, spaceSky, NOISE, curve, smooth, secAt, wrapCol, trims, cabin2, arches, decal, boatHull, foredeck, foredeckStripe, screen2, outboard, letters, plate /*__EXPORT__*/ };
+return { mats, LICHT, lichtKaart, straatlamp, skyDome, cockpit, jetPit, steeringWheel, SNOW, CLOUD, groundMat, waterMat, strip, LIN, K, FAM, mat, tex, shiny, glow, glass, rgb, shade, mix, makeEnv, MB, proto, inst, meshes, bake, rnd, patch, PAT_F, PROTO , win, door, gable, hip, chimney, dormer, awning, rowHouses, flats, office, cornerShop, loft, familyHouse, villa, garden, cabin, hut, beachHouse, adobe, timber, leafTree, poplar, fir, palmTree, cactus, deadTree, rock, clutter, hedge, fence, parapet, solar, acUnit, quiet, FL, hangar, container, crane, barn, hayBale, tower, keepDet, hauntedHouse, barracks, beachSpot, park, bench, lamp, plaza, tomb, lot, lotGrass, cityExtras, railway, station, spoorpoort, CARS, carBody, busBody, motorBody, polMotor, f1Body, monsterBody, wheelAt, hull, seat, fus, patch2, wing, lathe, cbox, pipe, drum, orb, frus, sym, heliBody, rotor, tailRotor, planeBody, propeller, jetBody, tankHull, tankTurret, tankBarrel, speedBoat, fishBoat, jetSki, subBody, subProp, tractorBody, ufoBody, alienCar, alienHead, rocketBody, hoverBody, goldBody, laserBody, ringWheel, ghostCar, mechLeg, mechShin, mechBody, pirateShip, rexBody, rexJaw, rexTail, rexThigh, rexShin, yetiBody, yetiArm, yetiLeg, beast, beastLeg, saddle, torso, limbArm, limbLeg, sitting, HERO, COP, SOLDIER, ALIEN, FOLK, SWIM, ANI, kangaroo, rooLeg, ostrich, ostLeg, SEA, seaBody, seaTail, turtle, flipper, RIJ, makeDragon, poseDragon, makeFX, flame, FLAMEG, flameMat, beam, makeTrail, iceBlock, goldMat, krakenModel, dragonNest, miniRocket, moonMat, moonBase, pad, launchTower, gasTank, controlRoom, lander, astroid, planet, spaceSky, NOISE, curve, smooth, secAt, wrapCol, trims, cabin2, arches, decal, boatHull, foredeck, foredeckStripe, screen2, outboard, letters, plate /*__EXPORT__*/ };
 };
 })();
 
@@ -4599,12 +4613,21 @@ function reling(b, P, y, h = 1, o = {}) {   // posts, two bars and glass between
 }
 const lampje = (b, x, y, z, c = '#ffe9b0', w = 0.4, h = 0.16, d = 0.4) => quiet(b, () => b.box(x, y, z, w, h, d, c, 'plain', { f: 'g' }));
 const boei = (b, x, y, z, ax = 'x') => quiet(b, () => { kring(b, x, y, z, 0.42, 0.12, '#ff6a1f', ax, 'm', 12); });   // a life buoy
-const bed = (b, x, z, y, c, a = 0) => b.at(x, y, z, () => quiet(b, () => { b.box(0, 0.2, 0, 0.8, 0.12, 2, WIT); b.box(0, 0.32, 0.25, 0.7, 0.1, 1.4, c); b.at(0, 0.32, -0.55, () => { b.rx(-0.55); b.box(0, 0, -0.3, 0.7, 0.1, 0.8, c); }); }), a);
+const bed = (b, x, z, y, c, a = 0, k = 1) => b.at(x, y, z, () => quiet(b, () => { if (k !== 1) b.sc(k); b.box(0, 0.2, 0, 0.8, 0.12, 2, WIT); b.box(0, 0.32, 0.25, 0.7, 0.1, 1.4, c); b.at(0, 0.32, -0.55, () => { b.rx(-0.55); b.box(0, 0, -0.3, 0.7, 0.1, 0.8, c); }); }), a);
 const parasol = (b, x, z, y, c) => { b.cyl(x, y, z, 0.05, 0.05, 2.6, 5, CH, 'plain', { noTop: true }); b.cyl(x, y + 2.35, z, 1.25, 0.05, 0.55, 10, c, 'plain', { bot: true }); };
 
 // ================= the cruise ship =================
 // 97 long, 16 wide. The sun deck is at 14 and you can walk all over it (see DEK)
 const CR = { dek: 14, half: 7.35, a: -35, v: 20.4 };
+const SHV = { s: 'YZ' }, GLIJ = {   // the middle of the slides, seen from the deck: [across, up, along]
+  b: t => [-1.3 - Math.sin(t * PI) * 2.6, 7.1 - t * 5.6, -13 + t * 5.4],
+  r: t => { const d = t * 19.8, y = 7.1 - t * 5.6; if (d < 1.6) return [1.5, y, -14.2 + d]; if (d > 14.8) return [1.5, y, -12.6 + d - 14.8]; const a = PI - (d - 1.6) / 2.1; return [3.6 + Math.cos(a) * 2.1, y, -12.6 + Math.sin(a) * 2.1]; },
+};
+function goot(b, F, n, Y, c1, c2, pal) {   // an open half pipe along a path
+  const Q = []; for (let k = 0; k <= n; k++) { const t = k / n, c = F(t), p = F(Math.max(0, t - 0.01)), q = F(Math.min(1, t + 0.01)), a = Math.atan2(q[0] - p[0], q[2] - p[2]), r = []; for (let i = 0; i <= 8; i++) { const w = PI + i / 8 * PI; r.push([c[0] + Math.cos(w) * 1.0 * Math.cos(a), Y + c[1] + Math.sin(w) * 0.95, c[2] - Math.cos(w) * 1.0 * Math.sin(a)]); } Q.push(r); }
+  for (const flip of [false, true]) b.grid(Q, flip ? c1 : c2, 'plain', { f: 's', flip }); for (const i of [0, 8]) b.tube(Q.map(r => r[i]), 0.1, 6, '#f4f8fa', 'plain', { f: 's' }); for (const k of pal) b.cyl(Q[k][4][0], Y, Q[k][4][2], 0.13, 0.11, Q[k][4][1] - Y, 7, CH);
+}
+const vloerst = (b, s) => { kop(b, 1, -18.17, s > 0 ? 0.04 : -1.45, s > 0 ? 1.45 : -0.04, 14.05, 17.75, '#7fc4e4', 'glass', 'm'); b.box(s * 0.75, 14, -18.16, 1.5, 0.12, 0.08, GOUD, 'plain', { s: 'ZY' }); b.box(s * 1.5, 14, -18.15, 0.12, 3.85, 0.1, GOUD, 'plain', { s: 'XxZ' }); b.box(s * 0.22, 15.5, -18.1, 0.08, 0.9, 0.08, GOUD, 'plain', { s: 'XxZ' }); }, GOUD = '#d9a52c';
 function cruise(b) {
   const NV = '#16325f', GD = '#f0b33a', R = romp(b, [[-48, 6.4, 5.2, 5], [-44, 7.7, 6.7, 5], [-32, 8, 7.7, 5], [10, 8, 7.8, 5], [25, 7.6, 6.3, 5.3], [35, 6.1, 3.9, 5.9], [42.5, 3.9, 1.6, 6.6], [47, 1.5, 0.35, 7.3], [48.6, 0.12, 0.05, 7.6]], [[0, 0.1, '#b3262e'], [0.1, 0.64, NV], [0.64, 0.7, GD], [0.7, 1, WIT]]);
   quiet(b, () => {
@@ -4637,7 +4660,7 @@ function cruise(b) {
     // the edge of the floor above it
     const P = [[-w - 0.9, z0 - 0.2], [-w - 0.9, z1 - 6], [-w * 0.86 - 0.5, z1 - 2], [-w * 0.5, z1 + 0.2], [0, z1 + 0.7], [w * 0.5, z1 + 0.2], [w * 0.86 + 0.5, z1 - 2], [w + 0.9, z1 - 6], [w + 0.9, z0 - 0.2]];
     for (let k = 0; k < P.length; k++) { const A = P[k], B = P[(k + 1) % P.length]; b.poly([[B[0], y + 2.75, B[1]], [A[0], y + 2.75, A[1]], [A[0], y + 3, A[1]], [B[0], y + 3, B[1]]], '#ffffff', 'plain', { f: 's' }); }
-    b.poly(P.slice().reverse().map(p => [p[0], y + 3, p[1]]), i === 2 ? TEAK : '#d8dde0', i === 2 ? 'planks' : 'plain', { f: 'm' });
+    b.poly(P.map(p => [p[0], y + 3, p[1]]), i === 2 ? TEAK : '#d8dde0', i === 2 ? 'planks' : 'plain', { f: 'm' });
     if (i) { const zt = L[i - 1][1]; vloer(b, -7.4, zt, 7.4, z0, y + 0.02, TEAK); reling(b, [[-7.6, z0], [-7.6, zt], [7.6, zt], [7.6, z0]], y, 1, { glas: true }); for (const x of [-4.4, 0, 4.4]) { quiet(b, () => { b.cyl(x, y, zt + 2, 0.6, 0.6, 0.75, 8, WIT); for (const e of [-1, 1]) b.box(x + e * 1.05, y, zt + 2, 0.5, 0.5, 0.5, '#2f6fa8'); }); if (i === 1) parasol(b, x, zt + 2, y, '#f0b33a'); } }
   });
   // life boats hang along the first floor
@@ -4646,16 +4669,19 @@ function cruise(b) {
   const Y = CR.dek; reling(b, [[7.5, 19.6], [7.7, -34.8], [-7.7, -34.8], [-7.5, 19.6]], Y, 1.15, { glas: true });
   // swimming pool, bubble baths, sun beds
   b.box(0, Y - 0.3, -3, 7.4, 0.42, 11.4, WIT, 'paving'); quiet(b, () => { vloer(b, -3.1, -8, 3.1, 2, Y + 0.135, '#35c3e8', 'plain', 's'); for (let k = 0; k < 7; k++) lijn(b, [[-2.8, Y + 0.15, -7.4 + k * 1.5], [-1, Y + 0.15, -7.1 + k * 1.5], [1, Y + 0.15, -7.5 + k * 1.5], [2.8, Y + 0.15, -7.2 + k * 1.5]], 0.04, '#dff6ff', 's', 3); });
-  for (const s of [-1, 1]) { b.cyl(s * 5.2, Y, 4.6, 1.35, 1.35, 0.6, 18, WIT); b.cyl(s * 5.2, Y + 0.56, 4.6, 1.15, 1.15, 0.06, 18, '#59d8ff', 'plain', { f: 's' }); quiet(b, () => { for (let k = 0; k < 6; k++) b.ball(s * 5.2 + Math.cos(k * 2.4) * 0.15 * k, Y + 0.63, 4.6 + Math.sin(k * 2.4) * 0.15 * k, 0.1, 0.06, 0.1, '#ffffff', 'plain', { u: 5, w: 4 }); }); for (let k = 0; k < 6; k++) bed(b, s * 5.6, -8.6 + k * 1.9, Y, k % 2 ? '#2f6fa8' : '#f0b33a', s * -PI / 2); for (const z of [-7.7, -3.9, -0.1]) parasol(b, s * 6.6, z, Y, z === -3.9 ? '#e63946' : WIT); }
+  for (const s of [-1, 1]) { b.cyl(s * 5.45, Y, 4.7, 1.75, 1.75, 0.75, 22, WIT); b.cyl(s * 5.45, Y + 0.71, 4.7, 1.5, 1.5, 0.06, 22, '#59d8ff', 'plain', { f: 's' }); quiet(b, () => { for (let k = 0; k < 6; k++) b.ball(s * 5.45 + Math.cos(k * 2.4) * 0.2 * k, Y + 0.78, 4.7 + Math.sin(k * 2.4) * 0.2 * k, 0.1, 0.06, 0.1, '#ffffff', 'plain', { u: 5, w: 4 }); }); for (let k = 0; k < 4; k++) bed(b, s * 5.65, -8 + k * 2.9, Y, k % 2 ? '#2f6fa8' : '#f0b33a', s * -PI / 2, 1.75); for (const z of [-6.55, -3.65, -0.75]) { b.at(s * 6.9, Y, z, () => { b.sc(1.7); parasol(b, 0, 0, 0, z === -3.65 ? '#e63946' : WIT); }); } }
   // sports field
   quiet(b, () => { vloer(b, -5.6, 7.6, 5.6, 17.4, Y + 0.03, '#2f7d5b', 'plain'); vloer(b, -4.9, 8.3, 4.9, 16.7, Y + 0.05, '#c2603c', 'plain'); for (const [x0, z0, x1, z1] of [[-4.9, 12.4, 4.9, 12.6], [-4.9, 8.3, -4.7, 16.7], [4.7, 8.3, 4.9, 16.7], [-4.9, 8.3, 4.9, 8.5], [-4.9, 16.5, 4.9, 16.7]]) vloer(b, x0, z0, x1, z1, Y + 0.07, '#ffffff', 'plain'); });
   for (const s of [-1, 1]) { b.box(0, Y, 12.5 + s * 4.6, 0.16, 3.4, 0.16, ZW); b.box(0, Y + 3.0, 12.5 + s * 4.45, 1.6, 1.1, 0.12, WIT); quiet(b, () => kring(b, 0, Y + 3.1, 12.5 + s * 4.0, 0.36, 0.05, '#ff6a1f', 'y')); }
   // slide tower with two slides round it
-  b.cyl(0, Y, -13.6, 0.35, 0.35, 6.4, 8, CH); b.cyl(0, Y + 6, -13.6, 1.5, 1.5, 0.3, 12, '#f0b33a'); reling(b, [[1.2, -14.8], [-1.2, -14.8], [-1.2, -12.4], [1.2, -12.4]], Y + 6.3, 0.9, { st: 1.3 }); { const P = [], Q = []; for (let k = 0; k <= 26; k++) { const t = k / 26, a = t * 9.2 + 1; P.push([Math.cos(a) * lerp(2.2, 3.4, t), Y + 6.2 - t * 5.7, -13.6 + Math.sin(a) * lerp(2.2, 3.2, t)]); } b.tube(P, 0.62, 9, '#e63946', 'plain', { f: 's' }); for (let k = 0; k <= 12; k++) { const t = k / 12; Q.push([-1.3 - Math.sin(t * PI) * 2.6, Y + 6.3 - t * 5.8, -13 + t * 5.4]); } b.tube(Q, 0.55, 9, '#2fb8e6', 'plain', { f: 's' }); }
+  b.cyl(0, Y, -13.6, 0.35, 0.35, 6.4, 8, CH); b.cyl(0, Y + 6, -13.6, 1.5, 1.5, 0.3, 12, '#f0b33a'); reling(b, [[1.3, -15], [-1.3, -15]], Y + 6.3, 0.9, { st: 1.3 }); for (const e of [-1, 1]) reling(b, [[e * 0.5, -12.3], [e * 1.3, -12.3]], Y + 6.3, 0.9, { st: 0.8 }); { goot(b, GLIJ.b, 14, Y, '#2fb8e6', '#1f95c4', [5, 10]); goot(b, GLIJ.r, 34, Y, '#f04552', '#c22a36', [9, 16, 23, 30]); for (const e of [-0.45, 0.45]) b.box(e, Y, -12.1, 0.1, 7.2, 0.1, CH); quiet(b, () => { for (let k = 0; k < 11; k++) b.box(0, Y + 0.5 + k * 0.56, -12.1, 0.9, 0.07, 0.07, CH, 'plain', SHV); }); }
+  for (const s of [-1, 1]) { cbox(b, s * 5.9, Y, -25.6, 1.5, 1.35, 2.9, 0.08, WIT, 'boards'); cbox(b, s * 5.9, Y + 1.35, -25.6, 1.7, 0.18, 3.1, 0.06, NV); quiet(b, () => { for (let k = 0; k < 3; k++) for (let i = 0; i < 3 - k; i++) drum(b, s * 5.9, Y + 1.75 + k * 0.4, -26.2 + i * 0.5 + k * 0.25, 0.24, 1.1, ['#ffffff', '#59b8e6', '#f0b33a'][(i + k) % 3], 'x', { n: 10 }); kant(b, -s, -5.14, -26.4, -24.8, Y + 0.45, Y + 0.95, '#59b8e6', 'plain', 'm'); }); }
   // funnel with a star on it
   const F = [[0, 2.1, 3.7, 0], [3, 2.05, 3.5, -0.25], [6, 1.9, 3.1, -0.8], [8.4, 1.7, 2.7, -1.5]], rij = (y0, y1, c) => { const G = []; for (let i = 0; i <= 5; i++) { const h = lerp(y0, y1, i / 5); let k = 0; while (k < F.length - 2 && F[k + 1][0] < h) k++; const a = F[k], q = F[k + 1], t = (h - a[0]) / (q[0] - a[0]), rx = lerp(a[1], q[1], t), rz = lerp(a[2], q[2], t), o = lerp(a[3], q[3], t), r = []; for (let u = 0; u <= 20; u++) { const w = u / 20 * TAU, cs = Math.cos(w), sn = Math.sin(w); r.push([Math.sign(cs) * Math.pow(Math.abs(cs), 0.7) * rx, Y + h, -24.6 + o + Math.sign(sn) * Math.pow(Math.abs(sn), 0.7) * rz]); } G.push(r); } b.grid(G, c, 'plain', { f: 's', wrap: true, flip: true }); };
   rij(0, 5.4, NV); rij(5.4, 6.2, GD); rij(6.2, 7.9, NV); rij(7.9, 8.4, ZW); b.poly(Array.from({ length: 16 }, (_, k) => { const a = -k / 16 * TAU; return [Math.cos(a) * 1.66, Y + 8.35, -26.1 + Math.sin(a) * 2.6]; }), '#2b2f36', 'plain'); for (const z of [-27.4, -26.1, -24.8]) b.cyl(0, Y + 8.2, z, 0.42, 0.42, 1.1, 10, '#3b414a');
   for (const s of [-1, 1]) opzij(b, s, 2.12, Y + 2.8, -24.9, () => quiet(b, () => { const P = []; for (let k = 0; k < 10; k++) { const a = PI / 2 + k * PI / 5, r = k % 2 ? 0.55 : 1.35; P.push([Math.cos(a) * r, Math.sin(a) * r]); } b.slab(P, 0.06, 0.1, GD, 'plain', { f: 's', open: true }); }));
+  // the house over the stairs that go down to the hall
+  cbox(b, 0, Y, -19.5, 4.4, 4.7, 2.6, 0.14, WIT); b.box(0, Y + 4.7, -19.3, 5, 0.26, 3.5, NV); quiet(b, () => { for (const s of [-1, 1]) { vloerst(b, s); } b.box(0, Y + 3.95, -18.17, 3.3, 0.62, 0.06, NV, 'plain', { s: 'Z' }); tekst(b, 'HAL', 0, Y + 4.02, 0.09, '#ffe9a8', -18.12, 'g'); vloer(b, -1.7, -18.1, 1.7, -16.7, Y + 0.03, '#a3202f', 'plain'); lampje(b, -1.95, Y + 3.9, -18.0); lampje(b, 1.95, Y + 3.9, -18.0); for (const s of [-1, 1]) kant(b, s, 2.23, -20.4, -18.6, Y + 1.4, Y + 3.4, GLS, 'glass', 'm'); });
   // bar at the back of the sun deck
   cbox(b, 0, Y, -31.6, 6.4, 2.7, 2.4, 0.2, WIT); b.box(0, Y + 2.7, -31.6, 7.4, 0.22, 3.6, '#e63946'); quiet(b, () => { kop(b, 1, -30.38, -2.7, 2.7, Y + 1.1, Y + 2.3, GLS, 'glass', 'm'); b.box(0, Y + 1, -30.1, 6, 0.14, 0.7, TEAK, 'planks'); for (let k = -2; k <= 2; k++) b.cyl(k * 1.1, Y, -29.2, 0.24, 0.24, 0.72, 8, '#2f6fa8'); tekst(b, 'BAR', 0, Y + 2.95, 0.17, '#ffffff', -29.76); lampje(b, -2.6, Y + 2.5, -30); lampje(b, 2.6, Y + 2.5, -30); });
   // the bridge: over the full width, with wings on both sides
@@ -4781,7 +4807,147 @@ function paal(b) { b.cyl(0, -12, 0, 0.5, 0.42, 15.4, 9, '#6e4a30', 'planks'); b.
 function boeiton(b, c) { b.cyl(0, -1.2, 0, 1.15, 1.15, 1.9, 14, c, 'plain', { f: 's' }); b.cyl(0, 0.7, 0, 0.9, 0.2, 2.4, 6, c, 'plain', { f: 's' }); quiet(b, () => { b.box(0, 2.6, 0, 0.7, 0.5, 0.7, c); }); orb(b, 0, 3.5, 0, 0.28, c === '#d8322c' ? '#ff4a3a' : '#4be36a'); }
 function kist(b) { const K = '#a87a4a'; for (const [x, y, z, s] of [[0, 0, 0, 1.7], [1.9, 0, 0.3, 1.4], [0.2, 1.7, 0.1, 1.3]]) { b.box(x, y, z, s, s, s, K, 'planks'); quiet(b, () => { for (const e of [-1, 1]) { b.box(x, y + (e > 0 ? s - 0.2 : 0), z, s + 0.08, 0.2, s + 0.08, shade(K, 0.75), 'plain', { s: 'XxZz' }); } }); } for (const [x, c] of [[-1.7, '#2f6fa8'], [-2.6, '#c9402c']]) { b.cyl(x, 0, -0.3, 0.45, 0.45, 1.3, 12, c, 'plain', { f: 's' }); quiet(b, () => { for (const y of [0.4, 0.85]) b.cyl(x, y, -0.3, 0.48, 0.48, 0.07, 12, shade(c, 0.8), 'plain', { noTop: true }); }); } }
 function heftruck(b) { const c = '#f0a21f'; cbox(b, 0, 0.5, -0.4, 1.7, 1.0, 2.4, 0.15, c); b.box(0, 1.5, -1.1, 1.6, 0.6, 1, '#3b414a'); for (const [x, z] of [[-0.75, 0.7], [0.75, 0.7], [-0.7, -1.2], [0.7, -1.2]]) drum(b, x, 0.42, z, 0.42, 0.34, ZW, 'x', { n: 12 }); for (const x of [-0.7, 0.7]) for (const z of [-0.9, 0.55]) b.box(x, 1.4, z, 0.1, 2, 0.1, '#3b414a'); b.box(0, 3.4, -0.2, 1.7, 0.1, 1.8, c); for (const x of [-0.5, 0.5]) { b.box(x, 0.2, 1.05, 0.14, 3.6, 0.18, '#5b6067'); b.box(x, 0.18, 1.8, 0.2, 0.08, 1.5, '#5b6067'); } b.box(0, 0.28, 1.95, 1.5, 1.2, 1.3, '#a87a4a', 'planks'); }
-return { cruise, CR, pont, klep, vracht, kotter, sleper, lijnvlieger, lijnwielen, havenkraan, vuurtoren, terminal, loods, havenkantoor, abri, pontpoort, bolder, loopbrug, schuurtje, paal, boeiton, kist, heftruck, tekst, reling, romp, kant, kop };
+return { cruise, GLIJ, CR, pont, klep, vracht, kotter, sleper, lijnvlieger, lijnwielen, havenkraan, vuurtoren, terminal, loods, havenkantoor, abri, pontpoort, bolder, loopbrug, schuurtje, paal, boeiton, kist, heftruck, tekst, reling, romp, kant, kop };
+};
+})();
+
+</script>
+<script>
+// schip.js: the inside of the cruise ship (hall, cabins, restaurant, bridge, engine room), used by game.js
+// Every deck is a Room (see rooms.js): x to the right, z towards you, the wall at the back is N
+(() => {
+'use strict';
+window.BBSchip = function (THREE, ART, RO, KA, VA) {
+const X = RO.X, { Room, finish, OAK, WOOD, DARK, STEEL, GOLD, G, SH, PI, H90, TAU, disc, roomDoor, rwin, painting, clock, mirror, pendant, chandelier, tubeLight, tableLamp, rug, ovalRug, table, chair, stool, sofa, bed, bunk, nightstand, cabinet, bookcase, fridge, plant, food, toilet, bath, desk, officeChair, piano, drums, guitar, amp, poolTable, bar, bottles, arcade, teddy, toys, barrel, crate, chest, mapTable, console2, screenWall, serverRack, toolbench, engine, oilDrum, vending, telescope, locker, planter, trophy, column } = X, { quiet, cbox, shade } = ART, { hemelbed, kledingrek, mengpaneel, slingers, aquarium } = KA.T;
+const KAPT = { sk: '#e8b48c', hair: '#e9e6df', hs: 'cap', cap: '#f4f6f7', top: '#f7f8f8', long: true, pants: '#16325f', shoe: '#15171c', beard: true, belt: '#d9a52c' }, STUURM = { sk: '#c98a5e', hair: '#5a3422', hs: 'cap', cap: '#16325f', top: '#f7f8f8', pants: '#16325f', shoe: '#15171c', belt: '#15171c' };
+const NV = '#16325f', GD = '#d9a52c', WIT = '#f4f1e8', TK = '#b98a55', { tekst } = VA;
+const LICHT = { bg: '#071322', sky: '#fff6e4', gr: '#c2ac8c', hi: 0.84, sun: '#fff3dc', si: 1.05 }, GANGL = { ...LICHT, hi: 0.86 }, MOTL = { bg: '#0a0c10', sky: '#dfe9f2', gr: '#8d939c', hi: 0.72, sun: '#ffe9c8', si: 0.95 };
+const maak = (id, W, D, H, seed, naam, dx = 0) => { const R = new Room(W, D, H, seed); R.kind = 'schip' + id; R.v = 0; R.name = naam; R.dx = dx; R.kaal = true; R.light = LICHT; return R; };
+// a door in a wall that leads to another deck. On the floor in front of it lies a mat with an arrow, so that you also see it from above
+function deur(R, k, u, to, naam, bord, o = {}) {
+  const w = R.W / 2, d = R.D / 2, [x, z, a] = k === 'N' ? [u, -d, 0] : k === 'W' ? [-w, u, H90] : k === 'E' ? [w, u, -H90] : [u, d, PI], q = o.y || 0;
+  R.wall(k, u, b => b.at(0, q, 0, () => { roomDoor(b, 2.5, 5.1, o.c || NV, o.k); quiet(b, () => { for (const e of [-1, 1]) b.box(e * 1.42, 0, 0.1, 0.22, 5.3, 0.2, GD, 'plain', { s: 'XxZ', f: 's' }); b.box(0, 5.1, 0.1, 3.06, 0.24, 0.2, GD, 'plain', { s: 'XxYyZ', f: 's' }); if (bord) { const l = bord.length * 0.68 + 0.6; b.box(0, 5.55, 0.08, l, 1.15, 0.14, NV, 'plain', { s: 'XxYyZ' }); b.at(0, 5.7, 0.18, () => tekst(b, bord, 0, 0, 0.17, '#ffe9a8', 0.01, 'g')); } }); }));
+  const s = Math.sin(a), c = Math.cos(a), mx = x + s * 1.35, mz = z + c * 1.35; R.b.at(mx, q, mz, b => quiet(b, () => { b.box(0, 0, 0, 2.7, 0.07, 1.9, o.m || NV, 'brush', { s: 'XxYZz' }); b.box(0, 0.02, 0, 2.3, 0.07, 1.5, shade(o.m || NV, 1.35), 'brush', { s: 'Y' }); }), a);
+  R.i.at(mx, q + 0.11, mz, b => { b.poly([[0.55, 0, 0.1], [-0.55, 0, 0.1], [0, 0, -0.62]], '#ffe9a8', 'plain', G); b.box(0, -0.01, 0.42, 0.36, 0.012, 0.6, '#ffe9a8', 'plain', { f: 'g', s: 'Y' }); }, a);
+  const S = { k: 'trap', to, n: naam, x: x + s * 2.3, z: z + c * 2.3, hx: x + s * 0.4, hz: z + c * 0.4, ha: a, ...(o.o || {}) }; R.spots.push(S); return S;
+}
+const patrijs = (b, r = 0.85, y = 3.6, zee = '#6fb8ee') => quiet(b, () => { disc(b, 0, y, 0.04, r + 0.2, GD, 22, 's'); disc(b, 0, y, 0.06, r, zee, 22, 'g'); b.poly([[-r * 0.98, y - 0.12, 0.07], ...Array.from({ length: 9 }, (_, k) => { const a = PI + k / 8 * PI; return [Math.cos(a) * r * 0.98, y - 0.12 + Math.sin(a) * r * 0.86, 0.07]; }), [r * 0.98, y - 0.12, 0.07]], '#2f93cf', 'plain', G); for (let k = 0; k < 8; k++) { const a = k / 8 * TAU; b.ball(Math.cos(a) * (r + 0.1), y + Math.sin(a) * (r + 0.1), 0.07, 0.05, 0.05, 0.03, '#8a6a1c', 'plain', { u: 6, w: 4 }); } });
+function klok(b) { quiet(b, () => { b.cyl(0, 0, 0, 0.5, 0.42, 0.12, 12, GD, 'plain', SH); b.cyl(0, 0.1, 0, 0.08, 0.08, 1.5, 8, GD, 'plain', SH); b.cyl(0, 1.55, 0, 0.52, 0.2, 0.62, 14, GD, 'plain', SH); }); }
+// the steering wheel on its pillar
+function roer(b) {
+  cbox(b, 0, 0, 0, 1.1, 2.5, 0.8, 0.08, '#6e4426', 'planks'); b.box(0, 2.5, 0, 1.25, 0.12, 0.95, '#8a5a35', 'planks');
+  quiet(b, () => b.at(0, 2.75, 0.55, () => { b.rx(-0.12); const ring = (q, t, c) => { const P = []; for (let k = 0; k <= 24; k++) { const a = k / 24 * TAU; P.push([Math.cos(a) * q, Math.sin(a) * q, 0]); } b.tube(P, t, 7, c, 'planks', { cap: false }); }; ring(1.12, 0.1, '#8a5230'); ring(0.36, 0.12, '#8a5230'); b.ball(0, 0, 0.06, 0.2, 0.2, 0.14, GD, 'plain', { u: 10, w: 7, f: 's' }); for (let k = 0; k < 8; k++) { const a = k / 8 * TAU, c = Math.cos(a), s = Math.sin(a); b.tube([[c * 0.2, s * 0.2, 0], [c * 1.5, s * 1.5, 0]], 0.065, 6, k ? '#a8683c' : GD, 'planks'); } }));
+}
+function telegraaf(b) { quiet(b, () => { b.cyl(0, 0, 0, 0.42, 0.34, 0.14, 12, GD, 'plain', SH); b.cyl(0, 0.12, 0, 0.13, 0.13, 2.1, 9, GD, 'plain', SH); b.at(0, 2.7, 0, () => { b.rx(H90); b.cyl(0, -0.22, 0, 0.62, 0.62, 0.44, 18, GD, 'plain', { f: 's', bot: true, top: '#f7f4ec' }); }); for (const [a, c] of [[0.9, '#2f9e5b'], [0, '#23262d'], [-0.9, '#c9302f']]) b.box(Math.sin(a) * -0.42, 2.7 + Math.cos(a) * 0.36, 0.24, 0.12, 0.12, 0.02, c); b.tube([[0, 2.7, 0.27], [0.34, 3.05, 0.3]], 0.05, 6, '#c9302f'); }); }
+function radar(b) { cbox(b, 0, 0, 0, 1.7, 2.3, 1.5, 0.08, '#4a525e', 'metal'); quiet(b, () => { b.cyl(0, 2.3, 0, 0.72, 0.72, 0.1, 22, '#15181d'); b.cyl(0, 2.38, 0, 0.62, 0.62, 0.03, 22, '#0d3b26', 'plain', { f: 'g', top: '#0f5a38' }); for (const [x, z] of [[0.2, 0.1], [-0.3, 0.25], [-0.1, -0.35]]) b.cyl(x, 2.42, z, 0.05, 0.05, 0.02, 7, '#8dffb0', 'plain', G); b.poly([[0, 2.43, 0], [0.5, 2.43, -0.3], [0.3, 2.43, -0.5]], '#5fe08a', 'plain', G); }); }
+function balie(b, w) { b.box(0, 0, 0, w, 2.3, 1.3, NV, 'boards'); b.box(0, 2.3, 0.05, w + 0.3, 0.16, 1.6, '#f7f4ec', 'plain', SH); quiet(b, () => { b.box(0, 0.35, 0.67, w - 0.4, 0.1, 0.04, GD, 'plain', SH); b.box(0, 1.95, 0.67, w - 0.4, 0.1, 0.04, GD, 'plain', SH); b.at(0, 0.85, 0.68, () => tekst(b, 'ZEESTER', 0, 0, 0.13, '#ffd97a', 0.01, 's')); b.box(-w / 2 + 1.1, 2.46, -0.1, 1.1, 0.75, 0.1, '#23262d', 'plain', SH); b.box(-w / 2 + 1.1, 2.5, -0.17, 1, 0.65, 0.03, '#7fd0ff', 'plain', G); b.cyl(w / 2 - 0.9, 2.46, 0.2, 0.2, 0.14, 0.16, 10, GD, 'plain', SH); b.cyl(0.4, 2.46, 0, 0.16, 0.22, 0.5, 9, '#6fa8c9', 'plain', SH); for (let k = 0; k < 5; k++) b.ball(0.4 + Math.cos(k * 1.3) * 0.16, 3.1 + (k % 2) * 0.14, Math.sin(k * 1.3) * 0.16, 0.13, 0.12, 0.13, ['#e63946', '#ffd23f', '#ff8fb0'][k % 3], 'plain', { u: 7, w: 5 }); }); }
+function trapLoper(b, w, n, y1, run) {   // wide steps up to the back, with a red carpet and golden rails
+  for (let k = 0; k < n; k++) { const h = (k + 1) * y1 / n; b.box(0, 0, -(k + 0.5) * run, w, h, run + 0.01, '#e9dfcb', 'paving', { s: 'XxZY' }); quiet(b, () => { b.box(0, h, -(k + 0.5) * run, w * 0.5, 0.05, run + 0.02, '#a3202f', 'brush', { s: 'YZ' }); b.box(0, h - y1 / n, -k * run + 0.02, w * 0.5, y1 / n, 0.05, '#8a1826', 'brush', { s: 'Z' }); }); }
+  quiet(b, () => { for (const e of [-1, 1]) { const x = e * (w / 2 - 0.12); b.tube([[x, 2.3, 0], [x, y1 + 2.3, -n * run]], 0.1, 7, GD, 'plain', SH); for (let k = 0; k <= n; k += 1) b.cyl(x, k * y1 / n, -k * run + (k ? 0 : 0.02), 0.06, 0.06, 2.3, 6, GD, 'plain', SH); b.ball(x, 2.55, 0.05, 0.22, 0.24, 0.22, GD, 'plain', { u: 9, w: 7, f: 's' }); } });
+}
+function dekbar(b, r, w) { bar(b, r, w); }
+function buffet(b, r, w) { cbox(b, 0, 0, 0, w, 2, 1.8, 0.06, WIT, 'plain'); quiet(b, () => { b.box(0, 1.98, 0, w + 0.2, 0.12, 2, '#dfe5ea', 'plain', SH); b.box(0, 0.5, 0.92, w - 0.3, 1.1, 0.04, NV, 'boards', { s: 'Z' }); const n = Math.round(w / 1.25); for (let k = 0; k < n; k++) b.at(-w / 2 + (k + 0.5) * w / n, 2.1, (k % 2) * 0.5 - 0.25, () => { if (k % 4 === 0) { b.cyl(0, 0, 0, 0.5, 0.42, 0.1, 14, GD, 'plain', SH); for (let i = 0; i < 3; i++) b.cyl(0, 0.1 + i * 0.32, 0, 0.42 - i * 0.12, 0.42 - i * 0.12, 0.32, 14, ['#ffe1ec', '#ffffff', '#ff9ab8'][i]); b.ball(0, 1.12, 0, 0.09, 0.09, 0.09, '#e63946', 'plain', { u: 7, w: 5 }); } else if (k % 4 === 1) { b.cyl(0, 0, 0, 0.48, 0.55, 0.12, 14, '#dfe5ea', 'plain', SH); for (let i = 0; i < 6; i++) b.ball(Math.cos(i) * 0.25, 0.24, Math.sin(i * 1.7) * 0.25, 0.17, 0.16, 0.17, ['#e63946', '#ff9a2e', '#7ac74f', '#ffd23f'][i % 4], 'plain', { u: 8, w: 6 }); } else if (k % 4 === 2) { b.cyl(0, 0, 0, 0.52, 0.6, 0.08, 16, WIT, 'plain', SH); b.ball(0, 0.26, 0, 0.42, 0.28, 0.32, '#b5622a', 'plain', { u: 12, w: 7, f: 's' }); for (const e of [-1, 1]) b.ball(e * 0.36, 0.2, 0.16, 0.11, 0.1, 0.2, '#c97a3a', 'plain', { u: 7, w: 5 }); } else { b.cyl(0, 0, 0, 0.5, 0.5, 0.5, 14, '#c9d2da', 'metal', { top: '#e2703a' }); b.tube([[0.2, 0.5, 0], [0.6, 1.1, 0.1]], 0.04, 5, '#c9d2da'); } }); }); }
+function motor(b, l = 7.4) {   // a big diesel engine, along z
+  const c = '#3f8a6a'; b.box(0, 0, 0, 3, 0.5, l + 0.6, '#ffd23f', 'metal'); cbox(b, 0, 0.5, 0, 2.6, 2, l, 0.12, c, 'metal', SH); b.box(0, 2.5, 0, 1.9, 0.5, l - 0.5, shade(c, 0.8), 'metal');
+  quiet(b, () => { const n = 5; for (let k = 0; k < n; k++) { const z = -l / 2 + (k + 0.5) * l / n; for (const e of [-1, 1]) { b.cyl(e * 0.5, 3, z, 0.4, 0.36, 0.7, 12, '#c9d2da', 'metal', SH); b.tube([[e * 0.5, 3.5, z], [e * 1, 3.9, z], [e * 1.45, 3.5, z], [e * 1.4, 2.2, z]], 0.13, 7, '#b0653a', 'metal'); b.cyl(e * 1.33, 1.3, z, 0.02, 0.02, 0.01, 4, c); b.at(e * 1.31, 1.35, z, () => disc(b, 0, 0, 0.02, 0.33, shade(c, 0.7), 12), e * H90); } } b.tube([[-0.5, 4, -l / 2], [-0.5, 4.1, l / 2]], 0.2, 8, '#8d949c', 'metal'); b.tube([[0.5, 4, -l / 2], [0.5, 4.1, l / 2]], 0.2, 8, '#8d949c', 'metal'); });
+  b.at(0, 1.6, l / 2 + 0.35, () => { b.rx(H90); b.cyl(0, -0.3, 0, 1.15, 1.15, 0.6, 20, '#c9402f', 'metal', { f: 's', bot: true }); });
+}
+function ketel(b) { b.cyl(0, 0, 0, 1.5, 1.5, 4.6, 18, '#b0653a', 'metal', SH); b.ball(0, 4.6, 0, 1.5, 0.7, 1.5, '#b0653a', 'metal', { u: 18, w: 7, f: 's' }); quiet(b, () => { for (const y of [0.8, 2.4, 4]) b.cyl(0, y, 0, 1.55, 1.55, 0.16, 18, '#6e3a1e', 'metal'); b.at(0, 1.6, 1.5, () => { disc(b, 0, 0, 0.03, 0.55, '#23262d', 14); disc(b, 0, 0, 0.05, 0.38, '#ff8a1f', 12, 'g'); }); b.at(0, 3.3, 1.48, () => { disc(b, 0, 0, 0.05, 0.34, GOLD, 14, 's'); disc(b, 0, 0, 0.07, 0.27, WIT, 14); }); }); }
+const buizen = (R, y, L) => { for (const [x0, z0, x1, z1, c] of L) R.t.tube([[x0, y, z0], [x1, y, z1]], 0.24, 8, c, 'metal'); };
+
+const V = {
+  // ================= the great hall =================
+  b: (seed, o) => {
+    const R = maak('hal', 30, 21, 11.5, seed, 'De grote hal van de Zeester', 0), w = 15, d = 10.5, r = R.r;
+    R.shell({ wall: ['#f3ead8', 'plaster'], floor: ['#e6dfd0', 'tiles'], wain: [NV, 'boards', 2.2, GD], ceil: ['#fbf6ea', 'plaster'], skirt: GD, mat: '#a3202f', dc: NV, cap: '#23304a', out: '#23304a', dw: 1.9, dh: 5.8 });
+    // the star of the ship in the floor
+    quiet(R.b, () => R.b.at(0, 0, 1.6, () => { for (const [q, c, y] of [[4.6, GD, 0.02], [4.3, NV, 0.03], [3.9, '#f7f2e4', 0.04]]) { const P = []; for (let i = 0; i < 36; i++) { const a = -i / 36 * TAU; P.push([Math.cos(a) * q, y, Math.sin(a) * q]); } R.b.poly(P, c, 'plain', { f: 's' }); } const P = []; for (let k = 0; k < 10; k++) { const a = -k * PI / 5 - H90, q = k % 2 ? 1.4 : 3.5; P.push([Math.cos(a) * q, 0.055, Math.sin(a) * q]); } for (let k = 0; k < 10; k++) R.b.poly([[0, 0.055, 0], P[k], P[(k + 1) % 10]], k % 2 ? GD : shade(GD, 0.8), 'plain', { f: 's' }); }));
+    // the stairs up to the sun deck
+    const n = 6, y1 = 3, run = 0.85, z0 = -d + 2.7 + n * run; R.b.at(0, 0, z0, b => trapLoper(b, 6.4, n, y1, run)); R.b.box(0, 0, -d + 1.35, 6.4, y1, 2.7, '#e9dfcb', 'paving', { s: 'XxY' }); R.b.box(0, y1, -d + 1.35, 3.2, 0.05, 2.7, '#a3202f', 'brush', { s: 'Y' });
+    for (let k = 0; k < n; k++) R.floor(-3.2, -d - 1, 3.2, z0 - k * run, (k + 1) * y1 / n); for (const e of [-1, 1]) R.solid(e * 3.35, (z0 - d) / 2, 0.14, (z0 + d) / 2, 9); R.floors[R.floors.length - 1].z1 = -d + 2.7 + run;
+    deur(R, 'N', 0, null, 'Naar het zonnedek', 'ZONNEDEK', { y: y1, c: '#8a5a35', m: '#7a1624', o: { k: 'dekuit' } });
+    // reception, lounge, piano, aquarium
+    R.put(b => balie(b, 7.6), -9.4, -5.2, 0, 3.8, 0.7, 2.6); R.b.at(-12, 0, -d + 0.7, b => cabinet(b, 4.4, 2.5, 1.1, NV, 3)); R.solid(-12, -d + 0.7, 2.2, 0.55, 2.5); R.wall('N', -9.4, b => { quiet(b, () => { b.box(0, 5.1, 0.08, 6.4, 1.3, 0.14, NV, 'plain', { s: 'XxYyZ' }); b.at(0, 5.35, 0.18, () => tekst(b, 'RECEPTIE', 0, 0, 0.18, '#ffe9a8', 0.01, 'g')); }); });
+    R.man(0, -9.4, -7, 0, o.vol ? 'Welkom aan boord van de Zeester! De hutten zijn links, het restaurant is rechts.' : 'Waar is de kapitein gebleven?!'); R.man(7, 5.6, -3.4, -0.6, 'Het zwembad is op het zonnedek, de trap op.'); R.man(3, 11.6, 5.4, -1.9, 'Ik ben de weg kwijt. Dit schip is zó groot!');
+    R.put(b => piano(b), -10.6, 4.6, 0.7, 1.7, 1.9, 2.6).spot('piano', -8.2, 6.6); R.put(b => stool(b, 1.05, '#23262d', '#a3202f'), -9.2, 6.4, 0.7);
+    R.put(b => ovalRug(b, 6.4, 5.4, NV, '#c9b48a'), 9.2, 3.4); R.put(b => sofa(b, 4.6, '#c9402f', '#f0e2c4'), 9.2, 6.4, PI, 2.3, 1, 2).put(b => sofa(b, 3, '#2f5f8f', '#f0e2c4'), 12.6, 2.6, -H90, 1.5, 1, 2).put(b => { cbox(b, 0, 0.6, 0, 2.2, 0.14, 1.3, 0.05, '#e9e4d8', 'plain', SH); for (const x of [-0.8, 0.8]) b.box(x, 0, 0, 0.16, 0.6, 1, GD, 'plain', SH); }, 9, 3.2, 0, 1.1, 0.7, 0.8);
+    R.put(b => aquarium(b), 12.4, -1.5, -H90, 1.6, 0.9, 3.6); for (const [x, z] of [[-4.6, -d + 1.2], [4.6, -d + 1.2], [-13.8, 9.2], [13.8, 9.2]]) R.put(b => plant(b, r, 4, GD), x, z, 0, 0.6, 0.6, 2); for (const [x, z] of [[-5.4, 1.4], [5.4, 1.4]]) R.put(b => column(b, 11.5, '#f3ead8', 0.62), x, z, 0, 0.85, 0.85, 11);
+    for (const x of [9.4]) R.wall('N', x, b => rwin(b, 6.4, 4, { y: 2.8, view: 'zee', bars: 3, cross: false, cur: '#a3202f' })); for (const z of [-6.6, 8]) R.wall('W', z, b => patrijs(b, 1.05, 4.4)); for (const z of [-7.4, 7.6]) R.wall('E', z, b => patrijs(b, 1.05, 4.4)); for (const x of [-8.6, 8.6]) R.wall('S', x, b => rwin(b, 5.4, 3.6, { y: 2.8, view: 'zee', bars: 2, cross: false, cur: '#a3202f' }));
+    R.hang(b => chandelier(b, 3.4, 2.6, 12, GD), 0, 2.2).hang(b => chandelier(b, 3, 1.5, 7, GD), -10, 0).hang(b => chandelier(b, 3, 1.5, 7, GD), 9.4, 3);
+    deur(R, 'W', 0.6, 'gang', 'Naar de hutten', 'HUTTEN'); deur(R, 'E', 0.9 + 1, 'eet', 'Naar het restaurant', 'RESTAURANT'); deur(R, 'N', 6.1 + 7.2, 'stuur', 'Naar de stuurhut', 'STUURHUT', { c: '#8a1826', m: '#8a1826' }); deur(R, 'N', -5.9 + -0, 'motor', 'Naar de machinekamer', '', { k: 'metal', c: '#5a636d', m: '#3a4048' });
+    KA.zet.koffer(R, -4.6, 9.3, PI, '#7a4a2e'); R.put(b => { cbox(b, 0, 0, 0, 1.5, 1.9, 0.7, 0.1, '#2f6fa8', 'plain'); b.at(1.3, 0, 0.1, () => cbox(b, 0, 0, 0, 0.9, 1.4, 0.6, 0.1, '#c9402f', 'plain')); }, -7.6, 9.5, PI, 1.3, 0.5, 1.9); R.put(b => klok(b), 3.9, 5.6 - 1.2, 0, 0.5, 0.5, 2).spot('bel', 3.9, 6.2, { n: 'Luid de scheepsbel', hx: 3.9, hz: 4.4 }); R.coin(-2.4, 6.6, 2.4, 6.6, -12.6, 0.8 + 1.8, 6.8, -5.4, 0, -d + 1.8, 10.6, 8.2, -6.4, 8.4); return R;
+  },
+  // ================= the corridor with cabins =================
+  gang: (seed, o) => {
+    const R = maak('gang', 36, 20, 6.8, seed, 'De hutten'), w = 18, d = 10, r = R.r, c = '#efe3cc'; R.light = GANGL;
+    R.shell({ wall: [c, 'plaster'], floor: ['#a5734a', 'planks'], ceil: ['#fbf6ea', 'plaster'], skirt: '#8a6a42', dicht: true, cap: '#23304a', out: '#23304a' }); R.patch(-w, -2, w, 2, '#8a1826', 'brush'); R.patch(-w, -1.2, w, 1.2, '#a3202f', 'brush');
+    quiet(R.b, () => { for (const z of [-1.95, 1.95]) R.b.box(0, 0.01, z, 36, 0.03, 0.12, GD, 'plain', { s: 'Y' }); });
+    // four cabins on each side
+    const xs = [-w, -9, 0, 9, w], Zn = -2.15, Zs = 2.15; for (let k = 0; k < 4; k++) { const x0 = xs[k], x1 = xs[k + 1], g = (x0 + x1) / 2 + (k % 2 ? 1.8 : -1.8); R.part(x0, Zn, x1, Zn, c, 'plaster', { gap: [g - 1.45, g + 1.45] }); const h = (x0 + x1) / 2 + (k % 2 ? -1.8 : 1.8); R.part(x0, Zs, x1, Zs, c, 'plaster', { gap: [h - 1.45, h + 1.45] }); quiet(R.t, () => { for (const [u, z, e] of [[g, Zn, 1], [h, Zs, -1]]) R.t.at(u + 2.1, 3.4, z + e * 0.2, () => { R.t.box(0, 0, 0, 0.8, 0.8, 0.05, NV, 'plain', { s: 'Z' }); tekst(R.t, 'ABCDEFGH'[k + (e < 0 ? 4 : 0)], 0, 0.14, 0.1, '#ffe9a8', 0.04, 'g'); }, e > 0 ? 0 : PI); }); if (k) { R.part(x0, -d, x0, Zn, c); R.part(x0, Zs, x0, d, c); } }
+    const bg = (x, z, a) => R.b.at(x, 0, z, b => nightstand(b, OAK), a), vloerk = (x0, z0, x1, z1, k) => R.patch(x0 + 0.2, z0, x1 - 0.2, z1, k, 'brush'), badk = (x, z) => { R.patch(x - 1.9, z - 1.5, x + 1.9, z + 1.5, '#dfeaf0', 'tiles'); };
+    // A: a cabin for two, with a balcony door
+    vloerk(-w, -d, -9, Zn, '#5f86a8'); R.sleep(-15.6, -7.2, 3.4, '#2f6fa8', OAK).N(b => nightstand(b, OAK), -13.2, 0.6, 0.5, 1.4); R.wall('N', -11.6, b => rwin(b, 3, 3.2, { y: 2, view: 'zee', bars: 1, cross: false, cur: '#2f6fa8' })); R.wall('W', -4.6, b => painting(b, r, 1.7, 1.4)); R.put(b => desk(b, r, OAK, 1), -10.2, -6.6, -H90, 1.7, 0.85, 3); R.put(b => chair(b, OAK, '#2f6fa8'), -11.7, -6.6, H90, 0.45, 0.45, 1.6);
+    // B: the family cabin
+    vloerk(-9, -d, 0, Zn, '#8fbf9a'); R.put(b => bunk(b, '#e63946', '#ffd23f'), -7.6, -7.2, 0, 1.25, 2.5, 5).spot('bed', -5.7, -6.4, { bx: -7.6, bz: -7.2, a: 0 }); R.sleep(-3.2, -7.2, 3, '#2a9d8f', OAK); R.b.at(-5.4, 0, -4.2, b => toys(b, r)); R.b.at(-1, 0, -8.9, b => teddy(b)); R.wall('N', -5.4, b => patrijs(b, 0.95, 4.2)); R.man({ sk: '#e8b98f', hair: '#5a3422', hs: 'short', top: '#ffd23f', pants: '#2463ff', shoe: '#c9302f' }, -5.9, -3.7 - 0.4, 0.4, 'Papa zegt dat we dolfijnen gaan zien!', { s: 0.72 });
+    // C: the royal suite
+    vloerk(0, -d, 9, Zn, '#7a3f5a'); R.put(b => hemelbed(b, '#8a1826'), 4.4, -7.1, 0, 2, 2.7, 1.4).spot('bed', 7.3, -6.6, { bx: 4.4, bz: -7.1, a: 0 }); R.put(b => bath(b, true), 1.6, -7.2, 0, 1.3, 2.4, 1.5).spot('bad', 1.7, -3.9); R.wall('N', 7.4, b => rwin(b, 2.2, 3.4, { y: 1.9, view: 'zee', bars: 1, cross: false, cur: '#8a1826' })); R.put(b => { b.box(0, 0, 0, 1.3, 1.8, 1.3, GD, 'plain', SH); quiet(b, () => { b.cyl(0, 1.8, 0, 0.3, 0.24, 0.5, 12, '#c9d2da', 'metal'); b.cyl(0.05, 2, 0, 0.12, 0.09, 0.8, 9, '#2f6f4a', 'plain', SH); }); }, 7.9, -3.5, 0, 0.65, 0.65, 2).spot('drank', 6.3, -3.6);
+    // D: the cabin of the captain, with a safe
+    vloerk(9, -d, w, Zn, '#2f4a6a'); R.sleep(15.9, -7.2, 3, NV, WOOD); R.put(b => { cbox(b, 0, 0, 0, 1.9, 2.4, 1.6, 0.1, '#5a636d', 'metal', SH); quiet(b, () => { disc(b, 0, 1.3, 0.83, 0.48, '#c9d2da', 16, 's'); b.box(0, 1.24, 0.9, 0.8, 0.12, 0.1, GD, 'plain', SH); b.box(0, 0.95, 0.9, 0.12, 0.7, 0.1, GD, 'plain', SH); }); }, 10.4, -8.8, 0, 0.95, 0.8, 2.4).spot('kluis', 10.5, -6.8); R.wall('N', 12.9, b => X.shipWheel(b)); R.put(b => telescope(b), 10.6, -3.9 - 0.2, 2.6, 0.7, 0.7, 2).spot('kijker', 12.1, -4.4);
+    // E: bunks for the crew, with lockers
+    vloerk(-w, Zs, -9, d, '#6f7a86'); for (const x of [-16.4, -13.2]) R.put(b => bunk(b, '#3a6f9f', '#3a6f9f', '#7f8a95'), x, 7.2, PI, 1.25, 2.5, 5); R.spot('bed', -14.8, 4.2, { bx: -16.4, bz: 7.2, a: PI }); for (const x of [-10.9, -9.95 - 0.1]) { R.put(b => locker(b, '#5f7f9f'), x, d - 0.75, PI, 0.65, 0.55, 4.6); } R.man(5, -12, 3.9, 2.6, 'Sst, ik heb nachtdienst gehad…');
+    // F: the laundry, full of hiding places
+    R.patch(-9, Zs, 0, d, '#dfe5ea', 'tiles'); for (const x of [-7.6, -5.2, -2.8]) R.put(b => { cbox(b, 0, 0, 0, 2.1, 3, 1.7, 0.08, '#f4f6f7', 'plain', SH); quiet(b, () => { disc(b, 0, 1.4, 0.87, 0.72, '#aab4bf', 20, 's'); disc(b, 0, 1.4, 0.9, 0.56, '#5fa8d8', 20, 'g'); b.box(-0.4, 2.55, 0.87, 0.9, 0.24, 0.03, '#23262d'); disc(b, 0.6, 2.66, 0.88, 0.12, '#ff8a1f', 10); }); }, x, d - 1, PI, 1.05, 0.85, 3); KA.HIDE(R, 'mand', -7.4, 4.4, 0.2, -7.4, 4.4); R.put(b => KA.wasmand(b), -7.4, 4.4, 0, 0.75, 0.75, 1.8); R.spots[R.spots.length - 1].x = -5.6; R.spots[R.spots.length - 1].z = 4.8; R.put(b => kledingrek(b, r), -1.2, 5.4, H90, 1.7, 0.5, 4).spot('verkleed', -2.7, 5.6);
+    // G: the playroom
+    R.patch(0, Zs, 9, d, '#8d6cd9', 'brush'); R.put(b => arcade(b, '#e63946'), 1.4, d - 1.1, PI, 0.95, 0.9, 5).put(b => arcade(b, '#2463ff'), 3.6, d - 1.1, PI, 0.95, 0.9, 5).spot('spel', 1.6, 6.9); R.put(b => poolTable(b), 7, 6.3, 0, 1.7, 3, 2.2); R.man(9, 4.3, 5, 0.9, 'Dubbel of niets, matroos!');
+    // H: the gym cabin
+    vloerk(9, Zs, w, d, '#3a6f5a'); R.sleep(16.2, 7.2, 2.6, '#c9702f', OAK, PI); R.put(b => { b.box(0, 0.2, 0, 1.6, 0.35, 3.6, '#23262d', 'metal'); quiet(b, () => { b.box(0, 0.56, 0, 1.2, 0.04, 3.3, '#3a4048'); for (const e of [-1, 1]) b.tube([[e * 0.7, 0.4, -1.5], [e * 0.7, 2.7, -1.7]], 0.08, 6, '#c9d2da'); b.box(0, 2.7, -1.75, 1.6, 0.7, 0.16, '#23262d'); b.box(0, 2.8, -1.65, 1.2, 0.45, 0.02, '#4fe08a', 'plain', G); }); }, 10.7, 7.2, PI, 0.8, 1.8, 1).spot('sport', 12.6, 7.4);
+    for (const x of [-13.5, -4.5, 4.5, 13.5]) R.hang(b => tubeLight(b, 3), x, 0).hang(b => pendant(b, 1.2, '#ffe2a8', 0.6), x, -6).hang(b => pendant(b, 1.2, '#ffe2a8', 0.6), x, 6);
+    const T = deur(R, 'W', 0, 'b', 'Terug naar de hal', 'HAL'); deur(R, 'E', 0, 'eet', 'Naar het restaurant', 'RESTAURANT', { c: '#8a5a35' }); R.trap = { ...T, a: H90, ha: H90 }; R.coin(-7, 0.4, 0.4, -0.4, 8, 0.4, -12.4, -4, -2.4, -3.8, 5.6, -3.4 - 0.4, 14, -3.6, 5, 3.4 + 0.4, 13.8, 4.2, -14.4, 3.4); return R;
+  },
+  // ================= the restaurant, with a stage and a dance floor =================
+  eet: (seed, o) => {
+    const R = maak('eet', 31, 20, 8.6, seed, 'Restaurant De Parel'), w = 15.5, d = 10, r = R.r; R.light = { ...LICHT, sky: '#ffe9cc', gr: '#b08f70', hi: 0.8 };
+    R.shell({ wall: ['#7a2230', 'brush'], floor: ['#8f6238', 'planks'], wain: ['#4a2a1c', 'boards', 2.4, GD], ceil: ['#f3e4c8', 'plaster'], skirt: GD, dicht: true, cap: '#23304a', out: '#23304a' });
+    // stage
+    R.b.box(0, 0, -d + 2, 12, 0.7, 4, '#6e4426', 'planks'); R.floor(-6, -d - 1, 6, -d + 4, 0.7); quiet(R.b, () => { R.b.box(0, 0.5, -d + 4.02, 12, 0.2, 0.06, GD, 'plain', SH); for (let k = 0; k < 9; k++) R.b.ball(-5.4 + k * 1.35, 0.32, -d + 4.06, 0.12, 0.12, 0.06, '#ffe9a8', 'plain', { u: 7, w: 5, f: 'g' }); }); R.wall('N', 0, b => quiet(b, () => { const G2 = []; for (let k = 0; k <= 44; k++) { const u = -6.2 + k * 12.4 / 44; G2.push([[u, 0.7, 0.2 + (k % 2) * 0.18], [u, 7.4, 0.16 + (k % 2) * 0.14]]); } b.grid(G2, '#a3202f', 'brush', { flip: false, f: 'd' }); b.box(0, 7.3, 0.3, 12.8, 0.5, 0.5, GD, 'plain', SH); }));
+    R.b.at(-4, 0.7, -d + 1.7, b => drums(b)); R.solid(-4, -d + 1.7, 1.5, 1.2, 4); R.b.at(3.9, 0.7, -d + 1.7, b => piano(b), 0.4); R.solid(3.9, -d + 1.7, 1.7, 1.6, 3.4); R.b.at(-0.9, 0.7, -d + 0.9, b => amp(b)); R.spot('muziek', 0, -d + 5.3, { n: 'Muziek aanzetten' }).spot('zing', 0, -d + 2.8, { n: 'Op het podium zingen' }); R.man({ sk: '#c98a5f', hair: '#15110e', hs: 'short', top: '#23262d', long: true, pants: '#23262d', shoe: '#0f1114' }, 1, -d + 2, 0, 'Dames en heren… hier is de band van de Zeester!', { y: 0.7 });
+    // dance floor
+    quiet(R.b, () => { for (let i = 0; i < 6; i++) for (let k = 0; k < 4; k++) R.b.box(-3.75 + i * 1.5, 0.01, -3.6 + k * 1.5, 1.44, 0.04, 1.44, ['#ff5ad0', '#3ff6ff', '#ffd23f', '#8d6cd9'][(i + k * 3) % 4], 'plain', { f: 'g', s: 'Y' }); });
+    // tables
+    for (const [x, z] of [[-10.6, 1.2], [-10.4, 6.2], [-5, 6.4], [1.2, 6.4], [7.2, 5.9]]) R.dineR(x, z, 1.35, WIT, '#a3202f', [0.8, 2.35, 3.95, 5.5]); R.man(2, -7.6, 1.9, -0.6 - 0.8, 'De krab is heerlijk. De echte zwemt buiten!'); R.man(8, 4.2, 3.4, -2.6, 'Mag ik deze dans van u?');
+    // buffet and bar
+    R.L(b => buffet(b, r, 7), -5, 3.5, 0.95, 2.3).spot('eten', -w + 3.4, -5, { n: 'Eten van het buffet' }).spot('eten', -w + 3.4, -2.8, { n: 'Taart pakken' }); R.man('kok', -9.9, -8.4, 0.9, 'Neem gerust! Alles is gratis, behalve de borden.');
+    R.put(b => bar(b, r, 6), 11.4, -6.1, 0, 3, 0.65, 2.6).N(b => bottles(b, r, 5.6, 3, 2.4), 11.4, 0, 0, 0); for (const x of [9.6, 11.4, 13.2]) R.put(b => stool(b, 1.6, DARK, '#a3202f'), x, -4.3, 0, 0.35, 0.35, 1.6); R.spot('drank', 10.5, -3.2).spot('koffie', 13.2, -3.2); R.man({ sk: '#8d5a3a', hair: '#3a2418', hs: 'bun', top: '#a3202f', pants: '#23262d', skirt: '#23262d', shoe: '#0f1114' }, 11.4, -7.8, 0, 'Een cocktail met een parasolletje?');
+    for (const z of [4.6]) R.wall('W', z, b => rwin(b, 5.6, 3.6, { y: 2.8, view: 'avond', bars: 2, cross: false, cur: '#d9a52c' })); for (const x of [-8.6, 0.4, 9]) R.wall('S', x, b => rwin(b, 6, 3.6, { y: 2.8, view: 'avond', bars: 2, cross: false, cur: '#d9a52c' })); R.wall('E', 6.4, b => rwin(b, 4.4, 3.6, { y: 2.8, view: 'avond', bars: 1, cross: false, cur: '#d9a52c' })); R.wall('N', -12.2, b => painting(b, r, 3.4, 2.2)); KA.zet.gordijn(R, 'N', -8.1, '#d9a52c', 2.4); R.spots.push({ k: 'schuil', sch: 'tafel', x: 7.2 + 2.3, z: 5.9, hx: 7.2, hz: 5.9, ha: H90 }, { k: 'schuil', sch: 'tafel', x: -10.6 + 2.3, z: 1.2, hx: -10.6, hz: 1.2, ha: H90 }); for (const [x, z] of [[-14.2, 8.8], [14.2, 8.6], [7.4, -9]]) R.put(b => plant(b, r, 3.6, GD), x, z, 0, 0.55, 0.55, 2);
+    R.hang(b => chandelier(b, 2.4, 1.9, 9, GD), -7, 4).hang(b => chandelier(b, 2.4, 1.9, 9, GD), 6, 4).hang(b => { quiet(b, () => { b.cyl(0, -1.6, 0, 0.03, 0.03, 1.6, 5, '#c9d2da'); b.ball(0, -2.2, 0, 0.7, 0.7, 0.7, '#dfe8f2', 'plain', { u: 14, w: 9, f: 's', flat: true }); }); }, 0, -1.4);
+    const T = deur(R, 'E', 0.8, 'b', 'Terug naar de hal', 'HAL'); deur(R, 'W', 9 - 0.2 - 9.4, 'gang', 'Naar de hutten', 'HUTTEN', { c: '#8a5a35' }); R.trap = { ...T, a: -H90, ha: -H90 }; R.coin(-3, -2.4, 3, -0.6, -12.6, 8.6, 4.2, 8.4, 10.6, 2.4, -7.8, 3.8 + 0.2, 0, 3.2, -1.8, -d + 3.2); return R;
+  },
+  // ================= the bridge =================
+  stuur: (seed, o) => {
+    const R = maak('stuur', 24, 14, 7, seed, 'De stuurhut'), w = 12, d = 7, r = R.r; R.kast = true; R.light = { ...LICHT, sky: '#f1f8ff', gr: '#a9b4bf', bg: '#0a1a2c' };
+    R.shell({ wall: ['#f1f4f6', 'plaster'], floor: ['#7f5a3a', 'planks'], wain: ['#8a5a35', 'boards', 1.8, GD], ceil: ['#fbfcfd', 'plaster'], skirt: '#5a3a24', dicht: true, cap: '#23304a', out: '#23304a' });
+    // windows all along the front, and the bow of the ship in them
+    R.wall('N', 0, b => { rwin(b, 21.6, 3.2, { y: 2.7, view: 'zee', bars: 7, cross: false, fc: '#dfe5ea' }); quiet(b, () => { const P = [[-3.1, 2.72, 0.07], [3.1, 2.72, 0.07], [0.12, 4.05, 0.07], [-0.12, 4.05, 0.07]]; b.poly(P, '#c39a66', 'plain', { f: 'g' }); for (const e of [-1, 1]) b.poly(e > 0 ? [[3.1, 2.72, 0.08], [3.5, 2.72, 0.08], [0.2, 4.2, 0.08], [0.12, 4.05, 0.08]] : [[-3.5, 2.72, 0.08], [-3.1, 2.72, 0.08], [-0.12, 4.05, 0.08], [-0.2, 4.2, 0.08]], '#ffffff', 'plain', { f: 'g' }); b.box(0, 3.95, 0.08, 0.06, 1.1, 0.03, '#ffffff', 'plain', { f: 'g', s: 'Z' }); b.poly([[0.03, 4.95, 0.1], [0.03, 4.6, 0.1], [0.6, 4.78, 0.1]], '#e63946', 'plain', { f: 'g' }); }); });
+    for (const k of ['W', 'E']) R.wall(k, k === 'W' ? 2 : 3.4, b => rwin(b, k === 'W' ? 5 : 4.4, 3, { y: 2.8, view: 'zee', bars: 1, cross: false, fc: '#dfe5ea' }));
+    for (const x of [-7.6, 7.6]) R.N(b => console2(b, 6.6, 3), x, 3.3, 0.85, 3.6); R.put(b => roer(b), 0, -4, PI, 0.8, 0.75, 4).spot('roer', 0, -2, { n: o.vol ? 'Cruiseschip stelen' : 'Schip besturen', hx: 0, hz: -4, ha: PI }); R.put(b => telegraaf(b), 2.4, -4.2, 0, 0.5, 0.5, 3).spot('hoorn', 2.9, -2.4, { n: 'Op de scheepshoorn' }); R.put(b => radar(b), -2.7, -4.3, 0, 0.9, 0.8, 2.6);
+    R.put(b => mapTable(b), -6.4, 1.2, 0, 2.3, 1.5, 2).spot('route', -6.2, 3.6, { n: 'Kijk op de zeekaart' }); R.put(b => { officeChair(b, '#8a1826'); }, -7.6, -3.6, PI, 0.5, 0.5, 2).put(b => officeChair(b, '#8a1826'), 7.6, -3.6, PI, 0.5, 0.5, 2);
+    R.L(b => serverRack(b), 5.4, 0.85, 0.8, 5).L(b => cabinet(b, 2.4, 2.2, 1, '#8a5a35', 2), -2.6, 1.2, 0.5, 2.2); R.wall('W', -2.6, b => clock(b, 5.2, 0.55)); R.put(b => sofa(b, 4.4, '#2f5f8f', '#f0e2c4'), 3.6, d - 1.2, PI, 2.2, 1, 2); R.b.at(-1.2, 0, d - 1, b => plant(b, r, 3, NV)); R.solid(-1.2, d - 1, 0.5, 0.5, 2);
+    R.wall('S', 6.2, b => screenWall(b, 5, 2.4, 2.8)); for (const x of [-6, 0, 6]) R.hang(b => tubeLight(b, 4), x, 0.6);
+    if (o.vol) { R.man(KAPT, 1.5, -1.6 + 0.3, -0.9, 'Ik ben de kapitein. Blijf van mijn roer af, hè!'); R.man(STUURM, 7.4, -1.9, PI, 'Alles rustig op de radar… denk ik.'); } else R.man(STUURM, 7.4, -1.9, PI, 'De kapitein is overboord gesprongen!');
+    const T = deur(R, 'E', -0.6 - 0.4, 'b', 'Naar de grote hal', 'HAL'); deur(R, 'S', -9, null, 'Naar het zonnedek', 'ZONNEDEK', { c: '#8a5a35', o: { k: 'dekuit' } }); R.trap = { ...T, a: -H90, ha: -H90 }; R.coin(-2.6, 0.6, 5, 1.6, -10.4, 1.4, 9.8, 2.6, 0.4, 3.2); return R;
+  },
+  // ================= the engine room =================
+  motor: (seed, o) => {
+    const R = maak('motor', 26, 16, 8, seed, 'De machinekamer'), w = 13, d = 8, r = R.r; R.light = MOTL;
+    R.shell({ wall: ['#6f7a86', 'metal'], floor: ['#4a525e', 'metal'], wain: ['#3f8a6a', 'metal', 2, '#ffd23f'], ceil: ['#5a636d', 'metal'], skirt: '#23262d', dicht: true, cap: '#1a1f28', out: '#1a1f28' }); quiet(R.b, () => { for (const x of [-5.6, 5.6]) for (const e of [-1, 1]) R.b.box(x + e * 2.4, 0.01, -0.5, 0.18, 0.02, 11, '#ffd23f', 'plain', { s: 'Y' }); });
+    for (const x of [-5.6, 5.6]) R.put(b => motor(b), x, -1.2, 0, 1.5, 4.2, 4.2); R.N(b => ketel(b), 0, 1.6, 1.6, 5); R.fires.push([0, 1.2, -d + 3.4]); R.L(b => toolbench(b, r, 5), -3.6, 2.5, 0.75, 2); R.E(b => console2(b, 5, 3), -2.6, 2.5, 0.85, 3.6);
+    for (const [x, z, c] of [[-11.8, 6.7, '#2463ff'], [-10.2, 6.9, '#c9402f'], [11.8, 6.6, '#c9402f']]) R.put(b => oilDrum(b, c), x, z, 0, 0.75, 0.75, 2.2); R.put(b => barrel(b), -8.2, 6.6, 0, 0.75, 0.75, 1.8); KA.HIDE(R, 'ton', -8.2, 6.6, PI, -8.2, 6.6); for (const [x, z, s] of [[9.6, 6.6, 1.5], [8, 6.9, 1.2]]) R.put(b => crate(b, s), x, z, 0, s / 2, s / 2, s);
+    R.put(b => chest(b), 0.4, 6.7, PI, 1.05, 0.7, 1.4).spot('kist', 0.4, 4.7); buizen(R, 6.6, [[-w, -5, w, -5, '#c9402f'], [-w, -4.2, w, -4.2, '#2463ff'], [-9, -d, -9, d, '#d9a52c'], [9, -d, 9, d, '#8d949c']]); for (const x of [-6, 6]) R.hang(b => tubeLight(b, 4), x, 2);
+    R.man('monteur', 1.4, 1.2, 0.3, 'Voorzichtig, die motoren zijn gloeiend heet!'); R.spot('motorpk', 9.6 + 0.6, -2.6, { n: 'Motoren op vol vermogen' });
+    const T = deur(R, 'W', 3, 'b', 'Terug naar de hal', 'HAL', { k: 'metal', c: '#5a636d', m: '#3a4048' }); R.trap = { ...T, a: H90, ha: H90 }; R.coin(-1.6, 3.4, 2.6, -2.4, -2.6, -2.2, 9, 1.8, -9.6, 0.8, 4.4, 5.4); return R;
+  },
+};
+return { maak: (id, seed, o = {}) => finish((V[id] || V.b)(seed, o)), id: Object.keys(V) };
 };
 })();
 
@@ -8744,7 +8910,7 @@ const kustMaat = M => typeof M.t === 'string' ? MAAT[M.k === 'koning' ? 'koning'
 function zeePunt(x, z, R) { for (let k = 0; k < 14; k++) { const d = ruim(x, z); if (d >= R) break; const G = ruimG(x, z), e = (R - d) * 1.04 + 0.4; x += G[0] * e; z += G[1] * e; } return [x, z]; }   // the nearest place with that much room
 const zeePad = (x0, z0, x1, z1, R, L = [0.25, 0.5, 0.75, 1]) => L.every(u => ruim(lerpN(x0, x1, u), lerpN(z0, z1, u)) >= R);
 function zeeKoers(x, z, a, L, R) {   // which way to leap so that it does not come down on the land: a, or else the direction with the most room
-  let b = a, bd = -1e9; for (const e of [0, 0.5, -0.5, 1, -1, 1.6, -1.6, 2.1, -2.1, 2.6, -2.6, 3.1]) { let d = 1e9; for (const u of [0.3, 0.6, 1]) d = Math.min(d, ruim(x + Math.sin(a + e) * L * u, z + Math.cos(a + e) * L * u)); if (d >= R) return [a + e, d]; if (d > bd) { bd = d; b = a + e; } } return [b, bd];
+  let b = a, bd = -1e9; for (const e of [0, 0.5, -0.5, 1, -1, 1.6, -1.6, 2.1, -2.1, 2.6, -2.6, 3.1]) { let d = 1e9; for (const u of [0.3, 0.6, 1]) d = Math.min(d, ruim(x + Math.sin(a + e) * L * u, z + Math.cos(a + e) * L * u)); if (ROMP.L.length && [0.2, 0.5, 0.8, 1].some(u => !rompVrij(x + Math.sin(a + e) * L * u, z + Math.cos(a + e) * L * u, Math.min(R, 26)))) continue; if (d >= R) return [a + e, d]; if (d > bd) { bd = d; b = a + e; } } return [b, bd];
 }
 // animals: half their length, so that no fin or tail comes over the beach. Every animal gets a place that is wide and deep enough
 const zeeNodig = T => Math.max(T.L, T.W) * 0.5 + 1.2;
@@ -8814,7 +8980,7 @@ function buildTerrain() {
 // water with waves that roll onto the beaches (the shader knows the depth everywhere)
 function buildWater() {
   if (!ground) initGround();
-  waterMat = ART.waterMat({ tex: ground.userData.D, x0: X0, z0: Z0, size: SIZE, step: STEP }); waterMat.color.copy(LIN(TH.water)); waterU = waterMat.userData.u;
+  waterMat = ART.waterMat({ tex: ground.userData.D, x0: X0, z0: Z0, size: SIZE, step: STEP }); waterMat.color.copy(LIN(TH.water)); waterU = waterMat.userData.u; Object.assign(waterMat, { stencilWrite: true, stencilFunc: THREE.AlwaysStencilFunc, stencilRef: 128, stencilZPass: THREE.ReplaceStencilOp });
   const w = new THREE.Mesh(new THREE.PlaneGeometry(6000, 6000).rotateX(-Math.PI / 2), waterMat);
   w.position.set(X0 + SIZE / 2, WATER, Z0 + SIZE / 2); w.receiveShadow = true; scene.add(w);
 }
@@ -8943,6 +9109,14 @@ function smelt(g, C = 58) {   // the small things on a quay become a few big pie
     const m = new THREE.Mesh(G, b[0].material); m.castShadow = b[0].castShadow; m.receiveShadow = b[0].receiveShadow; g.add(m);
   }
 }
+function bouwCruise() {   // what stands on the piers where the cruise ship calls
+  const PI = Math.PI, Y = 0.43; for (const c of CRU) {
+    const g = new THREE.Group(), s = c.s, X = u => c.e - s * u, Z = v => c.f + c.d * v, A = s * PI / 2;   // u from the edge where the ship lies, v from the land into the sea
+    for (const v of [44, 71]) { hv(g, 'loopbrug', X(6.1), Y, Z(v), A); solid(X(6.1), Z(v), 1.9, 1.9, 10); }
+    hv(g, 'abri', X(6.5), Y, Z(24), A, 'CRUISE'); solid(X(7.7), Z(24), 0.3, 3.6, 4); hv(g, 'kist', X(6), Y, Z(57), A); solid(X(6), Z(57), 1.5, 2.6, 3);
+    bolders(g, X(0.7), Z(18), X(0.7), Z(84), 5); lantarens(g, [12, 34, 63.5, 85].map(v => [X(7.3), Z(v), A])); if (gh(X(-9), Z(178)) < -4) { hv(g, 'boeiton', X(4), WATER, Z(100), 0, '#d8322c'); } smelt(g); WG.add(g);
+  }
+}
 function bouwHavens() {
   setOff(null); const PI = Math.PI, H = PI / 2;
   {   // ---- the city
@@ -8997,7 +9171,7 @@ function buildStatics() {
     if (p.plank) { solid((p[0] + p[2]) / 2, (p[1] + p[3]) / 2, 3, 0.7, 1, { boat: true }); continue; }
     bouwPier(p);
   }
-  bouwHavens();
+  bouwHavens(); bouwCruise();
   for (const q of PADS) { const g = new THREE.Group(), y = gh(q.x, q.z); add(g, CYL, mat('#9aa0a8'), q.x, y + 0.12, q.z, 7, 0.2, 7, false); helipadMark(g, q.x, q.z, y); WG.add(g); }
   // airport
   {
@@ -9757,6 +9931,7 @@ function vaarRooster() {   // a coarse grid of the sea: how much room there is, 
   const { s, W } = VG, R = VG.R = new Float32Array(W * W), B = VG.B = new Uint8Array(W * W); VG.G.length = 0;
   for (let j = 0; j < W; j++) for (let i = 0; i < W; i++) { const x = VG.o + i * s, z = VG.o + j * s; let r = Math.round(ruim(x, z) * 2) / 2; if (r > 0) for (const [u, v] of [[0, 0], [11, 0], [-11, 0], [0, 11], [0, -11]]) if (gh(x + u, z + v) > -4) r = 0; R[j * W + i] = r; }
   if (XPR) for (const p of XPR.pts) for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) { const q = vgi(p.x + a * s, p.z + b * s); if (q >= 0) { const d = Math.hypot(vgx(q) - p.x, vgz(q) - p.z); if (d < 20) B[q] = 2; else if (d < 34 && !B[q]) B[q] = 1; } }
+  for (const p of POORT.L_) for (let q = 0; q < W * W; q++) if (B[q] && inPoort(vgx(q), vgz(q))) B[q] = 0;
   // where a ferry fits underneath: the middle of a bridge, and between two pillars of the railway
   const poort = (x, z, ux, uz, l) => { const a = [x - ux * l, z - uz * l], b = [x + ux * l, z + uz * l]; for (const e of [-l, -l * 0.5, 0, l * 0.5, l]) if (gh(x + ux * e, z + uz * e) > -4) return; if (ruim(...a) > 20 && ruim(...b) > 20) VG.G.push([...a, ...b]); };
   for (const b of BRIDGES) { if (b.H < 8.3) continue; const m = b.lo + b.len / 2, c = b.ln + 12; b.al ? poort(m, c, 0, 1, 44) : poort(c, m, 1, 0, 44); }
@@ -9779,7 +9954,7 @@ function vaarVeld(x0, z0, min, best, laag, x1, z1) {
   }
   return { len: (x, z) => { const q = bij(x, z); return q >= 0 && dicht[q] ? g[q] : 1e9; }, vak: q => dicht[q] === 1, pad: (x, z) => { const e = bij(x, z); if (e < 0 || !dicht[e]) return null; const L = []; for (let q = e; q >= 0; q = van[q]) L.push(Object.assign([PX(q), PZ(q)], { v: q >= n })); return L.reverse(); } };
 }
-const vaarVrij = (a, b, min, laag) => { const l = Math.hypot(b[0] - a[0], b[1] - a[1]), n = Math.ceil(l / 9); for (let k = 0; k <= n; k++) { const x = lerpN(a[0], b[0], k / n), z = lerpN(a[1], b[1], k / n); if (ruim(x, z) < min || XPRC.has(Math.floor(x / C) + ',' + Math.floor(z / C))) return false; const q = vgi(x, z); if (q >= 0 && VG.B[q] && (!laag || VG.B[q] > 1)) return false; } return true; };
+const vaarVrij = (a, b, min, laag) => { const l = Math.hypot(b[0] - a[0], b[1] - a[1]), n = Math.ceil(l / 9); for (let k = 0; k <= n; k++) { const x = lerpN(a[0], b[0], k / n), z = lerpN(a[1], b[1], k / n); if (ruim(x, z) < min || spoorVak(x, z)) return false; const q = vgi(x, z); if (q >= 0 && VG.B[q] && (!laag || VG.B[q] > 1)) return false; } return true; };
 function vaarGlad(L, min, laag) {   // no more corners than needed
   const U = [L[0]]; let i = 0; while (i < L.length - 1) { let j = i + 1; if (!(L[i].v && L[j].v)) while (j < L.length - 1 && !L[j].v && vaarVrij(L[i], L[j + 1], min - 1, laag)) j++; U.push(L[j]); i = j; } return U;
 }
@@ -9816,18 +9991,18 @@ function lijnPlek(l, t, P = l.P) {   // where it is at time t
 }
 const LMAAT = { pont: [14, 6], cruise: [48.5, 8.5], vracht: [44.5, 7.5], lijnvlieger: [15, 15] };
 function lijnFases() {   // when does each of them leave, and how often? So that no two ships ever come close to each other
-  const st = 1.25, M = Math.round(VK.P / st), klaar = [], P = {}, baan = l => {   // where its hull is, all the time (without phase)
+  const st = 1.25, M = Math.round(VK.P * (LN.some(l => l.n < 1) ? 2 : 1) / st), klaar = [], P = {}, baan = l => {   // where its hull is, all the time (without phase)
     const m = Math.round(l.per / st), [hl, hw] = LMAAT[l.type], n = hl > 30 ? 5 : 2, B = { m, n, r: hw, X: new Float32Array(m * n), Z: new Float32Array(m * n), s: new Uint8Array(m) }; l.ph = 0; for (let i = 0; i < m; i++) { lijnPlek(l, i * st, P); B.s[i] = P.sp < 0.1 ? 1 : 0; for (let k = 0; k < n; k++) { const f = (k / (n - 1) * 2 - 1) * (hl - hw); B.X[i * n + k] = P.x + Math.sin(P.a) * f; B.Z[i * n + k] = P.z + Math.cos(P.a) * f; } } return B;
   };
   for (const l of [...LN].sort((a, b) => (LMAAT[b.type][0] - LMAAT[a.type][0]) || (a.id < b.id ? -1 : 1))) {
-    if (l.lucht) continue; let best = 1e9, bp = 0, bn = l.n, bU = null; for (let n = l.n; n >= (l.type === 'pont' ? Math.min(l.n, 3) : l.n); n--) {
-      if (n !== l.n) lijnTijd(l, n); const U = baan(l), dt = Math.max(1, Math.round(U.m / 80)), F = []; if (l.vastPh === undefined) for (let f = 0; f < U.m; f += dt) F.push(f); else for (let j = 0; j < 40; j++) F.push(((Math.round(l.vastPh / st) + (j % 2 ? 1 : -1) * Math.ceil(j / 2) * 5) % U.m + U.m) % U.m);
-      let mijn = 1e9, mp = 0; for (const f of F) {
+    if (l.lucht) continue; let best = 1e9, bp = 0, bn = l.n, bU = null; for (let n = l.n; n >= (l.type === 'pont' ? Math.min(l.n, 3) : l.id === 'v0' ? 1 : l.n); n--) {
+      if (n !== l.n) lijnTijd(l, n); const U = baan(l), dt = Math.max(1, Math.round(U.m / 80)), F = []; if (l.vastPh === undefined) for (let f = 0; f < U.m; f += dt) F.push(f); else for (let j = 0; j < 75; j++) F.push(((Math.round(l.vastPh / st) + (j % 2 ? 1 : -1) * Math.ceil(j / 2) * 5) % U.m + U.m) % U.m);
+      let mijn = 1e9, mp = 0; for (let ronde = 0; ronde < 2; ronde++) { if (ronde) { if (mijn < 1.5 || l.vastPh !== undefined) break; F.length = 0; for (let f = 1; f < U.m; f += 3) F.push(f); } for (const f of F) {
         let c = 0; for (const [V, h] of klaar) { const R = U.r + V.r + 9; for (let m = 0; m < M && c < mijn; m++) {
           const i0 = (m + f) % U.m, j0 = (m + h) % V.m, i = i0 * U.n, j = j0 * V.n, dx = Math.abs(U.X[i] - V.X[j]), dz = Math.abs(U.Z[i] - V.Z[j]); if (dx + dz > 330) { m += Math.floor((dx + dz - 330) / 60); continue; } if (dx > 190 || dz > 190 || U.s[i0] && V.s[j0]) continue;
           let d = 1e9; for (let a = 0; a < U.n; a++) for (let b = 0; b < V.n; b++) { const x = U.X[i + a] - V.X[j + b], z = U.Z[i + a] - V.Z[j + b], q = x * x + z * z; if (q < d) d = q; } if (d < R * R) c += Math.sqrt(d) < R - 8 ? 10 : Math.sqrt(d) < R - 5 ? 1 : 0.05;
         } if (c >= mijn) break; } if (c < mijn) { mijn = c; mp = f; if (!c) break; }
-      } if (mijn < best - 0.6) { best = mijn; bp = mp; bn = n; bU = U; } if (best < 0.8) break;
+      } } if (mijn < best - 0.6) { best = mijn; bp = mp; bn = n; bU = U; } if (best < 0.8) break;
     } if (bn !== l.n) lijnTijd(l, bn); l.ph = bp * st; l.bots = best; klaar.push([bU, bp]);
   }
 }
@@ -9847,19 +10022,20 @@ function vaarRoutes() {
   const kade = (id, type, c, x, v) => {
     const z1 = 416, D = ruimte(x + 120, z1 + 30, 62, 420) || ruimte(x + 120, z1 + 30, 54, 500); if (!D) return null; const w = vaarWeg(x - 40, z1, D[0], D[1], 19, 60); if (!w) return null; let W2 = [[x, z1], ...vaarGlad(w, 19).slice(1)]; W2[W2.length - 1] = D; const heen = vaarBocht(W2, 90, 13, 6);
     // the round: to the far side of the same bay
-    const V = vaarVeld(D[0], D[1], 38, 90); let b = -1, bv = 0; if (V) for (let q = 0; q < VG.W * VG.W; q++) if (VG.R[q] >= 96 && !VG.B[q] && V.vak(q)) { const d = Math.hypot(vgx(q) - D[0], vgz(q) - D[1]); if (d > 200 && d < 1250) { const s = Math.min(d, 900) + Math.min(VG.R[q], 160) * 1.2; if (s > bv) { bv = s; b = q; } } }
+    const V = vaarVeld(D[0], D[1], 38, 90); let b = -1, bv = 0; if (V) for (let q = 0; q < VG.W * VG.W; q++) if (VG.R[q] >= 96 && !VG.B[q] && V.vak(q)) { const d = Math.hypot(vgx(q) - D[0], vgz(q) - D[1]); if (d > 200 && d < 1250 && V.len(vgx(q), vgz(q)) < d * 1.5 + 300) { const s = Math.min(d, 900) + Math.min(VG.R[q], 160) * 1.2; if (s > bv) { bv = s; b = q; } } }
     const J = reis(); J.zet(x, 367, -Math.PI / 2, 0); schuifNaar(J, x, z1, 24); vaarLangs(J, heen, 6.5, 0.7, 44, 6, true);
     if (b >= 0) { const Q = [vgx(b), vgz(b)], r = 62, h = Math.atan2(D[0] - Q[0], D[1] - Q[1]), rond = [1.2, 2.3, 3.4, 4.4, 5.1].map(e => [Q[0] + Math.sin(h + e) * r, Q[1] + Math.cos(h + e) * r]), p1 = V.pad(...rond[0]), p2 = V.pad(...rond[4]); if (p1 && p2) { p2.reverse(); const g1 = vaarGlad(p1, 38), g2 = vaarGlad(p2, 38); g1[0] = D; g2[g2.length - 1] = D; const P = vaarBocht([...g1.slice(0, -1), ...rond, ...g2.slice(1)], 100, 18, 6); draaiOp(J, Math.atan2(P[8][0] - D[0], P[8][1] - D[1]), 0.12); vaarLangs(J, P, v, 0.55, 46, 6); } }
     const T = heen.slice().reverse(); draaiOp(J, Math.atan2(T[1][0] - T[0][0], T[1][1] - T[0][1]), 0.12); vaarLangs(J, T, 6.5, 0.7, 44, 6); draaiOp(J, -Math.PI / 2, 0.12); schuifNaar(J, x, 367, 24); J.halt = [0]; return lijn(id, type, c, J, 2, { thuis: true }) || lijn(id, type, c, J, 1, { thuis: true });
   };
-  kade('c0', 'cruise', undefined, 232, 14); kade('v0', 'vracht', '#2b4a6f', 78, 13);
+  cruiseTocht() || kade('c0', 'cruise', undefined, 232, 14); kade('v0', 'vracht', '#2b4a6f', 78, 13);
   // far out at sea: big ships that sail around all the islands
   const ring = [], stuk = []; for (let k = 0; k < 12; k++) { const a = k / 12 * Math.PI * 2, sx = Math.sin(a), sz = Math.cos(a), m = 1 / Math.max(Math.abs(sx), Math.abs(sz)); let p = null; for (let r = 2010 * m; r > 1200; r -= 24) { const x = sx * r, z = sz * r; if (Math.max(Math.abs(x), Math.abs(z)) > 2010) continue; const q = vgi(x, z); if (q >= 0 && VG.R[q] >= 74 && !VG.B[q]) { p = [vgx(q), vgz(q)]; break; } } if (!p) continue; const o = ring[ring.length - 1], w = o && vaarWeg(o[0], o[1], p[0], p[1], 46, 90); if (!o || w) { if (w) stuk.push(w); ring.push(p); } }
   const slot = ring.length > 5 && vaarWeg(...ring[ring.length - 1], ...ring[0], 46, 90); if (slot) {
     stuk.push(slot); let L = []; for (const w of stuk) L.push(...w.slice(0, -1)); L.push(L[0], L[1]); L = vaarGlad(L, 46); const P = vaarBocht(L, 150, 20, 8), J = reis(); vaarLangs(J, P, 15, 9, 46, 8, false, 15, 15);
-    const T = J.T[J.T.length - 1]; J.T = J.T.map(t => t * 1); [['o0', 'cruise'], ['o1', 'vracht', '#7a2f2a'], ['o2', 'cruise'], ['o3', 'vracht', '#2f6a5a']].forEach(([id, ty, c], k) => { const l = lijn(id, ty, c, Object.assign({}, J, { T: J.T.slice() }), 1, { buiten: true, vastPh: k / 4 * VK.P }); if (l) l.snel = P.length * 8 / VK.P; });
+    const T = J.T[J.T.length - 1]; J.T = J.T.map(t => t * 1); [['o1', 'vracht', '#7a2f2a'], ['o3', 'vracht', '#2f6a5a']].forEach(([id, ty, c], k) => { const l = lijn(id, ty, c, Object.assign({}, J, { T: J.T.slice() }), 1, { buiten: true, vastPh: k / 2 * VK.P }); if (l) l.snel = P.length * 8 / VK.P; });
   }
-  lijnFases(); vliegLijn(); ligplaatsen();
+  lijnFases(); for (let i = LN.length - 1; i >= 0; i--) if (LN[i].type !== 'pont' && LN[i].bots > 6) LN.splice(i, 1);   // a ship that would run into another one stays at home
+  vliegLijn(); ligplaatsen();
 }
 function ligplaatsen() {   // no parked boat inside a pier, on land, or in the way of a ferry: look for the nearest place that is free
   const B = SPOTS.filter(s => (VT[s.t].kind === 'boat' || (VT[s.t].kind === 'sub' && !VT[s.t].animal)) && isFinite(s.wx) && Math.abs(s.wx) < 4000), goed = (s, x, z) => {
@@ -9907,7 +10083,7 @@ function dekStap(dt) {   // the ships have sailed on: everything on deck goes wi
     const o = s.op; s.op = { x: s.x, z: s.z, a: s.a, y: s.y }; if (!o || Math.hypot(s.x - o.x, s.z - o.z) > 25) continue; const da = angDiff(o.a, s.a), so = Math.sin(o.a), co = Math.cos(o.a), sn = Math.sin(s.a), cn = Math.cos(s.a), wel = s.type === 'pont';
     const doe = (e, ml, mf, auto) => {
       const dx = e.x - o.x, dz = e.z - o.z; if (dx * dx + dz * dz > s.T.dekR) return; let l = dx * co - dz * so, f = dx * so + dz * co; const was = e.dk === s && nr - e.dkn < 3, h = dekHoog(s, l, f), y = (e.y || 0) - o.y;
-      if (e === ped && e.air) { if (!e.jump || h < -1e8 || y < h - 1 || y > h + 9) return; e.x = s.x + l * cn + f * sn; e.z = s.z - l * sn + f * cn; e.dk = s; e.dkn = nr; return; }
+      if (e === ped && e.air) { if (!e.jump || h < -1e8 || y < h - (e.badje && nr - e.badje < 90 ? 3.2 : 1) || y > h + 9) return; e.x = s.x + l * cn + f * sn; e.z = s.z - l * sn + f * cn; e.dk = s; e.dkn = nr; return; }
       if (h < -1e8 ? !was : !was && (y < h - 1.5 || y > h + 2)) return; if (was && (y < s.T.dek[0][4] - 4 && e.swim)) return;
       if (auto) { const r = e.a - o.a, a = Math.abs(Math.cos(r)), b = Math.abs(Math.sin(r)), W = e.T.W / 2, L = e.T.L / 2; ml = a * W + b * L; mf = a * L + b * W; }
       const uit = s.open & 1 && f < s.T.dek[0][1] - 0.6 || s.open & 2 && f > s.T.dek[0][3] + 0.6; if (uit) { e.dk = null; return; }   // it drives or walks ashore
@@ -9916,9 +10092,9 @@ function dekStap(dt) {   // the ships have sailed on: everything on deck goes wi
         if (auto && (e === pc || Math.abs(e.speed) > 1)) { e.speed *= 1 - Math.min(0.9, dt * (k ? 7 : 22)); e.vx *= k ? 0.9 : 0.4; e.vz *= k ? 0.9 : 0.4; }
       }
       e.x = s.x + l * cn + f * sn; e.z = s.z - l * sn + f * cn; e.a += da; e.dk = s; e.dkn = nr; e.dl = l; e.df = f; if (e.bx !== undefined) { e.bx = e.x; e.bz = e.z; }
-      const y1 = dekHoog(s, l, f); if (!auto && y1 > -1e8) { e.y = s.y + y1; e.swim = e.deep = false; }
+      const y1 = dekHoog(s, l, f); if (!auto && y1 > -1e8) { const nat = inZwb(s, l, f); e.y = s.y + y1 - (nat ? ZDEK.diep : 0); e.badje = nat ? nr : 0; e.swim = e.deep = false; }
     };
-    if (ped && !ped.ride && ped !== HOOK.p && !HOUSE) doe(ped, 0.7, 0.7); for (const c of cars) if (c !== s && !c.dead && c.role !== 'lijn' && c.role !== 'remote' && !c.air && !c.jmp && !(c.sinking >= 0) && !c.held && !c.T.groot && c.kind !== 'boat' && c.kind !== 'sub') doe(c, 1, 1, true);
+    if (ped && !ped.ride && !ped.zit && ped !== HOOK.p && !HOUSE) doe(ped, 0.7, 0.7); for (const c of cars) if (c !== s && !c.dead && c.role !== 'lijn' && c.role !== 'remote' && !c.air && !c.jmp && !(c.sinking >= 0) && !c.held && !c.T.groot && c.kind !== 'boat' && c.kind !== 'sub') doe(c, 1, 1, true);
     for (const L of [officers, npcs, walkers]) for (const e of L) if (!e.done && !e.held) doe(e, 0.6, 0.6);
   }
   // the police comes on board as well, from a boat that keeps alongside
@@ -9932,14 +10108,14 @@ function schipPlek() {
   if (!ped || HOUSE || HOOK.c || ped.ride || (ped.air && !ped.fly) || realm !== 'earth' || ped.dep > 1.5) return null;
   for (const s of DEKS) if (opDek(ped, s)) {
     const U = dekLok(s, ped.x, ped.z), vrij = s.role !== 'remote' && !tikVast(s); if (s.type === 'pont') return vrij && U.l > 0.2 && Math.abs(U.f) < 6 ? { s, w: 'stuur', d: Math.hypot(Math.max(0, 2.4 - U.l), Math.max(0, Math.abs(U.f) - 2.5)) } : !s.open && (U.l < -3.4 || Math.abs(U.f) > 10.5) ? { s, w: 'af', d: 3 } : null;
-    if (vrij && (s.type === 'cruise' ? U.f > 14 && Math.abs(U.l) < 5.2 : U.f > -29.5 && Math.abs(U.l) < 5)) return { s, w: 'stuur', d: 1.5 }; return Math.abs(U.l) > s.T.dek[0][2] - 3 || s.type === 'vracht' ? { s, w: 'af', d: 3 } : null;
+    if (s.type === 'cruise') return cruisePlek(s, U, vrij); if (vrij && U.f > -29.5 && Math.abs(U.l) < 5) return { s, w: 'stuur', d: 1.5 }; return Math.abs(U.l) > s.T.dek[0][2] - 3 || s.type === 'vracht' ? { s, w: 'af', d: 3 } : null;
   }
   let b = null, bd = 5.5; for (const s of DEKS) { if (s.sinking >= 0 || s.dead || (ped.y || 0) > s.y + 6) continue; const d = boxGap(s, ped.x, ped.z); if (d < bd && !(s.type === 'pont' && !ped.swim)) { bd = d; b = s; } } return b ? { s: b, w: 'op', d: bd } : null;
 }
 const schipKeus = () => { const q = schipPlek(); if (!q) return null; const c = nearCar(); return c && boxGap(c, ped.x, ped.z) <= q.d ? null : q; };   // a car on the ferry can be nearer than the wheelhouse
-const schipTekst = q => q.w === 'stuur' ? 'Besturen: ' + q.s.T.name : q.w === 'op' ? 'Aan boord: ' + q.s.T.name : q.s.open ? 'Van boord gaan' : 'Overboord springen';
+const schipTekst = q => ZITT[q.w] ? ZITT[q.w] : q.w === 'stuur' ? 'Besturen: ' + q.s.T.name : q.w === 'op' ? 'Aan boord: ' + q.s.T.name : q.s.open ? 'Van boord gaan' : 'Overboord springen';
 function schipDoe(q) {
-  const s = q.s, p = ped, U = dekLok(s, p.x, p.z); if (q.w === 'stuur') { board(s); return; }
+  const s = q.s, p = ped, U = dekLok(s, p.x, p.z); if (q.w === 'stuur') { board(s); return; } if (ZITT[q.w]) { cruiseDoe(q); return; } if (q.w === 'op' && s.type === 'cruise' && kadeKant(s) && !p.swim && !p.fly && !p.air) { schipIn(s, 'b'); return; }
   if (q.w === 'op') {
     let bl = 0, bf = 0, bd = 1e9; for (const r of s.T.dek) { const l = clamp(U.l, r[0] + 1, r[2] - 1), f = clamp(U.f, r[1] + 1, r[3] - 1), d = Math.hypot(l - U.l, f - U.f) - r[4] * 0.01; if (d < bd && dekMag(s, l, f, 0.7, 0.7)) { bd = d; bl = l; bf = f; } } const [x, z] = dekPunt(s, bl, bf);
     Object.assign(p, { x, z, y: s.y + dekHoog(s, bl, bf), vx: 0, vz: 0, swim: false, deep: false, under: false, dive: false, dep: 0, fly: false, air: false, hop: 0, dk: s, dkn: DEKN.n, dl: bl, df: bf }); if (p.chute) { p.g.remove(p.chute); p.chute = null; } SND.sfx('land'); lijnWelkom(s, true); return;
@@ -9961,7 +10137,7 @@ function lijnWeg(l) { const v = l.v; l.v = null; if (!v) return; for (let i = ca
 function lijnKwijtL(l, sec) { l.weg = l.v; l.v = null; l.terug = VK.T + sec; }
 function lijnKwijt(v, sec = 80) { const l = v.lijn; if (!l) return; v.lijn = null; l.v = v; lijnKwijtL(l, sec); }   // somebody took it, or it sank. Later another one takes its place
 function lijnStap(dt) {
-  VK.T = mpOn() ? Math.max(0, MP.t + (MP.kv || 0)) : VK.T + dt * SLOW; const m = me(); if (!m) return;
+  VK.T = mpOn() ? Math.max(0, MP.t + (MP.kv || 0)) : VK.T + dt * SLOW; const m = HOUSE && HOUSE.schip ? HOUSE.schip : me(); if (!m) return;
   for (const l of LN) {
     const P = lijnPlek(l, VK.T), d = Math.hypot(P.x - m.x, P.z - m.z);
     if (l.weg) {
@@ -9972,8 +10148,8 @@ function lijnStap(dt) {
     if (!v) { if (d > LIJNZ.aan) continue; v = lijnMaak(l); } const k = Math.max(dt, 1e-3), ver = Math.hypot(P.x - v.x, P.z - v.z) > 30 || dt <= 0;
     v.vx = ver ? 0 : (P.x - v.x) / k; v.vz = ver ? 0 : (P.z - v.z) / k; const w = ver ? 0 : angDiff(v.a, P.a) / k; v.steerS += (clamp(w * (l.lucht ? 2.6 : 3), -1, 1) - v.steerS) * Math.min(1, dt * 3); v.x = P.x; v.z = P.z; v.a = P.a; v.speed = v.vx * Math.sin(v.a) + v.vz * Math.cos(v.a);
     if (l.lucht) { v.vy = ver ? 0 : (P.y - v.y) / k; v.y = P.y; v.air = P.y > groundY(P.x, P.z) + 1.2; }
-    let S = null; for (const q of l.S) if (P.t >= q[0] && P.t < q[0] + q[1]) S = q; const rem = S ? S[0] + S[1] - P.t : 0; v.stopT = S && P.t - S[0] > 0.6 ? rem : 0; const naar = l.naar ? isleB(S && S[2] ? l.van : l.naar) : '';
-    if (S && l.stil !== S) { l.stil = S; l.toet = false; if (DEKN.boord === v && l.naar) { flash('Aangekomen: ' + isleB(S[2] ? l.naar : l.van) + '. ' + (pc ? 'Rijd er maar af!' : 'Je kunt van boord'), 2600); SND.sfx('trein'); } }
+    let S = null; for (const q of l.S) if (P.t >= q[0] && P.t < q[0] + q[1]) S = q; const rem = S ? S[0] + S[1] - P.t : 0; v.stopT = S && P.t - S[0] > 0.6 ? rem : 0; const LS = l.naar || l.stops ? lijnStop(l, S) : null, naar = LS ? LS.naar : '';
+    if (S && l.stil !== S) { l.stil = S; l.toet = false; if (DEKN.boord === v && LS) { flash('Aangekomen: ' + LS.hier + '. ' + (pc ? 'Rijd er maar af!' : 'Je kunt van boord'), 2600); SND.sfx('trein'); } }
     if (S && rem < 6 && !l.toet && !l.lucht) { l.toet = true; if (d < 260) SND.sfx('scheepshoorn', { x: P.x, z: P.z, k: l.type === 'pont' ? 0.7 : 1 }); if (DEKN.boord === v) flash((l.type === 'pont' ? 'De pont' : 'Het schip') + ' vertrekt' + (naar ? ' naar ' + naar : '') + '!', 2200); } if (!S) l.stil = null;
   }
   DEKS.length = 0; for (const c of cars) if (c.T.dek && !c.dead && !(c.sinking >= 0)) { DEKS.push(c); c.open = schipOpen(c); }
@@ -9981,7 +10157,7 @@ function lijnStap(dt) {
 function lijnWelkom(s, op) {   // what you hear when you come on board
   if (DEKN.boord === s && !op) return; DEKN.boord = s; const l = s.lijn, S = l && l.stil, t = l && S ? Math.max(0, Math.round(s.stopT)) : 0;
   if (!l) { if (op) flash('Je bent aan boord van ' + PORTRET[s.type], 1600); return; }
-  if (l.naar) flash(noKey(S ? `De pont naar ${isleB(S[2] ? l.van : l.naar)} vertrekt over ${t} seconden. ${pc ? 'Blijf staan' : 'Blijf aan boord, of ga naar de stuurhut (E)'}` : `Je bent op de pont naar ${isleB(l.stop === 0 ? l.naar : l.van)}`), 3400); else flash(noKey('Welkom aan boord! Loop naar de voorkant om zelf te sturen (E), of naar de reling om eraf te gaan'), 3600);
+  if (l.naar) flash(noKey(S ? `De pont naar ${isleB(S[2] ? l.van : l.naar)} vertrekt over ${t} seconden. ${pc ? 'Blijf staan' : 'Blijf aan boord, of ga naar de stuurhut (E)'}` : `Je bent op de pont naar ${isleB(l.stop === 0 ? l.naar : l.van)}`), 3400); else if (l.stops) { const L = lijnStop(l, S); flash(S ? `Welkom op het cruiseschip! Over ${t} seconden varen we naar ${L.naar}` : 'Welkom op het cruiseschip! Volgende stop: ' + L.naar, 3600); } else flash(noKey('Welkom aan boord! Loop naar de voorkant om zelf te sturen (E), of naar de reling om eraf te gaan'), 3600);
 }
 function boordStap() { const m = me(), s = m && m.dk && opDek(m, m.dk) ? m.dk : null; if (!s) { if (DEKN.boord && !(pc === DEKN.boord)) DEKN.boord = null; return; } if (s !== DEKN.boord && state === 'play') { if (pc && Math.abs(pc.speed) > 6) { DEKN.boord = null; return; } lijnWelkom(s); } }
 // ---------- steering a big ship yourself
@@ -9991,7 +10167,7 @@ function schipDiep(v) {   // what does the hull touch? 0 = nothing. l, f: on whi
     const e = u === 1 ? sl[1] : u === -1 ? sl[0] : 0.9, [x, z] = dekPunt(v, k * hw * e, u * hl), g = gh(x, z), n0 = n; if (g > -2.1) { n += 1 + clamp((g + 2.1) * 0.2, 0, 1); schipDiep.w = 'land'; }
     else {
       for (const b of BRIDGES) if (inRect(x, z, b, 1)) { const q = ((b.al ? x : z) - b.lo) / b.len * 2 - 1; if (0.4 + b.H * (1 - q * q) - 1.3 < y) { n++; schipDiep.w = 'brug'; } }
-      if (XPRC.has(Math.floor(x / C) + ',' + Math.floor(z / C)) && XPR) for (const p of spoorBij(x, z)) if (Math.hypot(p.x - x, p.z - z) < (p.k % 8 ? 3.6 : 2.6) && (p.h - 1.5 < y || p.k % 8 === 0)) { n++; schipDiep.w = 'brug'; break; }
+      if (XPRC.has(Math.floor(x / C) + ',' + Math.floor(z / C)) && XPR) for (const p of spoorBij(x, z)) if (Math.hypot(p.x - x, p.z - z) < (p.k % 8 ? 3.6 : 2.6) && (p.h - 1.5 < y || p.k % 8 === 0 && !p.poort)) { n++; schipDiep.w = 'brug'; break; }
       const d = deckY0(x, z); if (d > -1e8 && d < y && !BRIDGES.some(b => inRect(x, z, b, 1))) { n++; schipDiep.w = schipDiep.w || 'kade'; }
     } if (n > n0) { L += k; F0 += u; }
   } schipDiep.l = L; schipDiep.f = F0; return n;
@@ -10011,7 +10187,7 @@ function schipFrame(c, dt) {   // no rocking (people stand on it), but a bow wav
   if (s < 2 || !m || Math.hypot(c.x - m.x, c.z - m.z) > 260) return; const k = Math.sign(c.speed) || 1, n = dt * Math.min(1, s / 12) * (T.L > 60 ? 46 : 24), spat = (l, f, g, r, t) => { const [x, z] = dekPunt(c, l, f); fx.add({ kind: 'smoke', x: x + rn(1.4), y: WATER + 0.25, z: z + rn(1.4), vx: rn(2) + Math.cos(c.a) * g, vy: 0.4, vz: rn(2) - Math.sin(c.a) * g, s0: r, s1: r * 2.4, life: t, c: Math.random() < 0.5 ? '#ffffff' : '#dff6ff', a: 0.62, drag: 1.2 }); };
   if (Math.random() < n) { const e = Math.random() < 0.5 ? 1 : -1; spat(e * T.W * 0.26, k * T.L * 0.45, e * 5, 0.8, 1.2); } if (Math.random() < n) spat(rn(T.W * 0.8), -k * (T.L / 2 + 1), 0, 1.1, 2.2);
 }
-const STUURP = { pont: [1.6, 0], cruise: [0, 16.5], vracht: [0, -26.4] };
+const STUURP = { pont: [1.6, 0], cruise: [4.6, 18.4], vracht: [0, -26.4] };
 function schipUit(v) {   // you let go of the wheel and stand on deck
   const [l, f] = STUURP[v.type], [x, z] = dekPunt(v, l, f); Object.assign(ped, { x, z, y: v.y + dekHoog(v, l, f), a: v.a + (v.type === 'vracht' ? 0 : Math.PI), vx: 0, vz: 0, swim: false, deep: false, dk: v, dkn: DEKN.n, dl: l, df: f }); ped.g.position.set(ped.x, ped.y, ped.z); DEKN.boord = v;
 }
@@ -10023,17 +10199,17 @@ function schipZinkt(v) {   // a big ship does not simply vanish: it blows up and
 }
 
 function overDek(a, b) {   // one ship takes the place of another (somebody else steers it now, or lets go of it): whoever stands on deck stays there
-  if (!a || !b || a.type !== b.type || !b.T.dek) return; const k = DEKS.indexOf(a); if (k >= 0) DEKS.splice(k, 1); DEKS.push(b); b.open = 0; b.op = { x: b.x, z: b.z, a: b.a, y: b.y }; if (DEKN.boord === a) DEKN.boord = b;
+  if (!a || !b || a.type !== b.type || !b.T.dek) return; const k = DEKS.indexOf(a); if (k >= 0) DEKS.splice(k, 1); DEKS.push(b); b.open = 0; b.op = { x: b.x, z: b.z, a: b.a, y: b.y }; if (DEKN.boord === a) DEKN.boord = b; if (HOUSE && HOUSE.schip === a) HOUSE.schip = b; if (ped && ped.zit && ped.zit.s === a) ped.zit.s = b;
   const doe = e => { if (!opDek(e, a) || e === b) return; const U = dekLok(a, e.x, e.z), [x, z] = dekPunt(b, U.l, U.f); e.x = x; e.z = z; if (e.y !== undefined) e.y += b.y - a.y; e.a += angDiff(a.a, b.a); e.dk = b; e.dkn = DEKN.n; if (e.bx !== undefined) { e.bx = x; e.bz = z; } if (e.g) e.g.position.set(x, e.y || 0, z); };
   if (ped && !HOUSE) doe(ped); for (const c of cars) if (c !== a && !c.dead && !c.T.groot) doe(c); for (const L of [officers, npcs, walkers]) for (const e of L) doe(e);
 }
 function mpLijn(ty, o) {   // the other player took a ship or plane of the timetable: here it goes as well
   for (const l of LN) { if (l.type !== ty || l.weg) continue; const P = lijnPlek(l, VK.T); if (Math.hypot(P.x - o.x, P.z - o.z) > 70) continue; if (l.v) { MP.oudDek = l.v; for (const c of cars) if (c.veer === l.v) c.veer = null; lijnWeg(l); } l.weg = { dead: true }; l.mpw = true; l.terug = VK.T + 80; return true; } return false;
 }
-const dekPak = () => { const m = me(), s = m && m.dk && opDek(m, m.dk) ? m.dk : null; if (!s) return null; let i = s.lijn ? LN.indexOf(s.lijn) : s.role === 'remote' ? -2 : -1; if (i === -1) { i = LN.findIndex(l => l.weg === s); if (i < 0) return null; i += 100; } const U = dekLok(s, m.x, m.z); return [i, af2(U.l), af2((m.y || 0) - s.y), af2(U.f), af2(angDiff(s.a, m.a))]; };
+const dekPak = () => { const m = me(), s = m && m.dk && opDek(m, m.dk) ? m.dk : null; if (!s) return null; let i = s.lijn ? LN.indexOf(s.lijn) : s.role === 'remote' ? -2 : -1; if (i === -1) { i = LN.findIndex(l => l.weg === s); if (i < 0) return null; i += 100; } const U = dekLok(s, m.x, m.z); return [i, af2(U.l), af2((m.y || 0) - s.y), af2(U.f), af2(angDiff(s.a, m.a)), zitNr(m)]; };
 function dekNeem(o, r) {   // the other one is on board of something that sails here too: then draw it exactly there
-  const q = isGetal(o.dk) && o.dk.length === 5 ? o.dk : null, s = q && (q[0] === -2 ? (pc && pc.T.dek ? pc : null) : q[0] >= 100 ? LN[q[0] - 100] && LN[q[0] - 100].weg : LN[q[0]] && LN[q[0]].v); if (!s || !s.T) { r.dkl = null; return false; }
-  const D = r.dkl && r.dkl.s === s ? r.dkl : (r.dkl = { s, l: q[1], f: q[3] }), k = Math.min(1, 0.2); D.l += (q[1] - D.l) * k; D.f += (q[3] - D.f) * k; const [x, z] = dekPunt(s, D.l, D.f); r.x = x; r.z = z; r.y = s.y + q[2]; r.a = s.a + q[4]; return true;
+  const q = isGetal(o.dk) && o.dk.length === 6 ? o.dk : null, s = q && (q[0] === -2 ? (pc && pc.T.dek ? pc : null) : q[0] >= 100 ? LN[q[0] - 100] && LN[q[0] - 100].weg : LN[q[0]] && LN[q[0]].v); if (!s || !s.T) { r.dkl = null; r.zk = 0; return false; }
+  const D = r.dkl && r.dkl.s === s ? r.dkl : (r.dkl = { s, l: q[1], f: q[3] }), k = Math.min(1, 0.2); D.l += (q[1] - D.l) * k; D.f += (q[3] - D.f) * k; const [x, z] = dekPunt(s, D.l, D.f); r.x = x; r.z = z; r.y = s.y + q[2]; r.a = s.a + q[4]; r.zk = q[5]; return true;
 }
 // ================= ordinary people on the water and in the air =================
 const VKR = { b: 0, l: 0 }, VAARS = ['zeilboot', 'zeilboot', 'speedboat', 'jacht', 'boat', 'boat', 'jetski', 'raceboot', 'kotter', 'kotter', 'sleper', 'zwaan'], LUCHTS = ['heli', 'heli', 'plane', 'plane', 'dubbeldekker', 'dubbeldekker', 'ballon', 'ballon', 'zeppelin', 'drone'];
@@ -10068,6 +10244,56 @@ function verkeerStap(dt) {
   VKR.b -= dt; if (VKR.b <= 0) { VKR.b = 0.9; if (cars.filter(c => c.role === 'vaar').length < (T ? 5 : 7) && (ruim(m.x, m.z) > -260)) vaarSpawn(m); }
   VKR.l -= dt; if (VKR.l <= 0) { VKR.l = 2.2; if (cars.filter(c => c.role === 'vlucht').length < (T ? 4 : 6)) vluchtSpawn(m); }
 }
+// ================= the cruise: a round trip along several islands =================
+// Every stop has a long pier where the ship lies alongside. x, z = the middle of the ship when it is moored
+const CRU = [], CRUB = ['tropic', 'desert', 'zoo', 'farm', 'race'];
+function cruiseHavens() {   // called before the coast is measured: where is there room for such a pier? Makes the water a bit deeper there
+  CRU.length = 0; for (const h of HAVENS) {
+    if (!CRUB.includes(h.b)) continue; const d = h.d, f = h.z; let best = null, bk = 1e9;
+    for (const [e, s] of h.klein ? [[h.x - 19, -1]] : [[h.x + h.w, 1], [h.x - h.w, -1]]) {
+      const x = e + s * 9.2; if (HAVENS.some(o => o !== h && Math.abs(o.x - x) < 80 && Math.max(Math.min(o.z, o.z + o.d * 120), Math.min(f, f + d * 175)) < Math.min(Math.max(o.z, o.z + o.d * 120), Math.max(f, f + d * 175)))) continue;   // that is where the ferry of the island next door comes in
+      let k = 0; for (let v = 5; v < 205 && k < 1e8; v += 6) for (let u = -15; u <= 15; u += 5) {
+        const p = x + u, q = f + d * v, g = gh(p, q); if (Math.max(Math.abs(p), Math.abs(q)) > 2080 || g > -0.8 || XPRC.has(Math.floor(p / C) + ',' + Math.floor(q / C)) || BRIDGES.some(b => inRect(p, q, b, 8)) || PIERS.some(r => r !== h.r && inRect(p, q, r, 0.5)) || Math.abs(u) < 11 && v > 8 && inRect(p, q, h.r, 0)) { k = 1e9; break; } k += Math.max(0, g + 7);
+      }
+      for (let v = 2; v < 90 && k < 1e8; v += 6) for (const u of [-1, -8]) { const p = e + s * u, q = f + d * v; if (gh(p, q) > -0.4 || XPRC.has(Math.floor(p / C) + ',' + Math.floor(q / C)) || BRIDGES.some(b => inRect(p, q, b, 8))) k = 1e9; }
+      if (k < bk) { bk = k; best = { b: h.b, h, e, s, d, f, x, z: f + d * 57, a: d > 0 ? Math.PI : 0 }; }
+    }
+    if (!best) continue; const c = best, r = [Math.min(c.e, c.e - c.s * 8), Math.min(f - d * 2, f + d * 88), Math.max(c.e, c.e - c.s * 8), Math.max(f - d * 2, f + d * 88)]; r.st = h.st === 'kade' ? 'kade' : 'hout'; r.cru = c; c.r = r; PIERS.push(r); BERTH.push([c.x - 10, Math.min(f + d * 4, f + d * 170), c.x + 10, Math.max(f + d * 4, f + d * 170)]); CRU.push(c);
+    for (let j = Math.floor((Math.min(f, f + d * 215) - 16 - Z0) / STEP); j <= Math.ceil((Math.max(f, f + d * 215) + 16 - Z0) / STEP); j++) for (let i = Math.floor((c.x - 30 - X0) / STEP); i <= Math.ceil((c.x + 30 - X0) / STEP); i++) {
+      if (i < 1 || j < 1 || i > N - 2 || j > N - 2) continue; const o = j * N + i, p = X0 + i * STEP, v = (Z0 + j * STEP - f) * d; if (H[o] > -0.8 || H[o] < -7.6) continue; const w = sm(29, 13, Math.abs(p - c.x)) * sm(-13, 4, v) * sm(214, 190, v); H[o] += (-7.6 - H[o]) * w;
+    }
+  }
+}
+function cruiseTocht() {
+  const ruimte = (x, z, r, L) => { let b = -1, bd = 1e9; for (let q = 0; q < VG.W * VG.W; q++) if (VG.R[q] >= r && !VG.B[q]) { const d = Math.hypot(vgx(q) - x, vgz(q) - z); if (d < bd) { bd = d; b = q; } } return b < 0 || bd > L ? null : [vgx(b), vgz(b)]; }, ACHT = 8.4, NK = [];
+  const plek = (c, x0, z0, x1, z1, dx, dz) => {   // the way out of the harbour, to a place where there is room to turn
+    const D = ruimte(dx, dz, 62, 440) || ruimte(dx, dz, 53, 520); if (!D) return; const w = vaarWeg(x1, z1, D[0], D[1], 19, 60); if (!w) return; const L = c.city ? [[x0, z0], ...vaarGlad(w, 19).slice(1)] : [[x0, z0], [x1, z1], ...vaarGlad(w, 19).slice(1)]; L[L.length - 1] = D; const V = vaarVeld(D[0], D[1], 38, 90); if (V) NK.push(Object.assign(c, { D, V, uit: vaarBocht(L, 90, 13, 6) }));
+  };
+  plek({ b: 'city', city: true, x: 232, z: 367, a: -Math.PI / 2 }, 232, 416, 192, 416, 352, 446); if (!NK.length) return false;
+  for (const c of CRU) plek(c, c.x, c.z, c.x, c.f + c.d * 172, c.x, c.f + c.d * 240);
+  const n = NK.length, af = NK.map(p => NK.map(q => p === q ? 0 : p.V.len(...q.D))), in2 = NK.map(p => p.uit.length * 12 / ACHT);
+  if (window.__tocht) window.__tocht.push({ NK, af, in2 });
+  // every order of every set of stops: the most stops, and then the shortest way
+  const O = []; const loop = (R, l, w) => { if (R.length > 1) { const L = l + af[R[R.length - 1]][0]; if (L < 1e6) O.push([R.slice(), L, w]); } for (let i = 1; i < n; i++) if (!R.includes(i) && af[R[R.length - 1]][i] < 1e6) { R.push(i); loop(R, l + af[R[R.length - 2]][i], w + in2[i]); R.pop(); } }; loop([0], 0, in2[0]);
+  const P2 = VK.P * 2, schat = (o, v) => o[1] / v + o[2] + o[0].length * 62; O.sort((p, q) => q[0].length - p[0].length || schat(p, 18) - schat(q, 18));
+  const keer = {}; for (const o of O) {
+    if (schat(o, 21) > P2 * 1.06) continue; const k0 = o[0].length; if ((keer[k0] = (keer[k0] || 0) + 1) > 2) continue;
+    for (const v of [15, 18, 21]) {
+      if (schat(o, v) > P2 * 1.06) continue; const J = reis(), H = []; let goed = true; J.zet(232, 367, -Math.PI / 2, 0); H.push(0);
+      for (let k = 0; k < o[0].length && goed; k++) {
+        const p = NK[o[0][k]], q = NK[o[0][(k + 1) % o[0].length]], w = p.V.pad(...q.D); if (!w) { goed = false; break; } if (p.city) schuifNaar(J, 232, 416, 20); vaarLangs(J, p.uit, ACHT, 0.8, 44, 6, true);
+        const g = vaarGlad(w, 38); g[0] = p.D; g[g.length - 1] = q.D; const P = vaarBocht(g, 100, 18, 6), T = q.uit.slice().reverse(), kop = (L, i) => Math.atan2(L[Math.min(i, L.length - 1)][0] - L[0][0], L[Math.min(i, L.length - 1)][1] - L[0][1]);
+        draaiOp(J, kop(P, 8), 0.16); vaarLangs(J, P, v, 0.55, 46, 6); draaiOp(J, kop(T, 6), 0.16); vaarLangs(J, T, ACHT, 0.8, 44, 6); if (q.city) { draaiOp(J, -Math.PI / 2, 0.16); schuifNaar(J, 232, 367, 20); } else H.push(J.T.length - 1);
+      }
+      if (!goed) break; const tot = J.T[J.T.length - 1], PC = (VK.P - tot) / H.length < 34 ? P2 : VK.P, NC = PC === P2 ? 3 : 2, rust = (PC - tot) / H.length; if (rust < 34) continue; J.halt = H; const stops = o[0].map(i => NK[i].b);
+      for (let k = 0; k < NC; k++) if (!lijn('c' + k, 'cruise', undefined, Object.assign({}, J, { T: J.T.slice() }), VK.P / PC, { thuis: true, stops, vastPh: k / NC * PC })) return false;
+      for (let i = PIERS.length - 1; i >= 0; i--) if (PIERS[i].cru && !stops.includes(PIERS[i].cru.b)) PIERS.splice(i, 1); for (let i = CRU.length - 1; i >= 0; i--) if (!stops.includes(CRU[i].b)) CRU.splice(i, 1); PLATN = -1; return true;
+    }
+  }
+  return false;
+}
+// where does it lie, and what comes next? S = the stop it is at (or null)
+const lijnStop = (l, S) => { const k = l.stops ? l.stops.length : 2, P = l.S; let i = S ? S[2] : -1; if (i < 0) { let bt = 1e9; const t = l.P.t; for (const q of P) { const e = ((q[0] - t) % l.per + l.per) % l.per; if (e < bt) { bt = e; i = q[2]; } } i = (i - 1 + k) % k; } const N = j => l.stops ? l.stops[(j + k) % k] : j % 2 ? l.naar : l.van; return { hier: isleB(N(i)), naar: isleB(N(i + 1)), l: P.find(q => q[2] === (i + 1) % k) }; };
 function buildWorld(seed) {
   DEKS.length = 0;
   disposeWG(); skidM.count = 0; skidI = 0;
@@ -10076,7 +10302,7 @@ function buildWorld(seed) {
   for (const c of cells.values()) scene.remove(c.g); cells.clear(); lastCi = lastCj = 1e9;
   XPRC = new Set(); TUN = null; NESTS.length = 0; PADS.length = 0; GATES.length = TUBES.length = 0; tubeOff(); FOUND.clear(); SPY.clear(); GEHEIM.dino = false; GROT.x = GROT.z = 1e5; Object.assign(HOL, { x: 1e5, z: 1e5, op: 0, tip: false, tx: '' });
   STATIC.length = 0; PLATS.length = 0; PLATN = -1; bunkerFound = labFound = spaceFound = false; lapStart = -1; lapSide = 0;
-  rng = seed ? mulberry(seed) : Math.random; genLayout(); rng = Math.random; buildTerrain(); genFeatures(); flattenRoads(); findTunnel(); buildExpress(); findNests(); findPads(); findGrot(); findHol(); findTubes(); duikHuts(); digTrogs(); kustVeld(); zeeVast(); vaarRoutes(); refreshGround(); buildStatics(); buildStatics2(); buildGates(); bakeSites(); buildTrains(); buildWorldMap();
+  rng = seed ? mulberry(seed) : Math.random; genLayout(); rng = Math.random; buildTerrain(); genFeatures(); flattenRoads(); findTunnel(); buildExpress(); findNests(); findPads(); findGrot(); findHol(); findTubes(); duikHuts(); digTrogs(); cruiseHavens(); kustVeld(); zeeVast(); vaarRoutes(); refreshGround(); buildStatics(); buildStatics2(); buildGates(); bakeSites(); buildTrains(); buildWorldMap();
   const mn = $('mapn'); if (mn) mn.textContent = 'Kaart: ' + VAR.n;
   freshWorld = true; DAG.st = null; lantaarns();
 }
@@ -10138,6 +10364,25 @@ function updateTrains(dt) {
 }
 // ================= the express: a long elevated railway past all the islands =================
 let XPR = null; const xtrains = [];
+// ---------- high railway bridges: here a cruise ship fits underneath. The railway closes off parts of the sea, so there is one between every two parts
+const POORT = { L: 44, h: 31, L_: [] };   // half the length without pillars, how high above the water, the bridges
+function hogePoorten(pts, S) {
+  const s = 24, W = 175, o = -2088, M = pts.length, D = new Uint8Array(W * W), K = new Int16Array(W * W), P = POORT.L_; P.length = 0;
+  for (let j = 0; j < W; j++) for (let i = 0; i < W; i++) { const x = o + i * s, z = o + j * s; if (gh(x, z) < -4.5 && !BRIDGES.some(b => inRect(x, z, b, 26)) && !PIERS.some(b => inRect(x, z, b, 22))) D[j * W + i] = 1; }
+  for (const p of pts) for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) { const i = Math.round((p.x - o) / s) + a, j = Math.round((p.z - o) / s) + b; if (i >= 0 && j >= 0 && i < W && j < W && Math.hypot(o + i * s - p.x, o + j * s - p.z) < 32) D[j * W + i] = 0; }
+  const vrij = q => { const i = q % W, j = (q - i) / W; if (i < 1 || j < 1 || i > W - 2 || j > W - 2) return false; return D[q] && D[q - 1] && D[q + 1] && D[q - W] && D[q + W]; }, N_ = [0]; let nk = 0;
+  for (let q = 0; q < W * W; q++) { if (K[q] || !vrij(q)) continue; const st = [q]; K[q] = ++nk; let n = 0; while (st.length) { const c = st.pop(); n++; for (const e of [1, -1, W, -W]) { const r = c + e; if (r > 0 && r < W * W && !K[r] && vrij(r)) { K[r] = nk; st.push(r); } } } N_.push(n); }
+  const vak = (x, z) => { const i = Math.round((x - o) / s), j = Math.round((z - o) / s); for (let a = 0; a < 9; a++) { const u = i + [0, 1, -1, 0, 0, 1, 1, -1, -1][a], v = j + [0, 0, 0, 1, -1, 1, -1, 1, -1][a]; if (u >= 0 && v >= 0 && u < W && v < W && K[v * W + u]) return K[v * W + u]; } return 0; };
+  const haven = vak(360, 456); if (!haven) return; const L = [];
+  for (let k = 0; k < M; k += 3) {
+    const p = pts[k], a = pts[(k + 24) % M], b = pts[(k + M - 24) % M]; if (p.g > -5 || p.tx * a.tx + p.tz * a.tz < 0.995 || p.tx * b.tx + p.tz * b.tz < 0.995) continue; let ok = true; for (let u = -44; u <= 44 && ok; u += 11) for (let v = -90; v <= 90 && ok; v += 15) if (Math.abs(v) < 75 || Math.abs(u) < 30) { const x = p.x + p.tx * u + p.nx * v, z = p.z + p.tz * u + p.nz * v; if (gh(x, z) > (Math.abs(u) > 34 ? -2.5 : -4.5) || BRIDGES.some(q => inRect(x, z, q, 12)) || PIERS.some(q => inRect(x, z, q, 10))) ok = false; } if (!ok) continue;
+    const A = vak(p.x + p.nx * 84, p.z + p.nz * 84), B = vak(p.x - p.nx * 84, p.z - p.nz * 84); if (!A || !B || A === B) continue; let d = 1e9; for (const q of S) d = Math.min(d, Math.hypot(q.x - p.x, q.z - p.z)); L.push({ k, A, B, w: Math.max(0, 330 - d) * 1.5 + Math.hypot(p.x, p.z) * 0.12 });
+  }
+  const in_ = new Set([haven]); for (let n = 0; n < 6; n++) { let b = null, bv = 1e9; for (const q of L) { if (in_.has(q.A) === in_.has(q.B)) continue; const nw = in_.has(q.A) ? q.B : q.A; if (N_[nw] < 45) continue; const v = q.w - Math.min(900, N_[nw]) * 0.8; if (v < bv) { bv = v; b = q; } } if (!b) break; in_.add(b.A); in_.add(b.B); P.push(b); }
+  for (const q of P) { const p = pts[q.k]; Object.assign(q, { x: p.x, z: p.z, tx: p.tx, tz: p.tz, nx: p.nx, nz: p.nz }); for (let e = -26; e <= 26; e++) { const c = pts[(q.k + e + M) % M]; c.h = Math.max(c.h, WATER + POORT.h); if (Math.abs(e) <= POORT.L / 2) c.poort = true; } }
+}
+const inPoort = (x, z, m = 27) => { for (const q of POORT.L_) { const a = x - q.x, b = z - q.z; if (Math.abs(a * q.tx + b * q.tz) < m && Math.abs(a * q.nx + b * q.nz) < 62) return true; } return false; };
+const spoorVak = (x, z) => XPRC.has(Math.floor(x / C) + ',' + Math.floor(z / C)) && !inPoort(x, z);
 function buildExpress() {
   XPRC = new Set(); xtrains.length = 0; XPR = null;
   const skip = ['city', 'bunker', 'lab', 'space', ...NEWSECRET];
@@ -10146,7 +10391,7 @@ function buildExpress() {
   const cityHit = (a, b) => { const r = [-330, -330, 425, 430]; const x0 = Math.min(a.x, b.x), x1 = Math.max(a.x, b.x), z0 = Math.min(a.z, b.z), z1 = Math.max(a.z, b.z); return x1 > r[0] && x0 < r[2] && z1 > r[1] && z0 < r[3]; };
   // it would rather take a detour than run right through a castle, a pagoda or a gold rush town
   const HITS = ISL.filter(I => I.biome === 'castle' || I.biome !== 'city' && skip.includes(I.biome)).map(I => [I.x, I.z, I.biome === 'atlantis' ? 98 : EIL.LAND[I.biome] ? 76 : I.biome === 'castle' ? 62 : 46, EIL.LAND[I.biome] || I.biome === 'castle' ? 30 : 12]);
-  const cost = L => { let c = L.length * 0.6; for (let i = 1; i < L.length; i++) { const a = L[i - 1], b = L[i], dx = b.x - a.x, dz = b.z - a.z, l = Math.hypot(dx, dz); if (l < 1) continue; c += l / 500 + (cityHit(a, b) ? 900 : 0) + (Math.max(Math.abs(b.x), Math.abs(b.z)) > -X0 - 60 ? 900 : 0); for (const [x, z, r, w] of HITS) { const t = clamp(((x - a.x) * dx + (z - a.z) * dz) / (l * l), 0, 1); if (Math.hypot(a.x + dx * t - x, a.z + dz * t - z) < r) c += w; }
+  const cost = L => { let c = L.length * 0.6; for (let i = 1; i < L.length; i++) { const a = L[i - 1], b = L[i], dx = b.x - a.x, dz = b.z - a.z, l = Math.hypot(dx, dz); if (l < 1) continue; c += l / 500 + (cityHit(a, b) ? 900 : 0) + (Math.max(a.x, b.x) > 90 && Math.min(a.x, b.x) < 480 && Math.max(a.z, b.z) > 425 && Math.min(a.z, b.z) < 570 ? 34 : 0) + (Math.max(Math.abs(b.x), Math.abs(b.z)) > -X0 - 60 ? 900 : 0); for (const [x, z, r, w] of HITS) { const t = clamp(((x - a.x) * dx + (z - a.z) * dz) / (l * l), 0, 1); if (Math.hypot(a.x + dx * t - x, a.z + dz * t - z) < r) c += w; }
     if (i > 1) { const o = L[i - 2], ox = a.x - o.x, oz = a.z - o.z, k = Math.hypot(ox, oz); if (k > 1) { if ((ox * dx + oz * dz) / (k * l) < -0.5) c += 60; if (i < L.length - 1 && l < 100) c += 4; } } } return c; };
   const P = [];
   S.forEach((A, i) => {
@@ -10179,6 +10424,7 @@ function buildExpress() {
     let g = -99; for (const l of [-5, 0, 5]) g = Math.max(g, groundY(p.x + p.nx * l, p.z + p.nz * l));
     p.g = g; p.h = Math.max(g, WATER) + (g < WATER ? 10 : 8.5); if (inCity(p.x, p.z)) p.h = Math.max(p.h, 48);
   }
+  hogePoorten(pts, S);
   for (let r = 0; r < 3; r++) { for (let i = 1; i < M * 2; i++) { const a = pts[(i - 1) % M], b = pts[i % M]; b.h = Math.max(b.h, a.h - 0.14); } for (let i = M * 2; i > 0; i--) { const a = pts[(i + 1) % M], b = pts[i % M]; b.h = Math.max(b.h, a.h - 0.14); } }
   XPR = { pts, M, L: M * 2, st: [] };
   for (const p of pts) for (const a of [-1, 0, 1]) for (const b of [-1, 0, 1]) XPRC.add(Math.floor((p.x + a * 7) / C) + ',' + Math.floor((p.z + b * 7) / C));
@@ -10205,6 +10451,7 @@ function buildExpress() {
   XPR.st.sort((a, b) => a.s - b.s);
   pts.forEach((p, i) => p.k = i);
   for (let i = 0; i < M; i += 48) { const P = []; for (let k = i; k <= Math.min(i + 48, M); k++) P.push(pts[k % M]); const b = new ART.MB(); ART.railway(b, P, WATER); ART.meshes(b.done(), WG); }
+  for (const q of POORT.L_) { const p = pts[q.k], g = new THREE.Group(); g.position.set(p.x, p.h, p.z); g.rotation.y = Math.atan2(p.tx, p.tz); ART.inst(g, 'spoorpoort' + Math.round(p.h - WATER), b => ART.spoorpoort(b, POORT.L, p.h - WATER + 6)); WG.add(g); q.h = p.h; }
   // three trains spread over the loop
   for (let k = 0; k < 4; k++) {
     const col = ['#2a9d8f', '#8d6cd9', '#ff7a1a', '#e63946'][k], cs = [trainCar(true, col), trainCar(false, '#f4f1e8'), trainCar(false, '#f4f1e8'), trainCar(false, '#f4f1e8'), trainCar(true, col)];
@@ -10774,7 +11021,7 @@ const VT = {
   zeilboot: { name: 'Zeilboot', kind: 'boat', custom: true, L: 7.6, W: 2.8, max: 32, turn: 2.1, grip: 1.9, r: 2.2, hp: 260 },
   // the big ones. groot: it needs deep water and room. dek: where you can walk (left, back, right, front, height). blok: what stands on deck. top: how high it is. slank: how wide the stern and the bow are
   pont: { name: 'Pont', kind: 'boat', custom: true, groot: true, pivot: true, L: 28, W: 11.4, max: 27, turn: 0.55, grip: 1.3, r: 5.5, hp: 900, armor: 0.5, top: 7.4, top0: 0, top0y: 4, slank: [0.75, 0.75], dekR: 260, dek: [[-5.1, -14, 2.9, 14, 1.4], [2.9, -13.6, 5.1, -7.8, 1.4], [2.9, 7.8, 5.1, 13.6, 1.4]] },
-  cruise: { name: 'Cruiseschip', kind: 'boat', custom: true, groot: true, pivot: true, L: 96, W: 16, max: 25, turn: 0.2, grip: 0.8, r: 8, hp: 3000, armor: 0.3, top: 27, top0: 0, top0y: 12, slank: [0.8, 0.15], dekR: 1400, dek: [[-7.35, -35, 7.35, 20.4, 14]], blok: [[0, -3, 3.7, 5.7], [0, -13.6, 1.6, 1.6], [0, -24.6, 2.2, 3.8], [0, -31.6, 3.2, 1.2], [0, 7.9, 0.3, 0.3], [0, 17.1, 0.3, 0.3]] },
+  cruise: { name: 'Cruiseschip', kind: 'boat', custom: true, groot: true, pivot: true, L: 96, W: 16, max: 25, turn: 0.2, grip: 0.8, r: 8, hp: 3000, armor: 0.3, top: 27, top0: 0, top0y: 12, slank: [0.8, 0.15], dekR: 1400, dek: [[-7.35, -35, 7.35, 20.4, 14]], blok: [[0, -13.6, 1.6, 1.6], [0, -19.5, 2.2, 1.3], [5.9, -25.6, 0.85, 1.5], [-5.9, -25.6, 0.85, 1.5], [0, -24.6, 2.2, 3.8], [0, -31.6, 3.2, 1.2], [0, 7.9, 0.3, 0.3], [0, 17.1, 0.3, 0.3]] },
   vracht: { name: 'Containerschip', kind: 'boat', custom: true, groot: true, pivot: true, L: 88, W: 14.4, max: 22, turn: 0.2, grip: 0.8, r: 7.2, hp: 3000, armor: 0.3, top: 23, top0: 0, top0y: 8, slank: [0.82, 0.1], dekR: 2050, dek: [[-7, -43, 7, -24.4, 4]], blok: [[0, -31.4, 5, 3.9], [0, -38, 2.3, 1.7]] },
   kotter: { name: 'Kotter', kind: 'boat', custom: true, L: 14.7, W: 4.8, max: 37, turn: 1.4, grip: 1.8, r: 3.4, hp: 900 },
   sleper: { name: 'Sleepboot', kind: 'boat', custom: true, L: 11.3, W: 5.2, max: 39, turn: 1.9, grip: 2, r: 3.2, hp: 1300 },
@@ -11589,7 +11836,7 @@ function damageV(v, n) { if (v && v.role === 'remote') { if (mpOn()) MP.dmg += M
 function hurtPed(n, force) { if (state !== 'play' || PU.shield > 0) return; if (force || hitCool <= 0) { hp -= n * (UP.vest ? 0.6 : 1) * ZON.pijn(); if (!force) hitCool = 0.4; shake = Math.max(shake, 0.5); } }
 
 function clearWorld() {
-  for (const l of LN) { l.v = l.weg = null; l.mpw = false; } DEKS.length = 0; DEKN.boord = null; VK.T = Math.random() * VK.P;
+  for (const l of LN) { l.v = l.weg = null; l.mpw = false; } DEKS.length = 0; DEKN.boord = null; VK.T = Math.random() * VK.P * 2;
   houseOff(); parkWis();
   powerReset(); hookOff(); for (const o of PILOOT) scene.remove(o.g); PILOOT.length = 0;
   for (const a of [cars, officers, npcs, walkers, crates]) for (const c of a) scene.remove(c.g);
@@ -12010,7 +12257,7 @@ function bumpCars(a, b, dt) {
 const reachable = () => ped ? !ped.swim && !ped.air && realm !== 'space' && !opZee(ped) : pc && !opZee(pc) && pc.ry === undefined && (isGround(pc.kind) || (pc.kind === 'rocket' && pc.ph === 'pad') || (pc.kind === 'plane' && !pc.air) || (pc.kind === 'hover' && !isWaterAt(pc.x, pc.z)) || (pc.kind === 'heli' && !pc.air));
 const under = () => !!((ped && ped.dep > 1.5) || (pc && pc.kind === 'sub' && pc.depth > (pc.T.duik ? 4 : 1.5)));
 // diving alone no longer shakes them off: they follow you down. A hiding place (kelp, a wreck) still does
-const hidden = () => PU.ghost > 0 || DEC.length > 0 || (pc && pc.type === 'spook') || (under() && !!seaCover(me()));
+const hidden = () => PU.ghost > 0 || DEC.length > 0 || (pc && pc.type === 'spook') || (under() && !!seaCover(me())) || schuilt();
 const isCop = c => c.role === 'cop' || c.role === 'copheli' || c.role === 'copboat' || c.role === 'copsub' || c.role === 'copjet';
 const isVaart = c => c.role === 'copboat' || c.role === 'copsub';   // police on or in the sea
 const copDamage = (c, n) => { c.hp -= n; if (c.hp <= 0) c.police = false; };   // what a sea monster wrecks is not your fault
@@ -12068,6 +12315,7 @@ function officerAI(o, dt) {
   if (o.boat && !o.boat.dead && isVaart(o.boat) && o.swim && (!ped || hidden()) && d > 14) {   // you are off in something: back on board
     const dx = o.boat.x - o.x, dz = o.boat.z - o.z, dd = Math.hypot(dx, dz) || 1; o.grab = false; stap(o, dx / dd, dz / dd, 8, dt); if (dd < 4) o.done = true; return;
   }
+  if (schuilt() && !nep && !o.swim) { dekZoek(o, dt); return; }
   const car = o.car, carOk = car && !car.dead && car.role === 'parked';
   if (pc && Math.abs(pc.speed) > 12 && d > 35 && carOk) {
     const dx = car.x - o.x, dz = car.z - o.z, dd = Math.hypot(dx, dz) || 1;
@@ -12202,6 +12450,7 @@ function fpCamera(dt) {
     const v = Math.hypot(ped.vx, ped.vz), eye = HOUSE && HOUSE.rit ? HOUSE.rit.eye : ped.swim ? (ped.deep ? 1.25 - 0.85 * clamp((ped.dep || 0) / 1.6, 0, 1) : 2.7) : 3.4, y = (ped.y || 0) + eye; FP.y = FP.y && Math.abs(y - FP.y) < 3 ? FP.y + (y - FP.y) * Math.min(1, dt * (ped.air ? 30 : 13)) : y;
     const bob = ped.air || ped.ride ? 0 : Math.sin(ped.ph * (ped.swim ? 1 : 2)) * 0.075 * Math.min(1, v / 6); c3.position.set(ped.x, FP.y + bob, ped.z); ped.b.visible = false; if (!ped.ride) ped.a = FP.yaw;
     const hd = HOUSE && HOUSE.hide; if (hd) { const V = hd.V; FP.yaw = V[3] + clamp(angDiff(V[3], FP.yaw), -1.1, 1.1); FP.pit = clamp(FP.pit, -0.4, 0.5); c3.position.set(HX + V[0], V[1], HZ + V[2]); FP.y = 0; }
+    if (ped.zit) zitCam(c3);
     if (FP.tc) { FP.tc.g.updateMatrix(); c3.position.set(0, 3.1, 4.9).applyMatrix4(FP.tc.g.matrix); FP.y = 0; }   // the driver's cab of the train
     FP.down += ((state === 'over' ? 1 : 0) - FP.down) * Math.min(1, dt * 3); c3.position.y -= FP.down * (eye - 0.8);
     c3.rotation.set(FP.pit - (ped.air && !ped.jump && !ped.fly ? 0.25 : 0), FP.yaw + Math.PI, FP.down * 0.9 + (ped.air ? 0 : Math.sin(ped.ph) * 0.006 * Math.min(1, v / 6))); sp = v / 11 * 0.3;
@@ -12379,7 +12628,7 @@ const copBoost = (v, vlieg) => {
   if (!q || !(r > 0) || q.kind === 'rocket' || (q.kind === 'plane' && v.kind !== 'plane' && v.kind !== 'heli')) return z; return z * clamp(r, v.kind === 'plane' && q.kind !== 'plane' ? 1 : 0.5, 3.6);
 };
 function controlSurface(v, iv, dt, demo) {
-  const top = copBoost(v) * v.T.max * (UP.nitro && isGround(v.kind) ? 1.2 : 1) * (v !== pc ? 1 : PU.turbo > 0 ? Math.max(1.5, ZON.snel()) : ZON.snel()) * (v.boost || 1), coast = v.speed * 0.9, brake = v.speed > 3 ? 0 : -9;
+  const top = copBoost(v) * v.T.max * (UP.nitro && isGround(v.kind) ? 1.2 : 1) * (v !== pc ? 1 : PU.turbo > 0 ? Math.max(1.5, ZON.snel()) : ZON.snel()) * (v.boost || 1) * (v.pk > performance.now() ? 1.7 : 1), coast = v.speed * 0.9, brake = v.speed > 3 ? 0 : -9;
   let target = 0, max = top;
   if (demo) { target = 0.35; max = 18; }
   else if (CTRL === 'tap' && taps.size) {   // tikken: links/rechts tikken = sturen, twee vingers = achteruit
@@ -12941,7 +13190,7 @@ function flyArms(dt) {
   FLY.a.forEach((a, k) => { const s = k ? 1 : -1; a.position.set(s * (0.5 - l * 0.1), -0.62 + l * 0.1 + Math.sin(t * 3 + k) * 0.012, -0.3 + l * 0.22); a.rotation.set(0.2 - l * 0.12, s * (0.12 - l * 0.2), s * -0.25); });
 }
 function pedJump() {
-  if (state !== 'play' || paused || !ped || ped.air || ped.ride || realm === 'space' || (HOUSE && (HOUSE.hide || HOUSE.rit))) return;
+  if (state !== 'play' || paused || !ped || ped.air || ped.ride || realm === 'space' || (HOUSE && (HOUSE.hide || HOUSE.rit))) return; if (ped.zit) { zitUit(); return; }
   if (ped.swim) { flash('In het water kun je niet springen', 900); return; }
   const moon = realm === 'moon';
   Object.assign(ped, { air: true, jump: true, vy: (moon ? 14 : 12) * (SUP.veer && !HOUSE ? 1.75 : 1) * (!moon && !HOUSE && opPlank(ped) ? 1.6 : 1), plank: !moon && !HOUSE && opPlank(ped), chuteT: 1e9 }); ped.y += 0.2; if (ped.plank) { SND.sfx('plank'); const h = DUIKH.find(h => Math.hypot(h.px - ped.x, h.pz - ped.z) < 9); if (h) ped.vx += h.s * 9; }
@@ -13133,14 +13382,14 @@ function fishStep(dt, t) {
   for (const s of UW.sch) {
     const d = Math.hypot(s.x - ped.x, s.z - ped.z); if (d > 84 && !seaPlace(s, UW.fresh ? 12 : lo, hi, -7)) { s.m.visible = false; continue; } s.m.visible = true;
     if (d < 7 && Math.abs(s.y - ped.y) < 6 && s.fl <= 0) { s.fl = 1.3; s.ta = Math.atan2(s.x - ped.x, s.z - ped.z) + rn(0.8); } s.fl -= dt; if ((s.tn -= dt) <= 0) { s.tn = 2 + Math.random() * 4; if (s.fl <= 0) s.ta = s.a + rn(2.4); s.ty = Math.random(); }
-    const f = gh(s.x + Math.sin(s.a) * 9, s.z + Math.cos(s.a) * 9); if (f > -6) s.ta = s.a + 2.4; const da = angDiff(s.a, s.ta ?? s.a); s.a += clamp(da, -1, 1) * dt * (s.fl > 0 ? 5 : 1.1); s.sp += ((s.fl > 0 ? 13 : 3.2 + s.k * 0.4) - s.sp) * Math.min(1, dt * 4); s.x += Math.sin(s.a) * s.sp * dt; s.z += Math.cos(s.a) * s.sp * dt; const fl = gh(s.x, s.z); s.y += clamp(lerpN(fl + 2.4, WATER - 2.6, s.ty ?? 0.5) - s.y, -1.5, 1.5) * dt; s.y = clamp(s.y, fl + 2, WATER - 1.8);
-    const c = Math.cos(s.a), q = Math.sin(s.a), w = s.fl > 0 ? 17 : 8, sq = 1 + (s.fl > 0 ? 0.5 : 0) + 0.12 * Math.sin(t * 0.7); for (let k = 0; k < s.n; k++) { const o = s.of[k], u = o[0] * sq + Math.sin(t * 0.9 + o[3]) * 0.5, v = o[2] * sq + Math.cos(t * 0.8 + o[3] * 2) * 0.6; E4.set(0, s.a + Math.sin(t * w + o[3]) * 0.22 + Math.sin(t * 0.7 + o[3]) * 0.12, 0); M4.compose(P4.set(s.x + c * u + q * v, clamp(s.y + o[1] + Math.sin(t + o[3]) * 0.3, fl + 0.8, WATER - 0.7), s.z - q * u + c * v), Q4.setFromEuler(E4), S4.setScalar(o[4])); s.m.setMatrixAt(k, M4); } s.m.instanceMatrix.needsUpdate = true;
+    const f = gh(s.x + Math.sin(s.a) * 9, s.z + Math.cos(s.a) * 9); if (f > -6) s.ta = s.a + 2.4; const da = angDiff(s.a, s.ta ?? s.a); s.a += clamp(da, -1, 1) * dt * (s.fl > 0 ? 5 : 1.1); s.sp += ((s.fl > 0 ? 13 : 3.2 + s.k * 0.4) - s.sp) * Math.min(1, dt * 4); s.x += Math.sin(s.a) * s.sp * dt; s.z += Math.cos(s.a) * s.sp * dt; const fl = gh(s.x, s.z); s.y += clamp(lerpN(fl + 2.4, WATER - 2.6, s.ty ?? 0.5) - s.y, -1.5, 1.5) * dt; s.ht = ROMP.L.length ? rompPlafond(s.x, s.z, 0.8) : 1e9; s.y = clamp(s.y, fl + 2, Math.min(WATER - 1.8, s.ht));
+    const c = Math.cos(s.a), q = Math.sin(s.a), w = s.fl > 0 ? 17 : 8, sq = 1 + (s.fl > 0 ? 0.5 : 0) + 0.12 * Math.sin(t * 0.7); for (let k = 0; k < s.n; k++) { const o = s.of[k], u = o[0] * sq + Math.sin(t * 0.9 + o[3]) * 0.5, v = o[2] * sq + Math.cos(t * 0.8 + o[3] * 2) * 0.6; E4.set(0, s.a + Math.sin(t * w + o[3]) * 0.22 + Math.sin(t * 0.7 + o[3]) * 0.12, 0); M4.compose(P4.set(s.x + c * u + q * v, clamp(s.y + o[1] + Math.sin(t + o[3]) * 0.3, fl + 0.8, Math.min(WATER - 0.7, s.ht)), s.z - q * u + c * v), Q4.setFromEuler(E4), S4.setScalar(o[4])); s.m.setMatrixAt(k, M4); } s.m.instanceMatrix.needsUpdate = true;
   }
   if (!UW.jel.length) for (let k = 0; k < 5; k++) { const g = new THREE.Group(), a = new THREE.Group(), b = new THREE.Group(); ART.inst(a, 'kwaltop', ZEE.jellyTop); ART.inst(b, 'kwalarm', ZEE.jellyArms); g.add(a, b); g.traverse(o => { if (o.isMesh) { o.castShadow = false; if (o.material.transparent) o.renderOrder = -1; } }); SEAG.add(g); UW.jel.push({ g, a, b, x: 1e9, y: 0, z: 0, p: k * 1.3, d: k }); }
-  for (const s of UW.jel) { const d = Math.hypot(s.x - ped.x, s.z - ped.z); if (d > 84 && !seaPlace(s, UW.fresh ? 14 : lo, hi, -9)) { s.g.visible = false; continue; } s.g.visible = true; const w = Math.sin(t * 1.7 + s.p), f = gh(s.x, s.z); s.y = clamp(s.y + (Math.max(0, w) * 1.3 - 0.42) * dt, f + 3.4, WATER - 2.4); s.x += Math.sin(s.d) * 0.4 * dt; s.z += Math.cos(s.d) * 0.4 * dt; s.a.scale.set(1.3 - w * 0.16, 1.3 + w * 0.2, 1.3 - w * 0.16); s.b.scale.set(1.3 - w * 0.12, 1.3 + w * 0.12, 1.3 - w * 0.12); s.g.position.set(s.x, s.y, s.z); s.g.rotation.set(Math.sin(t * 0.5 + s.p) * 0.12, s.p, Math.cos(t * 0.4 + s.p) * 0.12);
+  for (const s of UW.jel) { const d = Math.hypot(s.x - ped.x, s.z - ped.z); if (d > 84 && !seaPlace(s, UW.fresh ? 14 : lo, hi, -9)) { s.g.visible = false; continue; } s.g.visible = true; const w = Math.sin(t * 1.7 + s.p), f = gh(s.x, s.z); s.y = clamp(s.y + (Math.max(0, w) * 1.3 - 0.42) * dt, f + 3.4, Math.min(WATER - 2.4, ROMP.L.length ? rompPlafond(s.x, s.z, 2.2) : 1e9)); s.x += Math.sin(s.d) * 0.4 * dt; s.z += Math.cos(s.d) * 0.4 * dt; s.a.scale.set(1.3 - w * 0.16, 1.3 + w * 0.2, 1.3 - w * 0.16); s.b.scale.set(1.3 - w * 0.12, 1.3 + w * 0.12, 1.3 - w * 0.12); s.g.position.set(s.x, s.y, s.z); s.g.rotation.set(Math.sin(t * 0.5 + s.p) * 0.12, s.p, Math.cos(t * 0.4 + s.p) * 0.12);
     if (d < 2.1 && ped === zelf && Math.abs(s.y - 1 - ped.y) < 2.4 && ped.under && (UW.st = UW.st || 0) < t) { UW.st = t + 1.6; if (pakAan()) SND.sfx('bel'); else { hurtPed(28); flash('Au! Een kwal prikt', 1200); SND.sfx('au'); } } }
   if (!UW.ray.length) for (let k = 0; k < 2; k++) { const g = new THREE.Group(), w = [-1, 1].map(s => { const a = joint(g, s * 0.75, 0, 0); ART.inst(a, 'rogvin' + s, b => ZEE.mantaWing(b, s)); return a; }); ART.inst(g, 'rog', ZEE.manta); SEAG.add(g); UW.ray.push({ g, w, x: 1e9, y: 0, z: 0, a: Math.random() * 6, p: k * 2, tn: 0 }); }
-  for (const s of UW.ray) { const d = Math.hypot(s.x - ped.x, s.z - ped.z); if (d > 90 && !seaPlace(s, UW.fresh ? 20 : lo, hi, -11)) { s.g.visible = false; continue; } s.g.visible = true; if ((s.tn -= dt) <= 0) { s.tn = 3 + Math.random() * 4; s.ta = s.a + rn(1.8); } if (gh(s.x + Math.sin(s.a) * 14, s.z + Math.cos(s.a) * 14) > -9) s.ta = s.a + 2; const da = clamp(angDiff(s.a, s.ta), -1, 1), fl = gh(s.x, s.z); s.a += da * dt * 0.7; s.x += Math.sin(s.a) * 5 * dt; s.z += Math.cos(s.a) * 5 * dt; s.y += clamp(lerpN(fl + 3, WATER - 4, 0.45 + 0.3 * Math.sin(t * 0.11 + s.p)) - s.y, -1, 1) * dt; s.y = Math.max(s.y, fl + 2.4); const f = Math.sin(t * 1.9 + s.p); s.w[0].rotation.z = f * 0.42 - 0.05; s.w[1].rotation.z = -f * 0.42 + 0.05; s.g.position.set(s.x, s.y + f * -0.12, s.z); s.g.rotation.set(0, s.a, -da * 0.35); }
+  for (const s of UW.ray) { const d = Math.hypot(s.x - ped.x, s.z - ped.z); if (d > 90 && !seaPlace(s, UW.fresh ? 20 : lo, hi, -11)) { s.g.visible = false; continue; } s.g.visible = true; if ((s.tn -= dt) <= 0) { s.tn = 3 + Math.random() * 4; s.ta = s.a + rn(1.8); } if (gh(s.x + Math.sin(s.a) * 14, s.z + Math.cos(s.a) * 14) > -9) s.ta = s.a + 2; const da = clamp(angDiff(s.a, s.ta), -1, 1), fl = gh(s.x, s.z); s.a += da * dt * 0.7; s.x += Math.sin(s.a) * 5 * dt; s.z += Math.cos(s.a) * 5 * dt; s.y += clamp(lerpN(fl + 3, WATER - 4, 0.45 + 0.3 * Math.sin(t * 0.11 + s.p)) - s.y, -1, 1) * dt; s.y = Math.max(ROMP.L.length ? Math.min(s.y, rompPlafond(s.x, s.z, 1.6)) : s.y, fl + 2.4); const f = Math.sin(t * 1.9 + s.p); s.w[0].rotation.z = f * 0.42 - 0.05; s.w[1].rotation.z = -f * 0.42 + 0.05; s.g.position.set(s.x, s.y + f * -0.12, s.z); s.g.rotation.set(0, s.a, -da * 0.35); }
   }
 }
 function seaFrame(dt, t) {
@@ -13179,7 +13428,7 @@ function step(dt, play) {
   lastStars = stars;
   const frozen = mpOn() && MP.role === 'cop' && MP.wait > 0;
   const iv = play && !frozen ? inputVec() : { x: 0, y: 0, m: 0 };
-  if (HOUSE && ped) { if (play) hydraNa(dt); houseStep(dt, play, iv); return; }   // inside: the world outside waits
+  if (HOUSE && ped) { if (HOUSE.schip) { schipBinnen(dt); if (!HOUSE) return; } if (play) hydraNa(dt); houseStep(dt, play, iv); return; }   // inside: the world outside waits
   const dp = mpOn() && MP.traag > 0 ? (MP.traag -= dt, dt * 0.42) : dt; if (mpOn() && MP.ijs > 0) { MP.ijs -= dt; if (ped) ped.ijs = Math.max(0, MP.ijs); }
 
   // player
@@ -13204,9 +13453,10 @@ function step(dt, play) {
       ped.x += ped.vx * dt; ped.z += ped.vz * dt; ped.y = 30; ped.g.position.set(ped.x, 30, ped.z); ped.b.rotation.z += dt * 2.2; ped.b.rotation.x += dt * 1.3;
       if (ped.spaceT > 1.7 && play) { hp = 0; gameOver('Verdwaald in de ruimte!'); }
     }
+    else if (ped.zit) { ped.vx = ped.vz = 0; if (realm !== 'earth') zitLos(ped); }
     else if (ped.air) pedAir(ped, wx, wz, dp);
     else {
-      const quick = UP.fins || pakAan() || !!(mpOn() && num((mpAnderP() || 0).fq)), spd = (ped.ijs > 0 ? 0.08 : 1) * (ped.under ? (quick ? 12.5 : 9) : ped.swim ? (quick ? 10.5 : 7.5) : 11) * (PU.turbo > 0 ? 1.5 : 1) * mpLoop() * (ped.swim ? 1 : supRun()) * ZON.snel();
+      const quick = UP.fins || pakAan() || !!(mpOn() && num((mpAnderP() || 0).fq)), spd = (ped.ijs > 0 ? 0.08 : 1) * (ped.under ? (quick ? 12.5 : 9) : ped.swim ? (quick ? 10.5 : 7.5) : inBadje(ped) ? 6 : 11) * (PU.turbo > 0 ? 1.5 : 1) * mpLoop() * (ped.swim ? 1 : supRun()) * ZON.snel();
       movePed(ped, wx, wz, ped.under && FP.on ? spd * Math.max(0.12, Math.cos(FP.pit)) : spd, dp); diveStep(ped, iv, dp, spd); if (play) suitStep(ped, dt);
     }
   }
@@ -13248,7 +13498,7 @@ function step(dt, play) {
   updateCells(m.x, m.z);
 
   // ships and planes with a timetable, and everything that is on board
-  if (realm === 'earth') { lijnStap(dt); dekStap(dt); boordStap(); if (play) verkeerStap(dt); } else if (DEKS.length) DEKS.length = 0;
+  if (realm === 'earth') { lijnStap(dt); dekStap(dt); if (ped && ped.zit) dekZit(dt, iv, play); boordStap(); balStap(dt); gastenStap(); if (ped) badjeStap(dt, play); if (play) verkeerStap(dt); } else if (DEKS.length) DEKS.length = 0;
   // other vehicles
   for (const v of cars) {
     v.slp = false; if (v === pc || v.dead || v.sinking >= 0 || v.role === 'remote' || v.role === 'lijn') continue; if (v.slp = slaapt(v, m)) continue;
@@ -13316,7 +13566,7 @@ function step(dt, play) {
   }
   if (play && !mpOn()) {
     // escaping
-    const near = !hidden() && cars.some(k => isCop(k) && k.role !== 'copjet' && dist(k, m) < 100) || officers.some(o => !(o.down > 0) && dist(o, m) < 70);
+    const near = !hidden() && cars.some(k => isCop(k) && k.role !== 'copjet' && dist(k, m) < 100) || !schuilt() && officers.some(o => !(o.down > 0) && dist(o, m) < 70);
     if (stars > 0) heat += dt * (near ? 0.3 : 0);
     if (stars > 0 && !near && realm !== 'space') escT += dt; else escT = 0;
     if (stars > 0 || realm === 'space') calmT = 0;
@@ -13330,7 +13580,7 @@ function step(dt, play) {
   hwT -= dt; if (hwT <= 0) { hwT = 1.2; if (cars.filter(c => c.hw).length < 8) spawnHw(); }
   updateTrains(dw); trainHits(); updateExpress(dw);
   ZR.step(dt, play);
-  if (play) { updateCrates(dt); if (realm === 'earth') { krakenStep(dw); monStep(dw); DIEP.step(dw); solidStep(dw); LUCHT.step(dw); } else hydraNa(dw); }
+  if (play) { updateCrates(dt); if (realm === 'earth') { krakenStep(dw); monStep(dw); rompStap(dw); DIEP.step(dw); solidStep(dw); LUCHT.step(dw); } else hydraNa(dw); }
   else if (state === 'over' && realm === 'earth') kolNa(dw);
   if (realm === 'tunnel') tubeFrame(dt);
   doomStep(dt);
@@ -13342,7 +13592,7 @@ function step(dt, play) {
 
   // vehicle vs vehicle
   const V = cars.filter(v => !v.dead && !(v.sinking >= 0) && !v.phase && !v.held && !v.fall && !v.T.rij);
-  for (let i = 0; i < V.length; i++) { const a = V[i]; if (a.slp) continue; for (let j = 0; j < V.length; j++) { const b = V[j]; if (b.slp ? Math.abs(a.y - b.y) > 3 : j <= i || Math.abs(a.y - b.y) > 3) continue; const dx = Math.abs(a.x - b.x), dz = Math.abs(a.z - b.z); if (dx < 96 && dz < 96 && (a.T.dek || b.T.dek ? !schipLos(a, b) : dx < 40 && dz < 40)) j < i ? bumpCars(b, a, dt) : bumpCars(a, b, dt); } }
+  for (let i = 0; i < V.length; i++) { const a = V[i]; if (a.slp) continue; for (let j = 0; j < V.length; j++) { const b = V[j]; if (b.slp ? Math.abs(a.y - b.y) > 3 : j <= i || Math.abs(a.y - b.y) > (a.T.dek && b.kind === 'sub' || b.T.dek && a.kind === 'sub' ? rompMaat(a.T.dek ? a : b).k + 1.6 : 3)) continue; const dx = Math.abs(a.x - b.x), dz = Math.abs(a.z - b.z); if (dx < 96 && dz < 96 && (a.T.dek || b.T.dek ? !schipLos(a, b) : dx < 40 && dz < 40)) j < i ? bumpCars(b, a, dt) : bumpCars(a, b, dt); } }
   for (const v of V) { v.hx = v.x; v.hz = v.z; v.bumpT = (v.bumpT || 0) - dt; }
   for (const v of V) v.cool -= dt;
 
@@ -13748,10 +13998,13 @@ function mapGround(mc, m) {
   } else { mc.fillStyle = '#ffffff'; for (let k = 0; k < 60; k++) mc.fillRect(m.x + (hash(k, 1, 3) - 0.5) * 220, m.z + (hash(k, 2, 3) - 0.5) * 220, 1.2, 1.2); }
 }
 // ================= ships on the maps =================
-const VKAART = { k: null, P: null }, VKP = { x: 0, z: 0, y: 0, a: 0, sp: 0 };
+const VKAART = { k: null, P: null, C: null, H: [] }, VKP = { x: 0, z: 0, y: 0, a: 0, sp: 0 };
 function pontLijnen(c, w) {   // the way of the ferries, in world units: white dots
-  if (!LN.length) return; if (VKAART.k !== LN[0]) { VKAART.k = LN[0]; const P = VKAART.P = new Path2D(); for (const l of LN) { if (l.type !== 'pont' || !l.S[1]) continue; const e = l.S[1][0]; for (let i = 0; i < l.T.length && l.T[i] <= e; i++) i ? P.lineTo(l.X[i], l.Z[i]) : P.moveTo(l.X[i], l.Z[i]); } }
-  c.save(); c.lineCap = 'round'; c.lineJoin = 'round'; c.globalAlpha = 0.85; c.strokeStyle = '#ffffff'; c.lineWidth = w; c.setLineDash([w * 0.05, w * 2.6]); c.stroke(VKAART.P); c.restore();
+  if (!LN.length) return; if (VKAART.k !== LN[0]) { VKAART.k = LN[0]; const R = LN.find(l => l.stops); VKAART.C = null; VKAART.H = []; if (R) { const Q = VKAART.C = new Path2D(); for (let i = 0; i < R.T.length; i++) i ? Q.lineTo(R.X[i], R.Z[i]) : Q.moveTo(R.X[i], R.Z[i]); Q.closePath(); VKAART.H = R.stops.map((b, i) => { const c = CRU.find(q => q.b === b); return { b, n: i + 1, x: c ? c.x : 232, z: c ? c.z : 367 }; }); } const P = VKAART.P = new Path2D(); for (const l of LN) { if (l.type !== 'pont' || !l.S[1]) continue; const e = l.S[1][0]; for (let i = 0; i < l.T.length && l.T[i] <= e; i++) i ? P.lineTo(l.X[i], l.Z[i]) : P.moveTo(l.X[i], l.Z[i]); } }
+  c.save(); c.lineCap = 'round'; c.lineJoin = 'round'; c.globalAlpha = 0.85; c.strokeStyle = '#ffffff'; c.lineWidth = w; c.setLineDash([w * 0.05, w * 2.6]); c.stroke(VKAART.P); if (VKAART.C) { c.strokeStyle = '#ffc53d'; c.lineWidth = w * 1.05; c.setLineDash([w * 1.7, w * 2.4]); c.stroke(VKAART.C); } c.restore();
+}
+function halteKaart(c, toS, px) {   // the stops of the cruise ship, in the order in which it calls there
+  const dp = KV.dp; c.save(); for (const h of VKAART.H) { const p = toS(h.x, h.z), r = Math.max(6.5 * dp, Math.min(9 * dp, 12 * px)); c.fillStyle = '#ffc53d'; c.strokeStyle = '#1b1f33'; c.lineWidth = 1.4 * dp; c.beginPath(); c.arc(p.x, p.y, r, 0, 7); c.fill(); c.stroke(); c.fillStyle = '#1b1f33'; c.font = `700 ${Math.round(r * 1.3)}px ${HUDF}`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(h.n, p.x, p.y + r * 0.08); } c.restore();
 }
 function vaarKaart(c, toS, px, groot) {   // the ships of the timetable as little ships, the harbours as anchors. px = pixels per unit
   if (realm !== 'earth') return; const W = c.canvas.width, H = c.canvas.height, dp = groot ? KV.dp : 1.35; c.save(); c.lineJoin = 'round';
@@ -13831,7 +14084,7 @@ function drawBigMap() {
   x.setTransform(1, 0, 0, 1, 0, 0);
   const fs = Math.max(9.5 * dp, sz / 40) * Math.min(1.25, 1 + (KV.z - 1) * 0.06);
   if (s <= 0.75) for (const T of TUBES) { const a = toS(T.A.x, T.A.z), b = toS(T.B.x, T.B.z), q = Math.max(1.6 * dp, fs * 0.14); x.strokeStyle = '#3ff6ff'; x.lineWidth = q; x.setLineDash([q * 3.2, q * 2.2]); x.beginPath(); x.moveTo(a.x, a.y); x.lineTo(b.x, b.y); x.stroke(); x.setLineDash([]); x.fillStyle = '#3ff6ff'; x.strokeStyle = '#1b1f33'; x.lineWidth = q * 0.7; for (const e of [a, b]) { x.beginPath(); x.arc(e.x, e.y, q * 1.9, 0, 7); x.fill(); x.stroke(); } }
-  vaarKaart(x, toS, s, true); drawIcons(x, toS, Math.max(15.1, 7 * dp * zk, fs * 0.6 * zk));
+  vaarKaart(x, toS, s, true); drawIcons(x, toS, Math.max(15.1, 7 * dp * zk, fs * 0.6 * zk)); halteKaart(x, toS, s);
   const labels = [['Stad', 'city', 0, -40], ['Woestijn', 'desert', 860, 90], ['Bergen', 'mount', 40, -1000], ['Basis', 'mil', -800, -200], ['Circuit', 'race', 6, 830], ['Tropisch eiland', 'tropic', 800, 820], ['Dierentuin', 'zoo', -800, 700], ['Vliegveld', 'desert', 800, 320], ['Haven', 'city', 150, 470], ['Haven', 'desert', 860, -380], ['Bergdorp', 'mount', 6, -820], [islKnown('bunker') ? 'Geheime bunker' : '???', 'bunker', 820, -810], ['Sneeuweiland', 'snow', 0, -20], ['Boereneiland', 'farm', 0, -20], [islKnown('lab') ? 'Geheim lab' : '???', 'lab', 0, -60], [islKnown('space') ? 'Ruimtebasis' : '???', 'space', 0, -75], ['Ridderrijk', 'castle', 0, -100], [islKnown('volcano') ? 'Vulkaan' : '???', 'volcano', 0, -50], [islKnown('pirate') ? 'Piratenbaai' : '???', 'pirate', 0, -40], [islKnown('jungle') ? 'Jungle' : '???', 'jungle', 0, -60], [islKnown('ghost') ? 'Spookeiland' : '???', 'ghost', 0, -40], [islKnown('future') ? 'Toekomst' : '???', 'future', 0, -50], ...[['Atlantis', 'atlantis'], ['Snoepeiland', 'snoep'], ['Samoerai', 'japan'], ['Wilde Westen', 'west'], ['Sprookjesbos', 'bos']].map(([n, b]) => [islKnown(b) ? n : '???', b, 0, -55])].map(([n, b, lx, lz]) => [n, lx + IS[b].dx, lz + IS[b].dz]);
   x.textAlign = 'center'; x.textBaseline = 'middle';
   for (const [n, wx, wz] of labels) {
@@ -13843,7 +14096,7 @@ function drawBigMap() {
   const m = me(); if (m) { const q = mapPos(m), p = toS(q.x, q.z); playerArrow(x, p.x, p.y, m.a, fs / 14 * zk); }
   if (PIN.on) { const p = toS(PIN.x, PIN.z); speldTeken(x, p.x, p.y, Math.max(11 * dp, fs * 0.8)); }
   if (!inz) {   // what the letters mean, over as many lines as it takes
-    const L = ['V vliegtuig', 'H heli', 'B boot', 'O onderzeeër', 'T tank', 'F F1', 'M monstertruck', 'D dier', 'P power-up', '≈ zwembad', 'blauwe strepen = zeetunnel', 'witte stippen = pont', 'anker = haven', 'donkerblauw = diepzee', ...(bunkerFound ? ['X zweefwagen'] : []), ...(labFound ? ['⚙ mech'] : []), ...(spaceFound ? ['R raket'] : []), ...(FOUND.size ? ['★ geheim voertuig'] : []), 'tempeltje = ruïne', 'rood kruis = de schat'];
+    const L = ['V vliegtuig', 'H heli', 'B boot', 'O onderzeeër', 'T tank', 'F F1', 'M monstertruck', 'D dier', 'P power-up', '≈ zwembad', 'blauwe strepen = zeetunnel', 'witte stippen = pont', ...(VKAART.H.length ? ['gele strepen = cruise (1, 2, 3 = haltes)'] : []), 'anker = haven', 'donkerblauw = diepzee', ...(bunkerFound ? ['X zweefwagen'] : []), ...(labFound ? ['⚙ mech'] : []), ...(spaceFound ? ['R raket'] : []), ...(FOUND.size ? ['★ geheim voertuig'] : []), 'tempeltje = ruïne', 'rood kruis = de schat'];
     const px = Math.max(8.5 * dp, Math.min(fs * 0.7, 13 * dp)); x.font = `700 ${px}px Rubik, sans-serif`; x.textAlign = 'left'; const vol = w > h * 1.5 ? (w - h) / 2 - 10 * dp : w - 24 * dp, R = ['']; for (const e of L) { const q = R[R.length - 1], t2 = q ? q + ' · ' + e : e; if (x.measureText(t2).width > vol && q) R.push(e); else R[R.length - 1] = t2; }
     x.fillStyle = '#fff'; x.strokeStyle = '#1b1f33'; x.lineWidth = 3.4 * dp / 1.3; x.lineJoin = 'round'; R.forEach((q, k) => { const y = h - (R.length - k - 0.4) * px * 1.3 - 4 * dp; x.strokeText(q, 10 * dp, y); x.fillText(q, 10 * dp, y); });
   }
@@ -14048,6 +14301,7 @@ function krakenDraw(KR, dt, m) {
         x = bx * (1 + s * 1.8) + sw * s * 1.5; z = bz * (1 + s * 1.8) + Math.cos(KR.t * 1.7 + k) * s * 1.5; y = -2 - s * 2 + up * s;
       }
       if (KR.st !== 'grab' && kn) { P.set(x, y, z).applyMatrix4(KR.g.matrixWorld); const r = ruim(P.x, P.z); if (r < 2.5) { const G = ruimG(P.x, P.z), e = Math.min(40, 2.5 - r); P.x += G[0] * e; P.z += G[1] * e; KR.g.worldToLocal(P); x = P.x; z = P.z; } }   // no arms on the beach
+      if (KR.st !== 'grab' && !KR.ally && ROMP.L.length) { P.set(x, y, z).applyMatrix4(KR.g.matrixWorld); const h = rompBij(P.x, P.z, 1.6, null); if (h && P.y > h.y - 1.4 && P.y < h.t) { rompOpzij(P, 1.6, null, 40); KR.g.worldToLocal(P); x = P.x; z = P.z; } }
       sg[0] = x; sg[1] = y; sg[2] = z;
     });
     KR.m.arms.set(k, tn);
@@ -14202,7 +14456,7 @@ function monRaid(M, dt) {
     for (const o of officers) if (!o.done && o.swim) { const d = Math.hypot(o.x - M.x, o.z - M.z); if (d < bd && deepAt(o.x, o.z, -6) && !kustDicht(M, o)) { bd = d; u = { o, x: o.x, y: o.y + 1.5, z: o.z }; } }
   }
   if (!u) { if (M.jaagt) { M.jaagt = false; M.goal = null; M.tm = 0; } return false; }
-  M.jaagt = true; const g = M.k === 'koning' ? 1.45 : M.gr, d3 = Math.hypot(u.x - M.x, u.y - M.y, u.z - M.z);
+  M.jaagt = true; M.buit = u.c || null; const g = M.k === 'koning' ? 1.45 : M.gr, d3 = Math.hypot(u.x - M.x, u.y - M.y, u.z - M.z);
   monGo(M, u.x, u.y, u.z, M.t === 'kwal' ? 17 : 30, 3, 0.15, dt); M.y = Math.max(M.y, gh(M.x, M.z) + (M.t === 'slang' ? 1.8 : 4) * g); monPush(M);
   M.jaw += ((d3 < 34 ? 1 : 0.1) - M.jaw) * Math.min(1, dt * 7); M.hump -= M.hump * Math.min(1, dt * 3); M.neck += (1 - M.neck) * Math.min(1, dt * 5); M.lk -= M.lk * Math.min(1, dt * 5);
   if (d3 < 7.5 * g) {
@@ -14265,6 +14519,46 @@ function monAI(M, p, dt) {
   if (M.st !== 'rijs' && M.st !== 'onder') M.y = Math.max(M.y, gh(M.x, M.z) + (slang ? 1.8 : 4) * g);
   const q = M.tr[0]; if (!q || (q[0] - M.x) ** 2 + (q[1] - M.y) ** 2 + (q[2] - M.z) ** 2 > 0.5) { M.tr.unshift([M.x, M.y, M.z]); if (M.tr.length > 130) M.tr.length = 130; }
 }
+// ================= nothing swims through a boat =================
+// Whatever is under or beside a boat goes deeper there, or, where the sea is too shallow for that, to the side. ROMP.L: the hulls that are near
+const ROMP = { uit: false, L: [], M: {}, l: 0, f: 0, d: 0 }, ROMPB = new THREE.Box3();
+const rompMaat = v => ROMP.M[v.type] || (ROMP.M[v.type] = (() => { ROMPB.makeEmpty(); for (const o of v.g.children) if (o.visible) ROMPB.expandByObject(o); const e = ROMPB.isEmpty(); return { k: e ? 1 : clamp(v.g.position.y - ROMPB.min.y, 0.5, 7), t: e ? 4 : clamp(ROMPB.max.y - v.g.position.y, 1.5, 30) }; })());
+function rompLijst() {
+  const m = me(), L = ROMP.L; L.length = 0; if (ROMP.uit || !m || realm !== 'earth') return;
+  for (const v of cars) { if (v.kind !== 'boat' || v.dead || v.held || v.fall || v.sinking >= 0 || Math.abs(v.x - m.x) > 380 || Math.abs(v.z - m.z) > 380) continue; const y = v.y; if (y > WATER + 2.5) continue; const T = v.T, q = rompMaat(v); L.push({ v, x: v.x, z: v.z, s: Math.sin(v.a), c: Math.cos(v.a), hl: T.L / 2, hw: T.W / 2, y: WATER - q.k, t: WATER + q.t, groot: !!T.groot || T.L > 24 }); }
+}
+function rompBij(x, z, m, skip, h1) {   // the nearest hull within m. ROMP.d = how far outside it (< 0: right under it), l and f = where, seen from the boat
+  let b = null, bd = m; for (const h of ROMP.L) { if (h.v === skip || h1 && !h.groot) continue; const dx = x - h.x, dz = z - h.z, r = h.hl + h.hw + m; if (dx * dx + dz * dz > r * r) continue; const l = dx * h.c - dz * h.s, f = dx * h.s + dz * h.c, d = Math.max(Math.abs(l) - h.hw, Math.abs(f) - h.hl); if (d < bd) { bd = d; b = h; ROMP.l = l; ROMP.f = f; } } ROMP.d = bd; return b;
+}
+// the highest something that is r thick may be here: under the keel, and from there slowly up again
+function rompPlafond(x, z, r, skip, k = 0.8) { let y = 1e9; for (const h of ROMP.L) { if (h.v === skip) continue; const dx = x - h.x, dz = z - h.z, m = h.hl + h.hw + 40 + r; if (dx * dx + dz * dz > m * m) continue; const d = Math.max(Math.abs(dx * h.c - dz * h.s) - h.hw, Math.abs(dx * h.s + dz * h.c) - h.hl), q = h.y - r - 0.45 + Math.max(0, d - r * 0.55) * k; if (q < y) y = q; } return y; }
+function rompOpzij(o, r, skip, e, groot) {   // to the side, out of the hull: at most e. true = it was in the way
+  const h = rompBij(o.x, o.z, r, skip, groot); if (!h) return false; const l = ROMP.l, f = ROMP.f, a = h.hw + r - Math.abs(l), b = h.hl + r - Math.abs(f), zij = a < b * 1.4, n = Math.min(e, zij ? a : b), kl = zij ? Math.sign(l) || 1 : 0, kf = zij ? 0 : Math.sign(f) || 1, x = o.x + (h.c * kl + h.s * kf) * n, z = o.z + (-h.s * kl + h.c * kf) * n;
+  ROMP.nx = h.c * kl + h.s * kf; ROMP.nz = -h.s * kl + h.c * kf; if (gh(x, z) > -2.5) return true; o.x = x; o.z = z; return true;
+}
+function rompLijf(M, n, r, skip, n0) {   // a long body: every piece of it goes under the boat
+  const P = M.P, kop = rompBij(M.x, M.z, 90, skip), kant = kop ? Math.sign(ROMP.l) || 1 : 0; for (let k = 0; k < n; k++) { const o = P[k], x = M.x + o[0], z = M.z + o[2], R = r(k), y = M.y + o[1]; const s = k < n0 ? skip : null; let t = rompPlafond(x, z, R, s, 0.95); if (y <= t) continue; const h = rompBij(x, z, R + 40, s); if (h && y - R > h.t - 1) continue;
+    const fl = gh(x, z) + R * 0.55; if (t < fl) { if (h && ROMP.d < R) { const kl = h === kop ? kant : Math.sign(ROMP.l) || 1, u = Math.max(0, h.hw + R - ROMP.l * kl); o[0] += h.c * kl * u; o[2] -= h.s * kl * u; } t = Math.max(t, Math.min(y, fl)); if (h && ROMP.d < R) continue; } o[1] += t - y; }
+}
+const ROMPR = { slang: 3, lev: 4.6, mega: 4.5, ijs: 4.4, kolos: 13, kwal: 9, schild: 17, vis: 6, krab: 9, kolk: 0, hydra: 19 }, BEET = new Set(['hap', 'stoot', 'snap', 'schiet', 'sla', 'zuig', 'rijs', 'sprong', 'slok', 'bijt', 'duik', 'val']);
+function rompStap(dt) {   // after the monsters have moved
+  rompLijst(); if (!ROMP.L.length) return; const e = dt * 34;
+  for (const M of SEAM) {
+    if (M.rij || M.spook || M.st === 'rijs' || M.st === 'sprong' || M.st === 'onder' || M.st === 'slok' || M.st === 'lok' || Math.abs(M.x) > 4000 || M.t === 'worm' || M.t === 'kolos') continue;
+    const g = M.gr || 1, eigen = M === MON.m && BEET.has(M.st) ? pc : M.jaagt ? M.buit || null : null, r = M.t === 'kolk' ? (M.R || 8) + 2 : ROMPR[M.t] * (M.k === 'koning' ? 1.7 : g);
+    if (ND[M.t] && M.t !== 'kwal' && M.t !== 'vis') { if (M.t === 'hydra' && gh(M.x, M.z) > -4) continue; rompOpzij(M, r, eigen, e, true); if (M.tr && M.tr[0] && M.t === 'hydra') { M.tr[0][0] = M.x; M.tr[0][2] = M.z; } continue; }
+    const h = M.t === 'kwal' ? 6.8 * g : r, t = rompPlafond(M.x, M.z, h, eigen, M.t === 'kwal' ? 1.4 : 0.8); if (M.y <= t) continue;
+    if (gh(M.x, M.z) + r * 0.6 < t) { M.y += Math.max(t - M.y, -dt * 60); if (M.D && M.D.y > 0.1 && M.st !== 'hap' && M.st !== 'stoot') { M.D.y *= 0.8; M.D.normalize(); } } else if (rompOpzij(M, r, eigen, e * 1.6) && M.D && M.st !== 'hap' && M.st !== 'stoot') {   // too shallow to go under it: round it
+      const D = M.D, u = D.x * ROMP.nx + D.z * ROMP.nz; if (u < 0.15) { const k = (0.15 - u) * Math.min(1, dt * 8), z = D.x * ROMP.nz - D.z * ROMP.nx < 0 ? 1 : -1; D.x += ROMP.nx * k + (u < -0.6 ? ROMP.nz * -z * k : 0); D.z += ROMP.nz * k + (u < -0.6 ? ROMP.nx * z * k : 0); D.normalize(); if (M.goal) { M.goal.x += ROMP.nx * dt * 60; M.goal.z += ROMP.nz * dt * 60; } }
+    }
+  }
+  for (const K of KRS) { if (K.rij || K.spook || K.ally || K.st === 'grab' || !K.g.visible) continue; const S = K.S; if (K.y > WATER - 11.5 * S) rompOpzij(K, 11.5 * S, K.st === 'hunt' ? K.prey : null, e, true); }
+  // animals and submarines: a bit deeper
+  for (const c of cars) if (c.kind === 'sub' && c !== pc && !c.dead && c.role !== 'remote' && !c.held && !(c.sinking >= 0)) {
+    const r = c.T.duik ? Math.min(4, c.T.W * 0.5 + 1.3) : 4.4, t = rompPlafond(c.x, c.z, r, null, 0.9); if (c.y <= t) continue; const nodig = WATER - 0.4 - t, kan = zeeRoom(c) + 1; if (kan > nodig) { c.depth = c.dep = Math.max(c.depth || 0, Math.min(nodig, (c.depth || 0) + dt * 16)); if (c.T.duik) c.y = Math.min(c.y, WATER - 0.4 - c.depth); } else if (ROMP.L.some(h => h.groot)) rompOpzij(c, r + 0.4, null, e, true);
+  }
+}
+const rompVrij = (x, z, r) => !rompBij(x, z, r, pc && !pc.T.groot ? pc : null, true);
 function monStep(dt) {
   const p = seaPrey(), kv = kolVlieg(), kp = kv || (p && p === pc && !isDown(p) ? p : null); MON.t += dt; MON.cool -= dt; MON.kc -= dt; MON.kz = kp && kolPlek(kp.x, kp.z) ? MON.kz + dt : Math.max(0, MON.kz - dt * 3); MON.at = p ? Math.min(60, MON.at + dt) : Math.max(0, MON.at - dt * 3); if (MON.m && !hunts(MON.m)) MON.m = null;
   if (p && !MON.kuil && inKuil(p, 0.8)) { MON.kuil = MON.put = MON.trog = true; flash('De put van de Kolos! Dit is het allerdiepste deel van de zee', 3000); SND.sfx('kolos', { v: 0.5 }); } if (p && !MON.m && isDown(p) && inKuil(p, 0.8) && WATER - p.y > 22 && MON.kr !== 1) { MON.kr = 1; MON.cool = Math.min(MON.cool, 3.5); } else if (!inKuil(p, 1.2)) MON.kr = 0;   // go down in it and it notices you soon
@@ -14285,12 +14579,13 @@ function monText() {
   if (M.t === 'kolos') { if (M.st === 'zuig') return `${zw} weg van zijn bek! ${seaPijl(M, m)}`; if (M.st === 'slok') return 'Opgeslokt!'; if (M.vic) return M.vic === pc ? 'De Kolos heeft je! Spring eruit!' : ''; if (M.st === 'rijs' && (M.ate || M.vy < -36)) return ''; if (M.st === 'rijs' || M.st === 'richt' || M.st === 'hap') return 'Opzij! ' + w; }
   const h = UW.p === ped && ped && ped.dep > 1.5 && UW.hide[0]; return `Pas op: ${monShort(M)} ${w}` + (h && h.d < 110 ? ` · schuilplek ${Math.round(h.d / 5) * 5} m ${seaPijl(ped, h)}` : '');
 }
-const SCHIM = new THREE.MeshBasicMaterial({ color: LIN('#0a2a44'), transparent: true, opacity: 0.4, depthWrite: false, depthFunc: THREE.GreaterDepth, stencilWrite: true, stencilFunc: THREE.EqualStencilFunc, stencilRef: 0, stencilZPass: THREE.IncrementStencilOp });
-function schimAan(E) { const L = []; E.root.traverse(o => { if (o.isMesh && !o.userData.schim) L.push(o); }); E.schim = L.map(o => { const q = new THREE.Mesh(o.geometry, SCHIM); q.userData.schim = true; q.frustumCulled = o.frustumCulled; q.renderOrder = 2; q.visible = false; o.add(q); return q; }); }
+const SCHIM = new THREE.MeshBasicMaterial({ color: LIN('#0a2a44'), transparent: true, opacity: 0.4, depthWrite: false, depthFunc: THREE.GreaterDepth, stencilWrite: true, stencilFunc: THREE.EqualStencilFunc, stencilRef: 128, stencilZPass: THREE.IncrementStencilOp }), SCHIMK = SCHIM.clone();   // 128: only where you see water
+SCHIMK.color.copy(LIN('#a05ad2'));
+function schimAan(E, mat = SCHIM) { const L = []; E.root.traverse(o => { if (o.isMesh && !o.userData.schim) L.push(o); }); E.schim = L.map(o => { const q = new THREE.Mesh(o.geometry, mat); q.userData.schim = true; q.frustumCulled = o.frustumCulled; q.renderOrder = 2; q.visible = false; o.add(q); return q; }); }
 function monDraw(dt, t) {
   const m = me();
   for (const M of SEAM) {
-    const d = m && realm === 'earth' && !HOUSE && state !== 'loading' ? Math.hypot(M.x - m.x, M.z - m.z) : 1e9, see = d < (M.t === 'kolos' || M.t === 'hydra' || M.t === 'mega' ? 330 : 200) && M.st !== 'onder' && !(ND[M.t] && M.t !== 'kwal' && M.st === 'roam' && !M.jaagt) && (M.t === 'kolk' ? M.R > 0.5 : M.t === 'hydra' ? M.y > WATER - 20.5 * MO.HS : M.rij ? true : M.t === 'vis' || M.t === 'worm' ? UW.k > 0.05 || !!M.rid : UW.k > 0.05 || M.y > WATER - (M.t === 'mega' ? 12 : 6) * M.gr || M.st === 'rijs' || M.st === 'sprong'); if (M.t === 'kolk' && waterU) waterU.uK.value.set(M.x, M.z, Math.max(0.01, (M.R || 0) * 0.93), see ? 1 : 0); if (M.m && M.m.root.visible !== see) M.m.root.visible = see; if (!see) continue; if (ND[M.t]) { const n = !M.m; ND[M.t](M, dt, t); if (n) { scene.add(M.m.root); if (M.t === 'krab' && M.A) M.m.pose(M, gh, M.A, t, 1e-4); } continue; }
+    const d = m && realm === 'earth' && !HOUSE && state !== 'loading' ? Math.hypot(M.x - m.x, M.z - m.z) : 1e9, see = d < (M.t === 'kolos' || M.t === 'hydra' || M.t === 'mega' || M.t === 'kwal' ? 330 : 200) && M.st !== 'onder' && !(ND[M.t] && M.t !== 'kwal' && M.st === 'roam' && !M.jaagt) && (M.t === 'kolk' ? M.R > 0.5 : M.t === 'hydra' ? M.y > WATER - 20.5 * MO.HS : M.rij ? true : M.t === 'vis' || M.t === 'worm' ? UW.k > 0.05 || !!M.rid : UW.k > 0.05 || M.y > WATER - (M.t === 'mega' ? 12 : M.t === 'kwal' ? 15.4 : 6) * M.gr || M.st === 'rijs' || M.st === 'sprong'); if (M.t === 'kolk' && waterU) waterU.uK.value.set(M.x, M.z, Math.max(0.01, (M.R || 0) * 0.93), see ? 1 : 0); if (M.m && M.m.root.visible !== see) M.m.root.visible = see; if (!see) continue; if (ND[M.t]) { const n = !M.m; ND[M.t](M, dt, t); if (n) { scene.add(M.m.root); if (M.t === 'krab' && M.A) M.m.pose(M, gh, M.A, t, 1e-4); } continue; }
     if (!M.m) { M.m = M.t === 'slang' ? ZEE.serpent(M.k) : M.t === 'mega' ? MO.megalodon() : M.k === 'koning' ? MO.koning() : M.t === 'kolos' ? MO.kolos() : M.t === 'ijs' ? MO.ijsdraak() : ZEE.leviathan(M.k); scene.add(M.m.root); M.P = Array.from({ length: M.m.n }, () => [0, 0, 0]); if (M.t === 'mega') schimAan(M.m); }
     if (M.m.schim) { const z = !FP.on && !(UW.k > 0.05) && M.y < WATER - 1; for (const q of M.m.schim) q.visible = z; SCHIM.opacity = 0.42 * clamp(1.15 - (WATER - M.y) / (13 * M.gr), 0.12, 1); }
     const E = M.m, P = M.P, n = E.n, g = M.gr, sp = E.len / (n - 1) * g, slang = M.t === 'slang', mega = M.t === 'mega'; let px = M.x, py = M.y, pz = M.z, c = 0, i = 1, ux = -M.D.x, uy = -M.D.y, uz = -M.D.z; P[0][0] = P[0][1] = P[0][2] = 0;
@@ -14304,6 +14599,7 @@ function monDraw(dt, t) {
     else if (mega) { const q = Math.hypot(M.D.x, M.D.z) || 1, ax = M.D.z / q, az = -M.D.x / q; M.ph = (M.ph || 0) + dt * (3 + 3 * (M.wild || 1)); for (let k = 5; k < n; k++) { const w = Math.sin(M.ph - k * 0.147) * 2.1 * g * ((k - 5) / n) ** 1.6; P[k][0] += ax * w; P[k][2] += az * w; } }
     else if (!slang && M.st !== 'rijs') for (let k = 0; k < n; k++) P[k][1] += Math.sin(t * 1.5 - k * 0.2) * 1.5 * g * sm(4, 40, k);
     monU.copy(M.up); if (Math.abs(M.D.y) < 0.75) monU.lerp(monR.set(0, 1, 0), Math.min(1, dt * 4)); if (monU.y < 0.1) { monU.x += M.D.z * dt * 6; monU.z -= M.D.x * dt * 6; } monU.addScaledVector(M.D, -monU.dot(M.D)); if (monU.lengthSq() < 0.01) monU.set(0, 1, 0.01); M.up.copy(monU.normalize());
+    if (ROMP.L.length && M.t !== 'kolos' && M.st !== 'rijs' && M.st !== 'sprong') { const R = ROMPR[M.t] * (M.k === 'koning' ? 1.7 : g); rompLijf(M, n, k => R * (k < n * 0.5 ? 1 : 1 - 1.5 * (k / n - 0.5)), M === MON.m && BEET.has(M.st) || M.st === 'cirkel' || M.st === 'richt' ? pc : M.jaagt ? M.buit : M.rij && MP && MP.other ? cars.find(c => c.role === 'remote') : null, 8); }
     if (g !== 1) for (const q of P) { q[0] /= g; q[1] /= g; q[2] /= g; } E.root.scale.setScalar(g);
     E.root.position.set(M.x, M.y, M.z); E.set(P, M.up); E.head(E.headG, P); E.jaw.rotation.x = 0.06 + M.jaw * (slang ? 0.68 : mega ? 0.62 : M.k === 'koning' ? 0.7 : M.t === 'kolos' ? 0.62 : 0.86) + Math.sin(t * 1.6 + M.i) * 0.03;
     if (E.vinnen) E.vinnen(mega ? M.ph - n * 0.147 : t * 3, 1); else if (E.fins) for (const f of E.fins) { f.g.matrix.copy(E.mark[f.i]); f.h.rotation.set(0.12 * Math.sin(t * 1.3), 0, f.s * (-0.28 + Math.sin(t * 1.7 - f.i * 0.1) * 0.3)); }
@@ -14421,7 +14717,7 @@ const NM = {
       if (!M.goal || Math.hypot(M.goal.x - M.x, M.goal.z - M.z) < 30 || T > 45) { M.tm = 0; M.goal = null; for (let k = 0; k < 14 && !M.goal; k++) { const a = Math.random() * 6.28, d = 80 + Math.random() * 200, x = M.x + Math.sin(a) * d, z = M.z + Math.cos(a) * d; if (Math.abs(x) < 2050 && Math.abs(z) < 2050 && deepAt(x, z, -12) && ruim(x, z) > kustMaat(M) + 6) M.goal = { x, z }; } if (!M.goal) M.goal = krakenGoal({ x: M.x, z: M.z, k: 1 }); }
       monGo(M, M.goal.x, Math.sin(MON.t * 0.17) > -0.3 ? fin : fl + 5 * g, M.goal.z, 14, 0.6, 0.16, dt);
       // just because it can: now and then it leaps out of the sea all by itself
-      if ((M.sj = (M.sj ?? 10) - dt) <= 0 && !mpOn()) { M.sj = 3; const q = Math.hypot(M.D.x, M.D.z) || 1, x = M.x + M.D.x / q * 74, z = M.z + M.D.z / q * 74; if (m && Math.hypot(M.x - m.x, M.z - m.z) < 330 && Math.hypot(x - m.x, z - m.z) > 34 && deepAt(x, z, -11) && zeePad(M.x, M.z, x, z, kustMaat(M) * 1.5, [0.2, 0.5, 1, 1.35])) { M.sj = 9 + Math.random() * 13; megaSprong(M, x, z, 2.15); M.show = 1; } }
+      if ((M.sj = (M.sj ?? 10) - dt) <= 0 && !mpOn()) { M.sj = 3; const q = Math.hypot(M.D.x, M.D.z) || 1, x = M.x + M.D.x / q * 74, z = M.z + M.D.z / q * 74; if (m && Math.hypot(M.x - m.x, M.z - m.z) < 330 && Math.hypot(x - m.x, z - m.z) > 34 && deepAt(x, z, -11) && zeePad(M.x, M.z, x, z, kustMaat(M) * 1.5, [0.2, 0.5, 1, 1.35]) && [0.2, 0.5, 0.8, 1, 1.3].every(u => !rompBij(lerpN(M.x, x, u), lerpN(M.z, z, u), 14))) { M.sj = 9 + Math.random() * 13; megaSprong(M, x, z, 2.15); M.show = 1; } }
     } else if (M.st === 'weg') { const a = m ? Math.atan2(M.x - m.x, M.z - m.z) : 0; monGo(M, M.x + Math.sin(a) * 60, Math.max(fl + 5 * g, WATER - 9 * g), M.z + Math.cos(a) * 60, 32, 1.4, 0.16, dt); if (T > 6) { M.st = 'roam'; M.tm = 0; M.goal = null; M.sj = 8 + Math.random() * 8; } }
     else if (M.st === 'sprong') {   // up it comes, in a big arc to the ring of foam
       const u = T / M.tf, y0 = M.y; M.x = lerpN(M.x0, M.tx, u); M.z = lerpN(M.z0, M.tz, u); M.y = M.y0 + M.vy * T - 32 * T * T; M.D.set((M.tx - M.x0) / M.tf, M.vy - 64 * T, (M.tz - M.z0) / M.tf).normalize(); jaw = u > 0.3 && u < 1.05 && !M.show ? 1 : 0.15; wild = 1.7;
@@ -14564,7 +14860,7 @@ const NM = {
         }
       } else { ty = by; if (T > 1.7) { M.st = 'kom'; M.tm = 0; } }
     }
-    M.laad = laad; M.vx = (M.vx || 0) + (vx - (M.vx || 0)) * Math.min(1, dt * 2.5); M.vz = (M.vz || 0) + (vz - (M.vz || 0)) * Math.min(1, dt * 2.5); const nx = M.x + M.vx * dt, nz = M.z + M.vz * dt; if (deepAt(nx, nz, -7) && ruim(nx, nz) > Math.min(kustMaat(M), ruim(M.x, M.z))) { M.x = nx; M.z = nz; } M.y += clamp((Math.max(ty, fl + 6 * g) - M.y) * 1.6, -9, M.st === 'roam' ? 3 : 16) * dt;
+    M.laad = laad; M.vx = (M.vx || 0) + (vx - (M.vx || 0)) * Math.min(1, dt * 2.5); M.vz = (M.vz || 0) + (vz - (M.vz || 0)) * Math.min(1, dt * 2.5); const nx = M.x + M.vx * dt, nz = M.z + M.vz * dt; if (deepAt(nx, nz, -7) && ruim(nx, nz) > Math.min(kustMaat(M), ruim(M.x, M.z))) { M.x = nx; M.z = nz; } M.y += clamp((Math.max(Math.min(ty, ROMP.L.length ? rompPlafond(M.x, M.z, 6.8 * g, null, 1.4) : 1e9), fl + 6 * g) - M.y) * 1.6, -9, M.st === 'roam' ? 3 : 16) * dt;
   },
   // the ice dragon: swims beside you, turns its head and blows. Get out of the blue beam before it does
   ijs(M, p, dt) {
@@ -14733,7 +15029,7 @@ const NMW = {
   hydra(M, p) { let s = null; const w = monWay(p), v = p === ped ? 0 : Math.hypot(p.vx || 0, p.vz || 0), d0 = clamp(v * 4.7, 58, 270); for (let k = 0; k < 60 && !s; k++) { const a = w + (v > 3 ? rn(k * 0.012) : k), d = d0 * (1 - k * 0.006), z0 = (k % 2 ? 1 : -1) * (v > 3 ? 40 + k * 0.5 : 0), x = p.x + Math.sin(a) * d + Math.cos(a) * z0, z = p.z + Math.cos(a) * d - Math.sin(a) * z0; if (Math.abs(x) < 2100 && Math.abs(z) < 2100 && deepAt(x, z, -10) && deepAt((x + p.x) / 2, (z + p.z) / 2, -7) && [0, 1, 2, 3, 4, 5, 6, 7].every(i => deepAt(x + Math.sin(i * 0.785) * 42, z + Math.cos(i * 0.785) * 42, -6))) s = [x, z]; } if (!s) return false; hydraKlaar(M, p, s[0], s[1]); },
   vis(M, p) { const s = monSpot(p, monWay(p), 1.4, 40, 50, h => h < -9); if (!s || ruim(...s) < kustMaat(M)) return false; [M.x, M.z] = s; M.y = Math.max(gh(M.x, M.z) + 5 * M.gr, Math.min(p.y - 2, WATER - 9)); M.D.set(p.x - M.x, 0, p.z - M.z).normalize(); M.zicht = 0; M.jaw = 0; M.st = 'lok'; },
   krab(M, p) { const s = monSpot(p, Math.random() * 6.28, 6.28, 40, 62, h => h < -3 && h > -11); if (!s || ruim(...s) < kustMaat(M)) return false; [M.x, M.z] = s; M.a = Math.atan2(p.x - M.x, p.z - M.z); M.zak = 6; M.y = WATER - 6; M.zei = M.vast = 0; M.sd = Math.random() < 0.5 ? 1 : -1; M.vx = M.vz = 0; },
-  kwal(M, p) { if (Math.hypot(M.x - p.x, M.z - p.z) < 90) return; const s = monSpot(p, monWay(p), 1.4, ...ver(p, 32, 42, 2.9), h => h < -10); if (!s || ruim(...s) < kustMaat(M)) return false; [M.x, M.z] = s; M.y = Math.max(gh(M.x, M.z) + 7 * M.gr, WATER - 24); M.vx = M.vz = 0; },
+  kwal(M, p) { if (Math.hypot(M.x - p.x, M.z - p.z) < 170) return; const s = monSpot(p, monWay(p), 1.4, ...ver(p, 32, 42, 2.9), h => h < -10); if (!s || ruim(...s) < kustMaat(M)) return false; [M.x, M.z] = s; M.y = Math.max(gh(M.x, M.z) + 7 * M.gr, WATER - 24); M.vx = M.vz = 0; },
   schild(M, p) { const s = monSpot(p, monWay(p), 0.5, ...ver(p, 44, 56, 3.4), h => h < -9.5); if (!s || ruim(...s) < kustMaat(M) || reserved(s[0], s[1], 24) || ![0, 1, 2, 3, 4, 5].every(k => deepAt(s[0] + Math.sin(k * 1.05) * 24, s[1] + Math.cos(k * 1.05) * 24, -6))) return false; [M.x, M.z] = s; M.y = WATER - 9; M.a = Math.random() * 6.28; M.out = M.op = M.hap = M.jaw = 0; M.kist = 0; M.st = 'lok'; monFoam(null, M.x, M.z, 11, 26); },
   worm(M, p) { const s = monSpot(p, monWay(p), 1.3, 17, 27, h => h < -11); if (!s) return false; [M.x, M.z] = s; M.y = gh(M.x, M.z); M.ext = M.tang = M.vo = M.pak = 0; M.tx = M.tz = 0; M.ty = 3; M.st = 'lok'; },
   kolk(M, p) { const sp = Math.hypot(p.vx || 0, p.vz || 0), d = p === ped ? 30 : clamp(sp * 2.3, 34, 120); for (let k = 0; k < 16; k++) { const a = monWay(p) + rn(0.4 + k * 0.3), x = p.x + Math.sin(a) * d, z = p.z + Math.cos(a) * d; if (deepAt(x, z, -13) && ruim(x, z) > kustMaat(M) && [0, 1, 2, 3, 4, 5, 6, 7].every(q => deepAt(x + Math.sin(q * 0.785) * 34, z + Math.cos(q * 0.785) * 34, -6))) { M.x = x; M.z = z; M.R = 4; M.st = 'groei'; const f = monFirst(M); SND.sfx('kolk', { x, z }); flash(f ? `Een draaikolk! ${p === ped ? 'Zwem' : 'Vaar'} weg van het midden, daar zit een bek!` : 'Een draaikolk! Weg van het midden!', f ? 3000 : 1800); return; } } return false; },
@@ -14781,7 +15077,7 @@ const ND = {
   hydra(M, dt, t) { const m = M.m || (M.m = MO.hydra()); m.root.position.set(M.x, M.y, M.z); m.root.rotation.y = M.a; const g0 = gh(M.x, M.z); if (M.K) for (const [x, z] of m.pose(M.K, t, dt, 1, { x: M.x, y: M.y, z: M.z, a: M.a, gh, zw: M.zw || 0 })) hydraStap(M, x, z); if (M.y > WATER - 16) { if (g0 < -3 && Math.random() < dt * 34 * (1 + (M.zw || 0))) monFoam(M, M.x, M.z, 17.5, 1); if (M.kop) M.kop.forEach((o, k) => { if (!o || !M.K || M.K[k].gif < 0.05) return; const q = M.K[k].h, c = Math.cos(M.a), z = Math.sin(M.a), H = MO.HS; fx.glow(M.x + (q.x * c + q.z * z) * H, M.y + q.y * H, M.z + (q.z * c - q.x * z) * H, 15, k === 1 ? '#ff8a2f' : '#a8ff3f', 0.5 * M.K[k].gif); }); } },
   vis(M, dt, t) { const m = M.m || (M.m = MO.lichtvis()); m.root.rotation.order = 'YXZ'; m.root.position.set(M.x, M.y + Math.sin(t * 1.4) * 0.3, M.z); m.root.rotation.set(-Math.asin(clamp(M.D.y, -1, 1)) * 0.8, Math.atan2(M.D.x, M.D.z), 0); m.root.scale.setScalar(M.gr); m.pose({ jaw: M.jaw, sw: M.sw || 3, licht: 1, zicht: M.zicht }, t); m.bol.getWorldPosition(NMV); fx.glow(NMV.x, NMV.y, NMV.z, 7 * M.gr, '#ffd86a', 0.5); fx.glow(NMV.x, NMV.y, NMV.z, 2.6 * M.gr, '#fff2b0', 0.7); },
   krab(M, dt, t) { const m = M.m || (M.m = MO.krab()); if (M.A) m.pose(M, gh, M.A, t, Math.max(dt, 1e-4)); },
-  kwal(M, dt, t) { const m = M.m || (M.m = MO.kwal()); m.root.position.set(M.x, M.y, M.z); m.root.scale.setScalar(M.gr); if (m.dak) m.dak.renderOrder = !FP.on && M.y < WATER - 7 * M.gr ? -1 : 2; m.pose({ laad: M.laad || 0, vx: M.vx || 0, vz: M.vz || 0, pols: M.pols || 0 }, t); },
+  kwal(M, dt, t) { const m = M.m || (M.m = MO.kwal()); if (!m.schim) { schimAan(m, SCHIMK); const K = SCHIMK.clone(), R = SCHIMK.clone(); K.vertexColors = true; K.color.set('#8f9aff'); R.color.copy(LIN('#dca6ee')); for (const q of m.schim) { const kl = !!q.geometry.attributes.color; q.material = kl ? K : R; q.renderOrder = kl ? 2 : 1.9; } } m.root.position.set(M.x, M.y, M.z); m.root.scale.setScalar(M.gr); { const z = !(FP.on && UW.k > 0.05), o = (FP.on ? 0.36 : 0.62) * clamp(1.25 - (WATER - M.y - 6.6 * M.gr) / (7 * M.gr), 0, 1); for (const q of m.schim) { q.visible = z && o > 0.01; q.material.opacity = o; } } m.pose({ laad: M.laad || 0, vx: M.vx || 0, vz: M.vz || 0, pols: M.pols || 0 }, t); },
   schild(M, dt, t) { const m = M.m || (M.m = MO.schildpad()); m.root.position.set(M.x, M.y + Math.sin(t * 0.9) * 0.12, M.z); m.root.rotation.set(Math.sin(t * 0.7) * 0.012, M.a, Math.sin(t * 0.6) * 0.012 + (M.st === 'wek' ? Math.sin(t * 31) * 0.02 : 0)); m.pose({ out: M.out, op: M.op, hap: M.hap, jaw: M.jaw, sl: M.st === 'lok' ? 0 : 1, kist: M.kist }, t); if (M.st === 'lok' && !M.kist) fx.glow(M.x, M.y + 6, M.z, 5 + Math.sin(t * 3), '#ffd23f', 0.4); },
   worm(M, dt, t) {
     const n0 = !M.m, m = M.m || (M.m = MO.worm()); if (n0) M.P = Array.from({ length: m.n }, () => [0, 0, 0]); const P = M.P, e = M.ext, hx = M.tx * e, hz = M.tz * e, hy = lerpN(-3.2, M.ty, e), sp = m.len / (m.n - 1), L = Math.max(0.01, Math.hypot(hx, Math.max(0, hy), hz)), bz = u => { const v = 1 - u; return [hx * u * u, Math.max(0, hy) * (2 * u * v * 0.75 + u * u), hz * u * u]; };
@@ -14929,7 +15225,7 @@ const DIEP = (() => {
     C.vx += (dx / d * v - C.vx) * q; C.vy += (dy / d * v - C.vy) * q; C.vz += (dz / d * v - C.vz) * q; schuif(C, dt);
   }
   function schuif(C, dt) {
-    const nx = C.x + C.vx * dt, nz = C.z + C.vz * dt, top = WATER - C.d.r * 0.55;
+    const nx = C.x + C.vx * dt, nz = C.z + C.vz * dt, top = Math.min(WATER - C.d.r * 0.55, ROMP.L.length ? rompPlafond(nx, nz, C.d.r * 0.62, jaagt(C) && pc && !pc.T.groot ? pc : null) : 1e9);
     const R = kustMaat(C), r0 = ruim(C.x, C.z), r1 = ruim(nx, nz);
     if (deepAt(nx, nz, -5.5) && (r1 >= R || r1 >= r0)) { C.x = nx; C.z = nz; }
     else { const G = ruimG(C.x, C.z), u = C.vx * G[0] + C.vz * G[1]; if (u < 0) { C.vx -= G[0] * u; C.vz -= G[1] * u; } if (r0 < R) { C.vx += G[0] * 14 * dt; C.vz += G[1] * 14 * dt; } const x = C.x + C.vx * dt, z = C.z + C.vz * dt; if (deepAt(x, z, -5.5) && ruim(x, z) >= Math.min(R, r0) - 0.4) { C.x = x; C.z = z; } else { C.vx *= -0.4; C.vz *= -0.4; } }
@@ -16304,7 +16600,7 @@ const SPOTN = { bed: 'Slapen', eten: 'Eten', bad: 'In bad', piano: 'Piano spelen
   muziek: 'Muziek aan', spel: 'Spelletje spelen', verkleed: 'Verkleden', schat2: 'Doorzoeken', kijker: 'Door de verrekijker', kanon: 'Kanon afvuren', zonsteen: 'Raak de zonnesteen aan', sport: 'Sporten', kroonpas: 'Kroon opzetten', schat: 'Pak de schat', diamant: 'Pak de diamant', boek: 'Lees het toverboek', teleport: 'Teleporteren', ei: 'Aai het drakenei', bubbel: 'In de jacuzzi' };
 // every way to hide: what the button says, what you read, height of your eyes, how far in front of it they are, height of the arrow and of "Sst…", sound, edges of the picture in first person
 const HK = {
-  kast: ['in de kast', 'je zit in de kast', 3.15, 0.8, 5.5, 0.9, 'deur', 'kast'], bureau: ['onder bureau', 'je zit onder het bureau', 1.25, 1, 4.2, -1.6, 'jas', 'bureau'], bed: ['onder bed', 'je ligt onder het bed', 0.55, 0, 2.9, -2.4, 'jas', 'bed'], bad: ['in bad', 'je ligt in bad', 2.15, 0, 3.1, -1.4, 'plons', 'bad'],
+  tafel: ['onder de tafel', 'je zit onder de tafel', 1.2, 0.9, 3.9, -1.6, 'jas', 'doek'], kast: ['in de kast', 'je zit in de kast', 3.15, 0.8, 5.5, 0.9, 'deur', 'kast'], bureau: ['onder bureau', 'je zit onder het bureau', 1.25, 1, 4.2, -1.6, 'jas', 'bureau'], bed: ['onder bed', 'je ligt onder het bed', 0.55, 0, 2.9, -2.4, 'jas', 'bed'], bad: ['in bad', 'je ligt in bad', 2.15, 0, 3.1, -1.4, 'plons', 'bad'],
   bubbel: ['in de jacuzzi', 'je zit in de jacuzzi', 2, 0, 3.1, -1.4, 'plons', 'bad'], mand: ['in de wasmand', 'je zit tussen de was', 2, 1, 3.7, -1.4, 'jas', 'spleet'], doos: ['in de doos', 'je bent nu een doos', 1.5, 1.1, 3.7, -1.4, 'jas', 'spleet'], ton: ['in de ton', 'je zit in de ton', 2.2, 1.1, 4.1, -1, 'deur', 'spleet'],
   val: ['achter de waterval', 'je zit achter de waterval', 2.5, 0.5, 11.4, 5.4, 'plons', 'val'],
   schelp: ['in de reuzenschelp', 'je zit in de schelp', 1.6, 1.45, 3.9, -1.2, 'deur', 'spleet'], cadeau: ['in het cadeau', 'je bent nu een cadeau', 1.6, 1.2, 4, -1.2, 'jas', 'spleet'], pot: ['in de snoeppot', 'je zit tussen de snoepjes', 2.2, 1.25, 5, -0.4, 'jas', 'ballen'], varen: ['tussen de bladeren', 'je zit tussen de bladeren', 1.6, 1.35, 4, -1.2, 'jas', 'hooi'],
@@ -16396,7 +16692,7 @@ function placeHides(H) {
   const R = H.R, near2 = (x, z, k) => R.spots.some(s => (!k || k(s)) && Math.hypot(s.x - x, s.z - z) < 2.6);
   for (const m of R.mk) if (m.k === 'bed' || m.k === 'bad') { const s = R.spots.find(s => s.k === m.k && !s.sch && Math.hypot((s.bx === undefined ? s.x : s.bx) - m.x, (s.bz === undefined ? s.z : s.bz) - m.z) < (s.bx === undefined ? 4.5 : 1)); if (s) Object.assign(s, { sch: m.k, hx: m.x, hz: m.z, ha: Math.atan2(s.x - m.x, s.z - m.z), ba: m.a }); }
   let nb = 0; for (const m of R.mk) if (m.k === 'bureau' && nb < 2 && m.y < 0.2) { const p = frontOf(m.x, m.z, m.a, 1.7), q = H.nav.near(...p); if (Math.hypot(q[0] - m.x, q[1] - m.z) > 3.1 || near2(q[0], q[1], s => s.k === 'hack' || s.k === 'kluis' || s.k === 'trap' || s.sch)) continue; nb++; R.spots.push({ k: 'schuil', sch: 'bureau', x: q[0], z: q[1], hx: m.x, hz: m.z, ha: m.a }); }
-  if (!H.B || R.lucht || R.kaal || (R.trap && R.spots.filter(s => s.sch).length > 1)) return;
+  if (!H.B || R.lucht || (R.kaal && !R.kast) || (R.trap && R.spots.filter(s => s.sch).length > 1)) return;
   // no room for a wide one? then a narrow one, and if need be in front of something that hangs on the wall
   for (const [hw, yb] of [[1.3, 9], [0.95, 9], [1.3, 2.1], [0.95, 2.1], [0.95, 1.2]]) {
     const r = wallFree(H, hw, 0.72, yb, [0, 0, 3, 6]); if (!r) continue;
@@ -16437,12 +16733,12 @@ function goFloor(id) {
   const H = HOUSE; if (!H || !ped || H.fl === id || H.ft < 0.4 || H.nap || H.rit) return; const from = H.fl, chase = officers.filter(o => !o.done && !(o.down > 0)), seen = PU.ghost <= 0 && chase.some(o => dist(o, ped) < 9), dn = id === 'b', was = H.R;
   for (const o of officers) scene.remove(o.g); officers.length = 0; arrest = 0; for (const o of shots) scene.remove(o.g); shots.length = 0; H.hide = null; H.srch = 0;
   const f = H.F[from] = {}; for (const k of FLK) f[k] = H[k]; floorShow(H, false);
-  if (H.F[id]) { for (const k of FLK) H[k] = H.F[id][k]; H.fl = id; floorShow(H, true); } else roomIn(H, id === 'u' ? KA.boven(H.kind, H.v, 1 + H.q, H.X.op) : KA.geheim(H.kind, H.v, 1 + H.q, H.X.dk), H.key + id, id);
-  const R = H.R, s = dn ? R.spots.find(s => s.to === from) : null, p = s || R.trap, a = s ? s.ha : R.trap.ha; roomLight(R); H.ft = 0; H.tp = 0; H.fn++; H.lh = heat; H.pw = undefined; H.ent = dn && chase.length && p ? [p.x, p.z] : null;
+  if (H.F[id]) { for (const k of FLK) H[k] = H.F[id][k]; H.fl = id; floorShow(H, true); } else roomIn(H, H.schip ? SCHI.maak(id, 7 + H.q, { vol: H.vol }) : id === 'u' ? KA.boven(H.kind, H.v, 1 + H.q, H.X.op) : KA.geheim(H.kind, H.v, 1 + H.q, H.X.dk), H.key + id, id);
+  const R = H.R, s = dn || H.schip ? R.spots.find(s => s.to === from) : null, p = s || R.trap, a = s ? s.ha : R.trap.ha; roomLight(R); H.ft = 0; H.tp = 0; H.fn++; H.lh = heat; H.pw = undefined; H.ent = dn && chase.length && p ? [p.x, p.z] : null;
   Object.assign(ped, { x: HX + p.x, z: HZ + p.z, y: 0, a, vx: 0, vz: 0, swim: false, deep: false, air: false, jump: false }); ped.y = groundY(ped.x, ped.z); animPed(ped, 0.016);
   // whoever was after you comes too. Only a secret room keeps them out, unless they saw you slip in
   H.gseen = id === 'g' && seen; if (H.seen) { if (chase.length || H.sent) { H.sent = 0; H.copT = Math.max(0.9, 2.1 - H.fn * 0.12); H.knock = true; } else if (id === 'u' && H.copT != null && !H.late) { H.late = true; H.copT += 3; } } escT = 0;
-  const lift = H.X.op === 'lift' && id !== 'g' && from !== 'g'; if (id === 'g' || from === 'g') SND.sfx('deur', { k: 0.6 }); else if (lift) SND.sfx('bel'); else for (let k = 0; k < 4; k++) setTimeout(() => SND.sfx('stap', { v: 0.7 }), k * 130);
+  const lift = H.X.op === 'lift' && id !== 'g' && from !== 'g'; if (id === 'g' || from === 'g' || H.schip) SND.sfx('deur', { k: 0.6 }); else if (lift) SND.sfx('bel'); else for (let k = 0; k < 4; k++) setTimeout(() => SND.sfx('stap', { v: 0.7 }), k * 130);
   FP.who = null; FP.fr = ''; R.gt.visible = FP.on; R.gi.visible = !FP.on; houseView(true); fade(); lastAct = null; DOORM.visible = false;
   if (id === 'g' && !H.got.k.has('zien')) { H.got.k.add('zien'); H.F.b.got.k.add('gevonden'); SND.sfx('ontdek'); confetti(ped.x, 3, ped.z, 22); getCoins(5); flash(R.name + ' gevonden! +5 munten', 2600); }
   else flash(H.gseen ? 'Ze zagen je naar binnen glippen!' : R.name, H.gseen ? 1900 : 1300);
@@ -16468,8 +16764,8 @@ function deliver(id) {   // what you bought waits outside
   const v = place(newVeh(W.v, W.c), s.x, s.z, Math.atan2(ped.x - s.x, ped.z - s.z) + 1.3); cars.push(v); confetti(v.x, v.y + 3, v.z, 20); ringFx(v.x, v.y + 0.4, v.z, 8, '#ffd23f', 0.9); setTimeout(() => { if (state === 'play') flash('Kijk: je ' + W.n.toLowerCase() + ' staat klaar!', 2400); }, 500);
 }
 function leaveHouse(to) {
-  const H = HOUSE; if (!H || !ped) return; const o = to || H.out; houseOff(); setRealm(o.realm);
-  Object.assign(ped, { x: o.x, y: o.y, z: o.z, a: o.a, vx: 0, vz: 0, air: false, jump: false }); ped.y = groundY(o.x, o.z, o.y + 1); animPed(ped, 0.016);
+  const H = HOUSE; if (!H || !ped) return; const o = to || (H.schip ? schipDeur(H) : H.out); houseOff(); setRealm(o.realm);
+  Object.assign(ped, { x: o.x, y: o.y, z: o.z, a: o.a, vx: 0, vz: 0, air: false, jump: false }); ped.y = groundY(o.x, o.z, o.y + 1); if (o.dek) schipOp(o); else if (H.schip) { ped.dk = null; ped.badje = 0; } animPed(ped, 0.016);
   look.set(ped.x, ped.y, ped.z); zoomT = 1.4; cam.zoom = 1.4; cam.updateProjectionMatrix(); FP.who = null; FP.fr = ''; lastCi = 1e9; updateCells(ped.x, ped.z, true); lastAct = null;
   // the police cars whose crew went in after you drive again; without stars nobody waits outside
   if (stars <= 0) clearChasers(); else for (const c of cars) if (c.role === 'parked' && c.deployed && !c.dead) { c.role = 'cop'; c.deployed = false; c.back = 0; }
@@ -16723,7 +17019,7 @@ function houseStep(dt, play, iv) {
   // out through the door: walk against it for a moment, or use the button
   if (play && !H.nap && !H.rit && H.fl === 'b' && Math.abs(ped.x - HX - R.dx) < 1.7 && ped.z - HZ > R.D / 2 - 1.05 && wz > 0.35 && H.t > 0.9) { if ((H.push += dt) > 0.22) { leaveHouse(); return; } } else H.push = 0;
   // up or down: walk against the stairs, or use the button
-  if (play && !H.nap && !H.hide && !H.rit && H.ft > 0.8) { const x = ped.x - HX, z = ped.z - HZ, s = R.spots.find(s => s.k === 'trap' && Math.hypot(s.x - x, s.z - z) < 1.7), dx = s ? s.hx - x : 0, dz = s ? s.hz - z : 0, l = Math.hypot(dx, dz) || 1; if (s && (wx * dx + wz * dz) / l > 0.7 && (ped.vx * dx + ped.vz * dz) / l < 3) { if ((H.tp += dt) > 0.3) { goFloor(s.to); return; } } else H.tp = 0; }
+  if (play && !H.nap && !H.hide && !H.rit && H.ft > 0.8) { const x = ped.x - HX, z = ped.z - HZ, s = R.spots.find(s => (s.k === 'trap' || s.k === 'dekuit') && Math.hypot(s.x - x, s.z - z) < 1.7), dx = s ? s.hx - x : 0, dz = s ? s.hz - z : 0, l = Math.hypot(dx, dz) || 1; if (s && (wx * dx + wz * dz) / l > 0.7 && (ped.vx * dx + ped.vz * dz) / l < 3) { if ((H.tp += dt) > 0.3) { if (s.k === 'dekuit') { leaveHouse(schipDeur(H, H.fl === 'stuur' ? 'brug' : 'dek')); return; } goFloor(s.to); return; } } else H.tp = 0; }
   if (H.disco > 0) { H.disco -= dt; for (let k = 0; k < 5; k++) { const a = H.t * 1.4 + k * 1.257, r = 3 + Math.sin(H.t * 2 + k) * 2; fx.glow(HX + Math.sin(a) * r * R.W / 14, 0.5, HZ + Math.cos(a) * r * R.D / 14, 5.5, FWC[k], 0.35 + 0.2 * Math.sin(H.t * 9 + k)); } }
   // coins, once per game
   for (let i = H.coins.length - 1; i >= 0; i--) {
@@ -16794,6 +17090,135 @@ function houseLaw(dt) {
   }
   if (grabs) { arrest += dt * (SUP.kroon ? 0.16 : 0.34) * grabs; if (arrest >= 1) gameOver('Gearresteerd!'); }
 }
+// ================= the inside of the cruise ship (see schip.js), and the pool deck that you can really use =================
+const SCHI = window.BBSchip(THREE, ART, RO, KA, VA), ZDEK = { l: 3.05, f0: -7.9, f1: 1.9, diep: 2.5, BED: [], BUB: [[5.45, 4.7], [-5.45, 4.7]], hal: [0, -16.9], brug: [5.7, 18.7], SLOEP: [[8.9, -20.4], [-8.9, -20.4], [8.9, -32], [-8.9, -32]], KIST: [[5.9, -25.6], [-5.9, -25.6]] };
+const schuilt = () => !!ped && !!ped.zit && !!ped.zit.schuil && !ped.zit.gezien;   // well hidden on the deck
+for (const s of [-1, 1]) for (let k = 0; k < 4; k++) ZDEK.BED.push([s * 5.65, -8 + k * 2.9, s * -Math.PI / 2]);
+const inZwb = (s, l, f) => s.type === 'cruise' && Math.abs(l) < ZDEK.l && f > ZDEK.f0 && f < ZDEK.f1, inBadje = p => !!p && !!p.badje && DEKN.n - p.badje < 3 && !HOUSE;
+const schipNr = s => { let i = s.lijn ? LN.indexOf(s.lijn) : LN.findIndex(l => l.weg === s); if (i < 0) i = LN.findIndex(l => l.mpw && l.type === s.type); return Math.max(0, i); };
+const opSchip = (s, l, f, a) => { const [x, z] = dekPunt(s, l, f); return { realm: 'earth', x, z, y: s.y + s.T.dek[0][4], a: s.a + a, dek: [s, l, f] }; };
+// which way out? The gangway when the ship lies at a quay, otherwise the sun deck
+const kadeKant = s => s.open & 4 ? -1 : s.open & 8 ? 1 : 0;
+function schipDeur(H, w) {
+  const s = H.schip; if (w === 'brug') return opSchip(s, ...ZDEK.brug, Math.PI); if (w !== 'dek' && kadeKant(s)) { const k = kadeKant(s), [x, z] = dekPunt(s, k * (s.T.W / 2 + 2.4), clamp(-4, -s.T.L / 2 + 8, s.T.L / 2 - 14)); return { realm: 'earth', x, z, y: vastY(x, z), a: s.a + k * Math.PI / 2, kade: true }; } return opSchip(s, ...ZDEK.hal, 0);
+}
+function schipOp(o) {   // you stand on its deck again
+  const [s, l, f] = o.dek; s.op = { x: s.x, z: s.z, a: s.a, y: s.y }; Object.assign(ped, { x: o.x, z: o.z, y: o.y, dk: s, dkn: DEKN.n, dl: l, df: f, badje: 0 }); DEKN.boord = s; ped.g.position.set(o.x, o.y, o.z);
+}
+function schipIn(s, fl, bij) {   // bij: the spot in the room where you come in (none: the mat of the gangway)
+  if (!ped || HOUSE || state !== 'play') return; const nr = schipNr(s), vol = s.role === 'lijn', R = SCHI.maak(fl, 7 + nr, { vol }), key = 'zeester' + nr;
+  const saw = stars > 0 && !hidden() && (cars.some(k => isCop(k) && !k.dead && dist(k, ped) < (k.role === 'cop' ? 42 : 60)) || officers.some(o => !o.done && !(o.down > 0) && dist(o, ped) < 40)), H = HOUSE = { schip: s, vol, R, s: null, kind: 'schip', v: 0, q: nr, key, F: {}, X: {}, buy: [], fn: 0, ft: 0, seen: saw, gseen: false, hide: null, srch: 0, out: opSchip(s, 0, 0, 0), t: 0, copT: null, sent: 0, knock: false, nap: null, say: null, push: 0 };
+  for (const o of officers) scene.remove(o.g); officers.length = 0; arrest = 0; for (const o of shots) scene.remove(o.g); shots.length = 0; if (bitten) bitten.t = -9; ped.zit = null; ped.badje = 0; ped.dk = null; DEKN.boord = s;
+  setRealm('huis'); roomLight(R); roomIn(H, R, key + fl, fl); const p = bij && R.spots.find(q => q.k === bij);
+  Object.assign(ped, { x: HX + (p ? p.x : R.dx), z: HZ + (p ? p.z : R.D / 2 - 2.7), y: 0, a: p ? p.ha : Math.PI, vx: 0, vz: 0, swim: false, deep: false, air: false, jump: false }); ped.y = groundY(ped.x, ped.z); animPed(ped, 0.016); if (p) H.ent = [p.x, p.z];
+  FP.who = null; keys.f = 0; FP.fr = ''; houseView(true); fade(); SND.sfx('deur'); lastAct = null; DOORM.visible = false; const l = s.lijn, S = l && l.stil, L = l && l.stops ? lijnStop(l, S) : null;
+  flash(stars > 0 ? R.name + (saw ? ': ze zagen je! Verstop je snel' : ': niemand zag je naar binnen gaan') : fl === 'stuur' ? 'De stuurhut. Pak het roer om zelf te varen' : L ? S ? `Welkom aan boord! We varen zo naar ${L.naar}` : 'Welkom aan boord! We varen naar ' + L.naar : R.name, 2600);
+}
+// while you are inside, the ship sails on
+function schipBinnen(dt) {
+  const H = HOUSE; lijnStap(dt); let s = H.schip; if (HOUSE !== H) return;
+  if ((s.dead || !cars.includes(s)) && !(s.sinking >= 0)) { const n = DEKS.find(d => d.type === s.type && Math.hypot(d.x - H.out.x, d.z - H.out.z) < 60); if (n) s = H.schip = n; }
+  if (s.sinking >= 0 || s.dead || !cars.includes(s)) {   // out, quickly!
+    const k = Math.random() < 0.5 ? 1 : -1, [x, z] = dekPunt(s, k * (s.T.W / 2 + 7), 0); leaveHouse({ realm: 'earth', x, z, y: WATER, a: s.a + k * Math.PI / 2 }); shake = 0.8; flash('Het schip zinkt! Zwem weg!', 2600); SND.sfx('alarm'); return;
+  }
+  const o = opSchip(s, 0, 0, 0); H.out.x = o.x; H.out.z = o.z; H.out.y = o.y; H.out.a = o.a; DEKN.boord = s;
+}
+function schipRoer() {   // take the wheel
+  const H = HOUSE, s = H && H.schip; if (!s) return; if (s.role === 'remote') { flash('De ander staat al aan het roer!', 1600); return; } if (tikVast(s)) { flash('Het roer zit even vast', 1300); return; }
+  const vol = s.role === 'lijn'; leaveHouse(schipDeur(H, 'brug')); if (!ped) return; board(s); if (pc === s && vol) { SND.sfx('scheepshoorn', { x: s.x, z: s.z }); setTimeout(() => { if (pc === s && state === 'play') flash('De kapitein springt overboord. Het cruiseschip is van jou!', 2800); }, 700); }
+}
+Object.assign(SPOTU, {
+  dekuit(s, x, y, z, H) { leaveHouse(schipDeur(H, H.fl === 'stuur' ? 'brug' : 'dek')); return 1; },
+  roer() { schipRoer(); return 1; },
+  hoorn(s, x, y, z, H) { SND.sfx('scheepshoorn', {}); shake = Math.max(shake, 0.25); for (const p of H.men) p.dance = 0.8; flash('TOEEEEET!', 1500); return 3; },
+  bel() { SND.sfx('bel'); setTimeout(() => SND.sfx('bel'), 380); flash('Ding ding! Eten is klaar', 1300); return 2; },
+  zing(s, x, y, z, H) { SND.sfx('winst'); SND.sfx('gitaar'); confetti(ped.x, ped.y + 4, ped.z, 26); for (const p of H.men) p.dance = 3; flash('Wat een stem! De zaal klapt voor je', 1900); return 5; },
+  motorpk(s, x, y, z, H) { H.schip.pk = performance.now() + 90000; SND.sfx('kracht'); shake = Math.max(shake, 0.5); flash('Vol vermogen! Wie nu stuurt, vaart anderhalve minuut veel sneller', 2600); return 6; },
+  route(s, x, y, z, H) { const l = H.schip.lijn; if (!l || !l.stops) { flash('Op de kaart staat geen route meer. Jij bepaalt!', 1900); return 2; } const S = l.stil, L = lijnStop(l, S); flash('Route: ' + l.stops.map(isleB).join(' → ') + '. ' + (S ? 'We liggen nu bij ' + L.hier : 'Volgende stop: ' + L.naar), 5200); return 3; },
+});
+// ---------- the sun deck
+function cruisePlek(s, U, vrij) {
+  if (ped.zit) return ped.zit.k === 'glij' ? null : { s, w: ped.zit.schuil ? 'uit' : 'sta', d: 0 }; const l = U.l, f = U.f; if (inZwb(s, l, f)) return null; let b = null; const zet = (w, d, max, i) => { if (d < max && (!b || d < b.q)) b = { s, w, i, q: d, d: Math.min(1.5, d) }; };
+  zet('in', Math.hypot(Math.max(0, Math.abs(l) - 1.9), f + 18.4), 2.7); zet('glij', Math.hypot(l + 1.5, f + 11.8), 2.7); zet('rood', Math.hypot(l - 1.5, f + 11.8), 2.7); ZDEK.SLOEP.forEach((p, i) => zet('sloep', Math.hypot((Math.sign(p[0]) * 6.9 - l) * 0.8, f - p[1]), 2.1, i)); ZDEK.KIST.forEach((p, i) => zet('kist', Math.max(0, Math.hypot(l - p[0], f - p[1]) - 1.2), 1.7, i)); if (f > 14.6) zet('brug', Math.max(0, 18.6 - f) * 0.6 + Math.max(0, Math.abs(l) - 6.4), 2.4); ZDEK.BUB.forEach((p, i) => zet('bubbel', Math.hypot(l - p[0], f - p[1]) - 0.4, 2.3, i)); ZDEK.BED.forEach((p, i) => zet('ligt', Math.hypot(l - p[0], f - p[1]), 2.1, i));
+  if (f < -28 && Math.abs(l) < 4) zet('bar', Math.max(0, f + 29.6) * 0.6, 1.4); for (const k of [-1, 1]) zet('bal', Math.hypot(l, f - 12.5 - k * 2) * 0.6, 1.9, k);
+  return b || (Math.abs(l) > 4.6 ? { s, w: 'af', d: 3 } : null);
+}
+const ZITT = { in: 'Naar binnen', brug: 'De stuurhut in', glij: 'Van de blauwe glijbaan', rood: 'Van de rode glijbaan', sloep: 'Verstop in de reddingsboot', kist: 'Verstop in de handdoekenkist', uit: 'Kom tevoorschijn', bubbel: 'In het bubbelbad', ligt: 'Zonnen', bar: 'Drankje bestellen', bal: 'Bal gooien', sta: 'Opstaan' };
+function cruiseDoe(q) {
+  const s = q.s, p = ped; if (q.w === 'in') { schipIn(s, 'b', 'dekuit'); return; } if (q.w === 'brug') { schipIn(s, 'stuur', 'dekuit'); return; } if (q.w === 'sta' || q.w === 'uit') { zitUit(); return; }
+  if (q.w === 'glij' || q.w === 'rood') { const U = dekLok(s, p.x, p.z); p.zit = { s, k: 'glij', rood: q.w === 'rood', t: 0, l0: U.l, f0: U.f }; p.swim = false; SND.sfx('stap'); lastAct = null; return; }
+  if (q.w === 'bubbel') { const [l, f] = ZDEK.BUB[q.i]; p.zit = { s, k: 'bubbel', t: 0, push: 0, l, f, y: s.T.dek[0][4] - 1.1, a: l > 0 ? -Math.PI / 2 : Math.PI / 2 }; SND.sfx('plons'); flash('Heerlijk warm… Je knapt er helemaal van op', 1600); lastAct = null; return; }
+  if (q.w === 'ligt') { const [l, f, a] = ZDEK.BED[q.i]; p.zit = { s, k: 'ligt', t: 0, push: 0, l, f, y: s.T.dek[0][4], a }; SND.sfx('jas'); flash(dagDonker() ? 'Sterren kijken op het dek…' : 'Lekker in de zon…', 1500); lastAct = null; return; }
+  if (q.w === 'sloep' || q.w === 'kist') {   // out of sight. The police finds you only if it saw you go in
+    const [hl, hf] = ZDEK[q.w === 'sloep' ? 'SLOEP' : 'KIST'][q.i], k = Math.sign(hl), sl = q.w === 'sloep', gezien = PU.ghost <= 0 && officers.some(o => !o.done && !(o.down > 0) && dist(o, p) < 13 && Math.abs(o.y - p.y) < 5);
+    p.zit = { s, k: q.w, schuil: true, gezien, t: 0, push: 0, l: sl ? k * 7 : hl - k * 1.7, f: hf, y: s.T.dek[0][4], a: k * Math.PI / 2 + (sl ? 0 : Math.PI), V: sl ? [k * 9.4, 10.75, hf, k * Math.PI / 2] : [hl - k * 0.7, 15.35, hf, -k * Math.PI / 2] }; p.swim = false; FP.yaw = s.a + p.zit.V[3]; FP.pit = 0;
+    SND.sfx(sl ? 'jas' : 'deur'); flash(gezien ? 'Ze zagen je! Kom eruit en ren!' : sl ? 'Sst… je ligt in de reddingsboot, onder het zeil' : 'Sst… je zit tussen de handdoeken', 1900); lastAct = null; return;
+  }
+  const nu = performance.now(); if (q.w === 'bar') { if (p.barT > nu) return; p.barT = nu + 4000; heal(0.25); PU.turbo = Math.max(PU.turbo, 6); SND.sfx('slurp'); flash('Een ijskoude cocktail met een parasolletje!', 1500); return; }
+  if (q.w === 'bal' && !BALW.on) { const U = dekLok(s, p.x, p.z), raak = Math.random() < 0.6; Object.assign(BALW, { on: true, s, t: 0, k: q.i, l0: U.l, f0: U.f, raak, uit: raak ? 0 : (Math.random() < 0.5 ? -1 : 1) * 0.7 }); p.a = s.a + (q.i > 0 ? 0 : Math.PI); SND.sfx('spring'); }
+}
+const BALW = { on: false, n: 0 }, dagDonker = () => DAG.k > 0.6;
+function balStap(dt) {
+  const B = BALW, m = B.m; if (!B.on) { if (m && m.visible) m.visible = false; return; } if (!B.m) { B.m = new THREE.Mesh(new THREE.SphereGeometry(0.42, 12, 9), new THREE.MeshStandardMaterial({ color: LIN('#ff7a1f'), roughness: 0.7 })); B.m.castShadow = true; scene.add(B.m); }
+  B.t += dt; const Y = B.s.T.dek[0][4], hf = 12.5 + B.k * 4, T = 0.95, u = Math.min(1, B.t / T), na = Math.max(0, B.t - T), l = B.l0 + (B.uit - B.l0) * u, f = B.f0 + (hf - B.f0) * u - (B.raak ? 0 : B.k * na * 3.2), y = na ? Math.max(Y + 0.42, Y + 3.3 - 13 * na * na + (B.raak ? 0 : 3 * na)) : Y + 3.4 + (3.5 - 3.4) * u + Math.sin(u * Math.PI) * 3, [x, z] = dekPunt(B.s, l, f); B.m.visible = true; B.m.position.set(x, B.s.y + y, z); B.m.rotation.x += dt * 9;
+  if (!B.klaar && na > 0) { B.klaar = true; if (B.raak) { B.n++; SND.sfx('ping'); flash(B.n > 1 ? 'Raak! ' + B.n + ' keer achter elkaar' : 'Raak!', 1100); if (B.n % 3 === 0) { getCoins(3); confetti(x, B.s.y + y, z, 14); } } else { B.n = 0; flash('Net naast!', 900); SND.sfx('klop'); } } if (na > 0.9) { B.on = false; B.klaar = false; }
+}
+const zitLos = p => { p.zit = null; p.b.rotation.x = 0; p.b.position.set(0, 0, 0); p.b.visible = !FP.on; };
+function zitUit() { const p = ped, z = p && p.zit; if (!z) return; zitLos(p); lastAct = null; if (z.schuil) SND.sfx(z.k === 'sloep' ? 'jas' : 'deur'); if (z.s && z.k !== 'glij') { const l = z.l - Math.sign(z.l) * (z.k === 'bubbel' ? 0 : z.k === 'ligt' ? 1.7 : 0.5), f = z.f + (z.k === 'bubbel' ? 2.4 : 0), [x, q] = dekPunt(z.s, l, f); Object.assign(p, { x, z: q, y: z.s.y + z.s.T.dek[0][4], dk: z.s, dkn: DEKN.n, dl: l, df: f, vx: 0, vz: 0 }); if (z.k === 'bubbel') SND.sfx('zwem'); } }
+const GLIJB = { b: { t0: 0.75, t1: 2.05, l: -1.3, f: -13 }, r: { t0: 0.75, t1: 3.6, l: 1.5, f: -14.2 } };
+function glijPlek(s, u, rood) { const p = VA.GLIJ[rood ? 'r' : 'b'](Math.min(1, u)); return { l: p[0], y: s.T.dek[0][4] + p[1] - 0.6, f: p[2] }; }   // the path of the slide, down into the pool
+function dekZit(dt, iv, play) {   // after the ships have moved: you lie, sit or slide along with them
+  const p = ped, z = p.zit, s = z.s; if (!s || s.dead || s.sinking >= 0 || realm !== 'earth' || HOUSE || !cars.includes(s)) { zitLos(p); return; } z.t += dt; let l = z.l, f = z.f, y = z.y, a = z.a;
+  if (z.k === 'glij') {
+    const G = GLIJB[z.rood ? 'r' : 'b'], { t0, t1 } = G, Y = s.T.dek[0][4]; if (z.t < t0) { const q = z.t / t0, k = q * q * (3 - 2 * q); l = z.l0 + (G.l - z.l0) * k; f = z.f0 + (G.f - z.f0) * k; y = Y + 6.5 * Math.sin(q * Math.PI / 2); a = Math.atan2(G.l - z.l0, G.f - z.f0); if (!z.sn && z.t > t0 * 0.8) { z.sn = true; SND.sfx('val', { v: 0.7 }); } }
+    else if (z.t < t0 + t1) { const u = Math.pow((z.t - t0) / t1, 1.35), A = glijPlek(s, Math.min(u, 0.985), z.rood), B = glijPlek(s, Math.min(1, u + 0.02), z.rood); l = A.l; f = A.f; y = A.y; a = Math.atan2(B.l - A.l, B.f - A.f + 1e-6); z.gl = true; if (Math.random() < dt * 20) { const [x, q] = dekPunt(s, l, f); burst(x, s.y + y + 0.4, q, 1, ['#ffffff', '#dff6ff'], 3, 0.3, 0.4, 'smoke'); } }
+    else { const [x, q] = dekPunt(s, G.l, -6.1); if (FP.on) { FP.yaw = s.a; FP.pit = 0; } zitLos(p); Object.assign(p, { x, z: q, y: s.y + Y - ZDEK.diep, vx: 0, vz: 0, dk: s, dkn: DEKN.n, dl: G.l, df: -6.1, badje: DEKN.n, hop: 0 }); dekPlons(x, s.y + Y + 0.2, q, 26, 10); SND.sfx('plons'); flash('Joehoe!', 1100); lastAct = null; stam = 100; return; }
+  } else { z.push = play && iv.m > 0.6 && z.t > 0.6 ? z.push + dt : 0; if (z.push > (z.schuil ? 0.45 : 0.25)) { zitUit(); return; } if (play && !z.schuil) { hp = Math.min(HPMAX, hp + dt * HPMAX * (z.k === 'bubbel' ? 0.06 : 0.045)); stam = Math.min(100, stam + dt * 20); } if (z.k === 'bubbel' && Math.random() < dt * 8) { const [x, q] = dekPunt(s, l + rn(2), f + rn(2)); burst(x, s.y + s.T.dek[0][4] + 0.8, q, 1, ['#ffffff', '#dff6ff'], 1.5, 0.35, 0.9, 'smoke'); } }
+  if (z.k === 'glij' && FP.on) { if (z.gl) FP.yaw += angDiff(FP.yaw, s.a + a) * Math.min(1, dt * 6); FP.pit += (-0.32 - FP.pit) * Math.min(1, dt * 3); } if (z.da !== undefined) FP.yaw += angDiff(z.da, s.a); z.da = s.a;
+  const [x, q] = dekPunt(s, l, f); Object.assign(p, { x, z: q, y: s.y + y, a: s.a + a, vx: 0, vz: 0, swim: false, deep: false, under: false, dive: false, dep: 0, air: false, jump: false, hop: 0, dk: s, dkn: DEKN.n, dl: l, df: f, badje: 0 });
+}
+const ZITK = ['', 'ligt', 'bubbel', 'glij', 'glij', 'sloep', 'kist'], zitNr = p => { const z = p && p.zit; return z ? z.k === 'glij' ? z.gl ? 4 : 3 : ZITK.indexOf(z.k) : 0; };
+function zitPose(p, z = p.zit) {   // over the pose of somebody who walks
+  if (!z) return; if (z.schuil) { p.b.visible = false; return; } for (const q of [...p.arms, ...p.legs, ...p.kn, ...p.elb]) q.rotation.set(0, 0, 0);
+  if (z.k === 'ligt') { p.b.rotation.x = -Math.PI / 2; p.b.position.set(0, 1.05, 1.9); p.arms[0].rotation.x = p.arms[1].rotation.x = -2.7; for (const e of p.elb) e.rotation.x = -0.5; } else if (z.k === 'bubbel' || z.gl) { p.b.rotation.x = z.gl ? -0.5 : -0.12; p.b.position.set(0, z.gl ? -1.1 : -0.9, 0); for (const q of p.legs) q.rotation.x = -1.35; for (const q of p.arms) q.rotation.x = z.gl ? -2.7 : -0.8; }
+}
+function zitCam(c3) {   // first person: where your eyes are when you lie, sit, slide or hide
+  const p = ped, z = p.zit, s = z.s; if (z.schuil) { const V = z.V, [x, q] = dekPunt(s, V[0], V[2]), a = s.a + V[3]; FP.yaw = a + clamp(angDiff(a, FP.yaw), -1.1, 1.1); FP.pit = clamp(FP.pit, -0.4, 0.5); c3.position.set(x, s.y + V[1], q); FP.y = 0; } else if (z.k === 'ligt') c3.position.y = FP.y = p.y + 2.5; else if (z.gl || z.k === 'bubbel') c3.position.y = FP.y = p.y + 2.35;
+}
+function zitGluur() {   // the edge of the canvas or the lid in the picture
+  const z = ped && ped.zit, k = z && z.schuil && FP.on && state === 'play' ? z.k === 'sloep' ? 'doek' : 'spleet' : ''; if (k !== (zitGluur.k || '')) { zitGluur.k = k; $('peek').className = k; }
+}
+function dekZoek(o, dt) {   // police on board that lost you: they look round the deck
+  o.grab = false; if (!((o.zt = (o.zt || 0) - dt) > 0)) { o.zt = 1.2 + Math.random() * 1.6; const d = dist(o, ped); o.za = d > 13 ? Math.atan2(ped.x - o.x, ped.z - o.z) : Math.random() * 6.283; } stap(o, Math.sin(o.za), Math.cos(o.za), 4.2, dt);
+}
+function dekPlons(x, y, z, n, s) { burst(x, y, z, n, ['#ffffff', '#dff6ff', '#9fdcf5'], s, 0.5, 0.8, 'smoke'); for (let k = 0; k < n; k++) fx.add({ kind: 'spray', x: x + rn(1.2), y, z: z + rn(1.2), vx: rn(s * 0.7), vy: s * (0.35 + Math.random() * 0.6), vz: rn(s * 0.7), s0: 0.45, s1: 1.2, life: 0.8, c: '#ffffff', g: 15, floor: y - 0.2 }); ringFx(x, y, z, 1.5 + n * 0.12, '#ffffff', 0.7); }
+function badjeStap(dt, play) {   // in the pool of the sun deck
+  const p = ped, on = inBadje(p), y = p.dk ? p.dk.y + p.dk.T.dek[0][4] + 0.2 : 0; if (on !== !!p.nat) { p.nat = on; if (p.dk) { dekPlons(p.x, y, p.z, on ? 14 : 5, on ? 7 : 4); SND.sfx(on ? 'plons' : 'zwem'); } }
+  if (!on) return; const sp = Math.hypot(p.vx, p.vz); if (sp > 1.5) { if (Math.random() < dt * 12) dekPlons(p.x, y, p.z, 1, 3); if ((p.natT = (p.natT || 0) - dt) <= 0) { p.natT = 0.55; SND.sfx('zwem', { v: 0.6 }); } } if (play) { hp = Math.min(HPMAX, hp + dt * HPMAX * 0.03); stam = Math.min(100, stam + dt * 30); }
+}
+function badjePose(p, dt) { const s = Math.sin(p.ph * 0.9 + performance.now() * 0.004), k = Math.sin(performance.now() * 0.0022 + p.ph * 0.2) * 0.12; p.arms[0].rotation.set(-1.25 + s * 0.35, 0, -0.75); p.arms[1].rotation.set(-1.25 - s * 0.35, 0, 0.75); p.uz = true; p.b.position.y += k; }
+// people on the sun deck. They do not walk, so all of them together are only a few pieces
+let GASTEN = null;
+function gastenMaak() {
+  const G = new THREE.Group(), Y = VT.cruise.dek[0][4], zet = (i, l, y, f, a, w, br) => { const p = makeMan(ART.FOLK[i % ART.FOLK.length], 'gast' + i), g = p.g; g.position.set(l, y, f); g.rotation.y = a; if (w === 'ligt') { p.b.rotation.x = -Math.PI / 2; p.b.position.set(0, 1.05, 1.9); for (const q of p.arms) q.rotation.x = i % 2 ? -2.7 : -0.2; } if (w === 'zit') { p.b.position.y = -1.05; for (const q of p.legs) q.rotation.x = -1.4; for (const q of p.arms) q.rotation.x = -0.7; } if (w === 'nat') { p.arms[0].rotation.set(-1.2, 0, -0.8); p.arms[1].rotation.set(-1.5, 0, 0.8); } if (w === 'sta') { p.arms[0].rotation.x = -0.9; if (p.elb[0]) p.elb[0].rotation.x = -1; } G.add(g); };
+  for (const [i, b] of [[2, 0], [7, 2], [11, 5], [4, 7]]) { const [l, f, a] = ZDEK.BED[b]; zet(i, l, Y, f, a, 'ligt'); } zet(9, 1.6, Y - ZDEK.diep, -0.6, 2.4, 'nat'); zet(13, -0.9, Y - ZDEK.diep, -3.6, 0.6, 'nat'); zet(3, -5.45, Y - 1.1, 4.7, Math.PI / 2, 'zit'); zet(6, 2.3, Y, -28.9, Math.PI, 'sta'); zet(10, 0, Y + 0.1, -31.2 + 0.2, 0, 'sta'); zet(12, 6.4, Y, 14.6, Math.PI / 2, 'sta'); return smeltStil(G);
+}
+function smeltStil(g) {   // one piece per material
+  g.updateMatrixWorld(true); const B = new Map(), n3 = new THREE.Matrix3(), v = new THREE.Vector3(), O = new THREE.Group(); g.traverse(o => { if (!o.isMesh || !o.visible || !o.geometry.attributes.aC || !o.geometry.index) return; const k = o.material.uuid; if (!B.has(k)) B.set(k, []); B.get(k).push(o); });
+  for (const b of B.values()) {
+    let nv = 0, ni = 0, s = 0, t = 0; for (const o of b) { nv += o.geometry.attributes.position.count; ni += o.geometry.index.count; } const P = new Float32Array(nv * 3), N = new Int8Array(nv * 4), K = new Uint8Array(nv * 4), Q = new Float32Array(nv * 2), I = nv > 65535 ? new Uint32Array(ni) : new Uint16Array(ni);
+    for (const o of b) {
+      const G = o.geometry, p = G.attributes.position, n = G.attributes.normal, ix = G.index.array, m4 = o.matrixWorld; n3.getNormalMatrix(m4); K.set(G.attributes.aC.array, s * 4); Q.set(G.attributes.aP.array, s * 2);
+      for (let i = 0; i < p.count; i++) { v.set(p.getX(i), p.getY(i), p.getZ(i)).applyMatrix4(m4); P[(s + i) * 3] = v.x; P[(s + i) * 3 + 1] = v.y; P[(s + i) * 3 + 2] = v.z; v.set(n.array[i * 4], n.array[i * 4 + 1], n.array[i * 4 + 2]).applyMatrix3(n3).normalize(); N[(s + i) * 4] = Math.round(v.x * 127); N[(s + i) * 4 + 1] = Math.round(v.y * 127); N[(s + i) * 4 + 2] = Math.round(v.z * 127); }
+      for (let i = 0; i < ix.length; i++) I[t++] = ix[i] + s; s += p.count;
+    }
+    const G = new THREE.BufferGeometry(); G.setAttribute('position', new THREE.BufferAttribute(P, 3)); G.setAttribute('normal', new THREE.BufferAttribute(N, 4, true)); G.setAttribute('aC', new THREE.BufferAttribute(K, 4, true)); G.setAttribute('aP', new THREE.BufferAttribute(Q, 2)); G.setIndex(new THREE.BufferAttribute(I, 1)); G.computeBoundingSphere(); const m = new THREE.Mesh(G, b[0].material); m.castShadow = m.receiveShadow = true; O.add(m);
+  }
+  return O;
+}
+function gastenStap() {   // only on a ship that is near
+  const m = HOUSE ? null : me(); for (const s of DEKS) { if (s.type !== 'cruise') continue; const on = !!m && Math.hypot(s.x - m.x, s.z - m.z) < 210; if (on && !s.gast) { GASTEN = GASTEN || gastenMaak(); s.gast = GASTEN.clone(); s.g.add(s.gast); } if (s.gast) s.gast.visible = on; }
+}
 // everything the picture needs per frame
 const topEdge = e => { let y = e.offsetHeight + 2; for (let q = e; q; q = q.offsetParent) y += q.offsetTop; return y; };
 const SAYV = new THREE.Vector3();
@@ -16818,10 +17243,10 @@ function houseMap(W) {   // the small map shows the floor plan
   const R = HOUSE.R, m = ped, s = W * 0.72 / Math.hypot(R.W, R.D) * 1.16; mc.setTransform(1, 0, 0, 1, 0, 0); mc.fillStyle = '#0c0f1a'; mc.fillRect(0, 0, W, W); mc.setTransform(RT.x * s, -F.x * s, RT.z * s, -F.z * s, W / 2, W / 2); if (FP.on) mc.translate(-(m.x - HX), -(m.z - HZ));
   mc.fillStyle = '#d9cfb8'; mc.fillRect(-R.W / 2, -R.D / 2, R.W, R.D); if (R.pool) { mc.fillStyle = '#4fc3e8'; mc.fillRect(R.pool.x - R.pool.hw, R.pool.z - R.pool.hd, R.pool.hw * 2, R.pool.hd * 2); for (const q of R.plas || []) { mc.beginPath(); mc.arc(q.x, q.z, q.r, 0, 7); mc.fill(); } } mc.fillStyle = '#8d8069'; for (const q of R.solids) mc.fillRect(q.x - q.hw, q.z - q.hd, q.hw * 2, q.hd * 2);
   if (R.glij) { mc.strokeStyle = '#ff9a2e'; mc.lineWidth = 1.5; mc.beginPath(); for (const q of R.glij) mc.lineTo(q.x, q.z); mc.stroke(); } mc.strokeStyle = '#3a4258'; mc.lineWidth = 0.9; mc.strokeRect(-R.W / 2 - 0.4, -R.D / 2 - 0.4, R.W + 0.8, R.D + 0.8); if (HOUSE.fl === 'b') { mc.fillStyle = '#4cd964'; mc.fillRect(R.dx - 1.6, R.D / 2 - 0.5, 3.2, 1.6); }
-  const dot = (x, z, r, c) => { mc.fillStyle = c; mc.beginPath(); mc.arc(x - HX, z - HZ, r, 0, 7); mc.fill(); }; for (const c of HOUSE.coins) dot(c.x, c.z, 0.42, '#c98f00'); for (const s of R.spots) { if (s.sch) dot(HX + s.hx, HZ + s.hz, 0.62, '#3ff6ff'); else if (s.k === 'koop') dot(HX + s.hx, HZ + s.hz, 0.62, '#ff5ad0'); else if (s.k === 'trap' || (s.k === 'geheim' && HOUSE.got.k.has('gevonden'))) { dot(HX + s.hx, HZ + s.hz, 1.15, s.k === 'trap' ? '#ff7a1a' : '#8d6cd9'); mc.save(); mc.translate(s.hx, s.hz); mc.fillStyle = '#fff'; const u = [F.x, F.z], r = [RT.x, RT.z], e = s.to === 'u' ? 1 : -1; mc.beginPath(); for (const [p, q] of [[0, 0.75 * e], [0.6, -0.4 * e], [-0.6, -0.4 * e]]) mc.lineTo(r[0] * p + u[0] * q, r[1] * p + u[1] * q); mc.fill(); mc.restore(); } } for (const p of HOUSE.men) dot(p.x, p.z, 0.65, '#2a9d8f'); for (const g of HOUSE.ghosts) dot(g.x, g.z, 0.7, '#8d6cd9'); for (const o of officers) dot(o.x, o.z, 0.8, '#2463ff');
+  const dot = (x, z, r, c) => { mc.fillStyle = c; mc.beginPath(); mc.arc(x - HX, z - HZ, r, 0, 7); mc.fill(); }; for (const c of HOUSE.coins) dot(c.x, c.z, 0.42, '#c98f00'); for (const s of R.spots) { if (s.k === 'dekuit' || s.k === 'roer') dot(HX + s.hx, HZ + s.hz, 1, s.k === 'roer' ? '#e63946' : '#4cd964'); if (s.sch) dot(HX + s.hx, HZ + s.hz, 0.62, '#3ff6ff'); else if (s.k === 'koop') dot(HX + s.hx, HZ + s.hz, 0.62, '#ff5ad0'); else if (s.k === 'trap' || (s.k === 'geheim' && HOUSE.got.k.has('gevonden'))) { dot(HX + s.hx, HZ + s.hz, 1.15, s.k === 'trap' ? '#ff7a1a' : '#8d6cd9'); mc.save(); mc.translate(s.hx, s.hz); mc.fillStyle = '#fff'; const u = [F.x, F.z], r = [RT.x, RT.z], e = s.to === 'u' ? 1 : -1; mc.beginPath(); for (const [p, q] of [[0, 0.75 * e], [0.6, -0.4 * e], [-0.6, -0.4 * e]]) mc.lineTo(r[0] * p + u[0] * q, r[1] * p + u[1] * q); mc.fill(); mc.restore(); } } for (const p of HOUSE.men) dot(p.x, p.z, 0.65, '#2a9d8f'); for (const g of HOUSE.ghosts) dot(g.x, g.z, 0.7, '#8d6cd9'); for (const o of officers) dot(o.x, o.z, 0.8, '#2463ff');
   const dx = FP.on ? 0 : m.x - HX, dz = FP.on ? 0 : m.z - HZ; mc.setTransform(1, 0, 0, 1, 0, 0); playerArrow(mc, W / 2 + s * (RT.x * dx + RT.z * dz), W / 2 - s * (F.x * dx + F.z * dz), m.a, 1, F, RT);
 }
-function doorKey() { if (state !== 'play' || paused) return; if (HOUSE) { if (HOUSE.nap) return; if (HOUSE.hide) { hideOut(); return; } if (atMat()) leaveHouse(); else flash(HOUSE.fl === 'b' ? 'De deur is bij de mat' : 'Ga eerst terug naar beneden', 1300); return; } const s = nearDoor(); if (s) enterHouse(s); }
+function doorKey() { if (state !== 'play' || paused) return; if (HOUSE) { if (HOUSE.nap) return; if (HOUSE.hide) { hideOut(); return; } if (atMat()) leaveHouse(); else flash(HOUSE.fl === 'b' ? 'De deur is bij de mat' : HOUSE.schip ? 'Ga eerst terug naar de hal' : 'Ga eerst terug naar beneden', 1300); return; } const s = nearDoor(); if (s) enterHouse(s); }
 function frame(now) {
   const dt = Math.min(0.05, (now - prev) / 1000); quality((now - prev) / 1000); prev = now; fpLook(dt);
   if ((!paused || mpOn()) && state !== 'loading') { if (state !== 'over' || me()) step(dt, state === 'play'); }
@@ -16888,7 +17313,7 @@ function frame(now) {
     if (c === pc && PT.hid) c.t += dt; else if (c.lights && c.role === 'parked' && !c.deployed) { if (c.lights[0].material !== glow('#4a0a0a')) { c.lights[0].material = glow('#4a0a0a'); c.lights[1].material = glow('#0a1a4a'); } }
     else if (c.lights && !(c.stun > 0 && c.how !== 'gas')) { const on = Math.floor((c.t += dt) * 6) % 2; c.lights[0].material = glow(on ? '#ff3030' : '#4a0a0a'); c.lights[1].material = glow(on ? '#0a1a4a' : '#2463ff'); }
   }
-  if (ped) { if (ped.fly) flyPose(ped, dt); else if (!(HOUSE && HOUSE.rit)) animPed(ped, dt); heroDress(ped, dt); ZON.draag(ped, dt); }
+  if (ped) { if (ped.fly) flyPose(ped, dt); else if (!(HOUSE && HOUSE.rit)) { animPed(ped, dt); if (ped.zit) zitPose(ped); else if (inBadje(ped)) badjePose(ped, dt); } if (!HOUSE) zitGluur(); heroDress(ped, dt); ZON.draag(ped, dt); }
   if (CARP.G) { const m = me(), c = cars.find(c => c.rug && !c.dead && m && dist(c, m) < 170); if (c) { const w = pc && pc.rug ? pc : c; carpetWave(dtF, w.air ? 0.55 + Math.min(0.6, Math.hypot(w.vx, w.vz) / 60) : 0.3); } }
   if (!paused && state !== 'loading') skids(dt);
   // camera
@@ -16896,7 +17321,7 @@ function frame(now) {
   if (m) {
     const vx = m.vx || 0, vz = m.vz || 0, lk = pc && pc.air ? 0.8 : 0.35;
     if (!HOUSE) { look.x += (m.x + vx * lk - look.x) * Math.min(1, dt * 5); look.z += (m.z + vz * lk - look.z) * Math.min(1, dt * 5); look.y += ((m.y || 0) - look.y) * Math.min(1, dt * 4); }
-    zoomT = ped ? (ped.fly ? 0.8 : ped.dk && opDek(ped, ped.dk) ? (ped.dk.type === 'pont' ? 1.1 : 0.9) : 1.4) : pc.T.dek ? (pc.type === 'pont' ? 0.7 : 0.4) : pc.type === 'lijnvlieger' && pc.air ? 0.44 :  pc.zm ? ZR.zoom() : pc.vorm ? (pc.vorm === 'lucht' ? 0.6 : 0.78) : pc.type === 'mech' ? (pc.fly ? 0.5 : 0.8) : pc.kind === 'rocket' ? (pc.ph === 'space' ? 0.6 : pc.ph === 'pad' ? 0.9 : 0.55) : pc.kind === 'plane' && pc.air ? (pc.type === 'jet' ? 0.42 : 0.55) : pc.dragon ? (pc.air ? 0.46 : 0.62) : pc.kind === 'heli' && pc.air ? (pc.rug || pc.vleug ? 0.76 : 0.65) : pc.kind === 'boat' || pc.kind === 'sub' ? 0.85 : pc.type === 'loco' || pc.ry !== undefined ? 0.8 : pc.kind === 'hover' ? 0.85 : pc.type === 'f1' ? 0.8 : 1;
+    zoomT = ped ? (ped.fly ? 0.8 : ped.dk && opDek(ped, ped.dk) ? (ped.zit || ped.badje ? 1.35 : ped.dk.type === 'cruise' ? 1.15 : ped.dk.type === 'pont' ? 1.1 : 0.9) : 1.4) : pc.T.dek ? (pc.type === 'pont' ? 0.7 : 0.4) : pc.type === 'lijnvlieger' && pc.air ? 0.44 :  pc.zm ? ZR.zoom() : pc.vorm ? (pc.vorm === 'lucht' ? 0.6 : 0.78) : pc.type === 'mech' ? (pc.fly ? 0.5 : 0.8) : pc.kind === 'rocket' ? (pc.ph === 'space' ? 0.6 : pc.ph === 'pad' ? 0.9 : 0.55) : pc.kind === 'plane' && pc.air ? (pc.type === 'jet' ? 0.42 : 0.55) : pc.dragon ? (pc.air ? 0.46 : 0.62) : pc.kind === 'heli' && pc.air ? (pc.rug || pc.vleug ? 0.76 : 0.65) : pc.kind === 'boat' || pc.kind === 'sub' ? 0.85 : pc.type === 'loco' || pc.ry !== undefined ? 0.8 : pc.kind === 'hover' ? 0.85 : pc.type === 'f1' ? 0.8 : 1;
   }
   if (m && !HOUSE && !FP.on) for (const M of SEAM) if (M.t === 'mega' && (M === MON.m || M.spook) && hunts(M) && M.st !== 'kom' && !isDown(m) && Math.hypot(M.x - m.x, M.z - m.z) < 150) zoomT = Math.min(zoomT, ped ? 0.8 : 0.6); else if (M.t === 'hydra' && (M.st === 'op' || M.st === 'vecht') && (M === MON.m || M.spook) && Math.hypot(M.x - m.x, M.z - m.z) < 170) zoomT = Math.min(zoomT, ped ? 0.6 : 0.5);
   if (HOUSE && m) { const q = houseView(), k = Math.min(1, dt * 5); look.x += (q[0] - look.x) * k; look.y += (q[1] - look.y) * k; look.z += (q[2] - look.z) * k; }
@@ -16931,7 +17356,7 @@ function frame(now) {
       if (pc) act = (pc.kind === 'heli' || pc.kind === 'plane') && pc.air ? (pc.type === 'jet' ? 'Schietstoel (E)' : 'Springen (E)') : 'Uitstappen (E)';
       else if (ped && ped.air && !ped.fly) act = '';
       else if (ped && ped.ride) act = 'Uitstappen (E)';
-      else if (HOUSE) { const s = nearSpot(), n = HOUSE.hide ? 'Kom tevoorschijn' : s && spotName(s); act = n ? n + ' (E)' : ''; }
+      else if (HOUSE) { const s = nearSpot(), n = HOUSE.hide ? 'Kom tevoorschijn' : s ? spotName(s) : HOUSE.schip && atMat() ? kadeKant(HOUSE.schip) ? 'Van boord gaan' : 'Naar het zonnedek' : ''; act = n ? n + ' (E)' : ''; }
       else if ((SQ = schipKeus())) act = schipTekst(SQ);
       else if (nearTrain()) act = 'Instappen: Trein';
       else { const c = nearCar(), h = c || (DOORM.s && !ped.fly) ? null : hookCar(); if (h) act = 'Enterhaak: ' + h.T.name; if (c) act = (c.role === 'traffic' || c.role === 'vaar' || c.role === 'lijn' || c.police ? 'Stelen: ' : c.T.animal || c.dragon ? 'Opstappen: ' : 'Instappen: ') + c.T.name; }
@@ -16949,7 +17374,7 @@ function frame(now) {
     if (ZK) { const tx = noKey(ZR.knoppen()[1] + ' (G)'); if (wb.textContent !== tx) wb.textContent = tx; wb.classList.toggle('on', !!ZR.R.J && !!ZR.R.J.lok); wb.style.setProperty('--cd', ZR.laad()[1].toFixed(1) + '%'); }
     if (PW) { const tx = noKey(PW.n + ' (G)'), on = PWV === pc; if (wb.textContent !== tx) wb.textContent = tx; wb.classList.toggle('on', on); wb.style.setProperty('--cd', (on ? 100 - pc.pon / PW.dur * 100 : pc.pcd > 0 ? Math.min(100, pc.pcd / PW.cd * 100) : 0).toFixed(1) + '%'); }
     { const zb = $('zon'), zv = state === 'play' && ZON.lv() && !HOUSE ? 'block' : 'none'; if (zb.style.display !== zv) zb.style.display = zv; if (zv === 'block') zb.style.setProperty('--cd', (ZON.Z.cd / ZON.vol() * 100).toFixed(1) + '%'); }
-    const jv = state === 'play' && ped && !(HOUSE && (HOUSE.hide || HOUSE.rit)) && !ped.swim && !ped.ride && !ped.fly && realm !== 'space' ? 'block' : 'none'; if ($('jump').style.display !== jv) $('jump').style.display = jv;
+    const jv = state === 'play' && ped && !ped.zit && !(HOUSE && (HOUSE.hide || HOUSE.rit)) && !ped.swim && !ped.ride && !ped.fly && realm !== 'space' ? 'block' : 'none'; if ($('jump').style.display !== jv) $('jump').style.display = jv;
     const lv = state === 'play' && pc && !pc.zm && (((pc.kind === 'heli' || pc.kind === 'plane') && (pc.air || pc.dragon || pc.vleug) && !pc.ph) || pc.type === 'mech' || (pc.vorm && realm !== 'tunnel') || (pc.type === 'pufo' && realm === 'moon' && !pc.ph)) ? 'block' : 'none'; if ($('land').style.display !== lv) $('land').style.display = lv;
     if (lv === 'block') { const tx = noKey(pc.type === 'mech' ? (pc.fly ? 'Landen' : 'Jetpack') + ' ' + Math.floor(pc.jf * 100) + '% (L)' : pc.type === 'pufo' && realm === 'moon' && !pc.air ? 'Naar aarde (L)' : pc.type === 'pufo' && realm === 'moon' ? 'Naar aarde (L)' : (pc.dragon || pc.vleug || pc.vorm) && !pc.air ? 'Vliegen (L)' : pc.landing ? 'Niet landen (L)' : 'Landen (L)'); if ($('land').textContent !== tx) $('land').textContent = tx; }
     const dq = state === 'play' && canDive(ped) && (ped.dive || diveRoom(ped) > 2), dv = dq || (state === 'play' && pc && (!pc.zm || !ZR.R.J || !ZR.R.J.s.boven) && (pc.kind === 'sub' || (pc.vorm === 'lucht' && isWaterAt(pc.x, pc.z) && gh(pc.x, pc.z) < -7))) ? 'block' : 'none'; if ($('dive').style.display !== dv) $('dive').style.display = dv;
@@ -17293,7 +17718,7 @@ function mpRemote(dt) {
   r.hier = mpSamen(o); const hide = !r.hier || MP.role === 'cop' && o.gh;
   r.g.visible = !hide; mpShots(o, r);
   if (MP.remote) { const v = MP.remote; if (v.vorm && typeof o.vf === 'string' && ['land', 'lucht', 'zee'].includes(o.vf) && o.vf !== v.vorm) { const y = v.y; mantaVorm(v, o.vf); v.y = y; v.yo = 0; } v.speed = Math.hypot(v.vx, v.vz); v.air = (v.kind === 'heli' || v.kind === 'plane') && v.y > groundY(v.x, v.z) + 1; if (v.T.rij) ZR.vreemd(v, o.vf); else if (v.rider) v.rider.visible = true; v.hp = 1e9; const P = o.pw && POW[v.type]; if (P && P.look) P.look(v, dt); else if (v.roar) v.roar = 0; }
-  else { const q = MP.rp; q.swim = !!o.sw; q.deep = q.swim && gh(q.x, q.z) < WATER - 2.4; q.dep = num(o.dv); q.under = q.dep > 1.1; if (q.hero) wear(q, !!o.su); animPed(q, dt); }
+  else { const q = MP.rp; q.swim = !!o.sw; q.deep = q.swim && gh(q.x, q.z) < WATER - 2.4; q.dep = num(o.dv); q.under = q.dep > 1.1; if (q.hero) wear(q, !!o.su); animPed(q, dt); if (q.zk0 && q.zk !== q.zk0) { q.b.rotation.x = 0; q.b.position.set(0, 0, 0); q.b.visible = true; } if (q.zk && q.dkl) zitPose(q, { k: ZITK[q.zk] || '', gl: q.zk === 4, schuil: q.zk > 4 }); q.zk0 = q.zk; }
 }
 function mpTrein(o) {
   const q = isGetal(o.tr) && o.tr.length === 7 ? o.tr : null, tr = q && (q[0] ? xtrains : trains)[q[1]]; MP.tr = tr ? { tr, p: q[2], v: clamp(q[3], 0, 70), d: q[4] < 0 ? -1 : 1, w: q[5], n: tr.xp ? clamp(Math.round(q[6]), 0, XPR.st.length - 1) : 0, a: 0 } : null;
@@ -17343,7 +17768,7 @@ function mpFrame(dt) {
       if (w) MP.bw = w;
     }
     if (MP.role === 'boef') {
-      const touch = mpGap() < (HOUSE && HOUSE.hide ? -0.4 : 0.7);   // touched by the police player = caught. In a hiding place they have to stand right in front of it
+      const touch = mpGap() < (HOUSE && HOUSE.hide || schuilt() ? -0.4 : 0.7);   // touched by the police player = caught. In a hiding place they have to stand right in front of it
       arrest = 0;
       mpTik(rt); if (touch && MP.t > 1 && mpRaak(!MP.remote)) return;
     } else {
@@ -17526,7 +17951,7 @@ window.claude?.hot?.ready ? window.claude.hot.ready(boot) : boot(window.claude?.
 </script>
 <script>
 // keep the whole game on this phone, so that it also starts without internet
-{ const t = document.getElementById('offt'), app = navigator.standalone || matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches, IK = 'd3e9f4dbf8';
+{ const t = document.getElementById('offt'), app = navigator.standalone || matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches, IK = '4f1b0ba10a';
   const say = x => { t.textContent = x; };
   if ('serviceWorker' in navigator) { const had = !!navigator.serviceWorker.controller, B = document.getElementById('nieuw'), U = document.getElementById('bij'); let vraag = 0, naam = 'Nieuwe versie', klaar = false, geraakt = false, zoekt = null;
     const lees = o => fetch(o + '?t=' + Date.now(), { cache: 'no-store' }).then(r => { if (!r.ok) throw 0; return r.text(); });
