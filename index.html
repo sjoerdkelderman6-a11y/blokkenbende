@@ -137,6 +137,7 @@ body.low #card{max-width:640px;padding:12px 18px}body.low h1{font-size:30px}body
 .opt small{display:block;font:700 11px Rubik,sans-serif}
 .opt.on{background:#ffd23f;outline:3px solid #fff}
 .opt:disabled{opacity:.4;cursor:default}
+.lk{display:block;box-sizing:border-box;width:min(340px,100%);margin:8px auto 0;padding:8px;font:16px Rubik,sans-serif;text-align:center;border:3px solid #1b1f33;border-radius:10px;color:#1b1f33;background:#fff;user-select:text;-webkit-user-select:text}
 #mplink{font-size:14px;opacity:.9;margin:6px 0}
 #mpstat{font-weight:700;color:#ffd23f;min-height:22px}
 #mpres{font:24px Bungee,sans-serif;color:#ffd23f;text-shadow:0 3px 0 #1b1f33;display:none}
@@ -245,7 +246,7 @@ body.slim #spacebar{left:calc(10px + var(--sl));transform:none;white-space:norma
 </div></div>
 <div id="ov"><div id="card">
   <h1 id="title">Blokken&shy;bende</h1>
-  <p id="vers">Versie 82 · 31 december 2026</p>
+  <p id="vers">Versie 83 · 31 december 2026</p>
   <p id="bij" role="status"></p>
   <p id="sub">Steel auto's, tanks, draken en ufo's, ontdek 23 eilanden en blijf uit handen van de politie.</p>
   <button id="nieuw">Nieuwe versie laden</button>
@@ -255,7 +256,7 @@ body.slim #spacebar{left:calc(10px + var(--sl));transform:none;white-space:norma
   <p id="load">Wereld wordt gebouwd…</p>
   <div id="gorow"><button id="go" style="display:none">Spelen!</button><button id="fs2">Volledig scherm</button></div>
   <p id="fstip"></p>
-  <div id="minis"><button id="turn2" class="mini">Draai beeld</button><button id="fp2" class="mini">First person: uit</button><button id="ctl2" class="mini">Besturing: Auto-gas</button><button id="mus2" class="mini">Muziek: aan</button><button id="sfx2" class="mini">Geluid: aan</button><button id="shop2" class="mini">Winkel</button><button id="mpbtn" class="mini">Multiplayer (2 schermen)</button><button id="off" class="mini" style="display:none">Offline spelen</button></div>
+  <div id="minis"><button id="turn2" class="mini">Draai beeld</button><button id="fp2" class="mini">First person: uit</button><button id="ctl2" class="mini">Besturing: Auto-gas</button><button id="mus2" class="mini">Muziek: aan</button><button id="sfx2" class="mini">Geluid: aan</button><button id="shop2" class="mini">Winkel</button><button id="mpbtn" class="mini">Multiplayer (2 schermen)</button><button id="off" class="mini" style="display:none">Offline spelen</button><button id="deel" class="mini" style="display:none">Deel het spel</button></div>
   <p id="offt" role="status"></p>
   <details><summary>Besturing</summary>
     <dl class="kb"><dt>Rijden</dt><dd>Pijltjes of WASD. Met C wissel je: <i>Auto-gas</i> (rijdt vanzelf, ↓ remt), <i>Handmatig</i> (↑ gas, ↓ rem en achteruit), <i>Richting</i> (pijltje = kant op het scherm) of <i>Tikken</i>.</dd>
@@ -19184,7 +19185,7 @@ function mpAnnounce(code) { if (lobby && !NET) lobby.presence({ open: code }).ca
 function mpForm(msg) {   // back to the start of the multiplayer screen
   $('mplobby').style.display = 'none'; $('mpform').style.display = 'block'; $('mpjoin').disabled = $('mpnew').disabled = false; $('mpmsg').textContent = msg || ''; if (NET && msg) $('mpmsg').scrollIntoView({ block: 'center' }); mpOpenList();
 }
-const MPNO = 'Dit scherm krijgt van Claude geen verbinding met andere spelers. Log hier in met hetzelfde Claude-account als op het andere scherm. Wil je met iemand anders spelen? Gebruik dan allebei de app op je beginscherm: daar is geen account nodig.', NETNO = 'Er is geen verbinding gelukt. Kijk of je internet hebt en probeer het nog een keer. Op school of in een hotel houdt de wifi spellen soms tegen: probeer dan 4G.';
+const MPNO = 'Dit scherm krijgt van Claude geen verbinding met andere spelers. Log hier in met hetzelfde Claude-account als op het andere scherm. Wil je met iemand anders spelen? Gebruik dan allebei de app op je beginscherm: daar is geen account nodig.', NETNO = 'Er is nog geen verbinding gelukt, maar het spel blijft zoeken. Op school of in een hotel houdt de wifi spellen soms tegen: zet dan de wifi uit en gebruik 4G.';
 function mpOpen() {
   if (state === 'loading' || (MP && MP.on)) return;
   if (shopOpen) toggleShop(false);
@@ -19214,7 +19215,7 @@ function mpLost(m, code) {   // the connection itself is gone for good
   if (m.on) { m.on = false; state = 'over'; $('mparrow').style.display = 'none'; $('mpwait').style.display = $('mptik').style.display = 'none'; }
   mpLeave(); $('mp').style.display = 'flex'; mpForm('De verbinding is weggevallen. Maak een nieuw spel of doe opnieuw mee. (' + code + ')');
 }
-async function mpJoin() {
+async function mpJoin(nieuw = false) {
   const code = $('mpcode').value.toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 10);
   if (!code) { $('mpmsg').textContent = 'Druk op Nieuw spel, of vul de code van de ander in.'; return; }
   if (MP || $('mpjoin').disabled) return;
@@ -19222,13 +19223,13 @@ async function mpJoin() {
   const room = lobby || await Promise.race([getRoom(), pause(15000)]);
   if (!room) { mpForm(MPNO); return; }
   useLobby(room); if (NET) NET.begin(code);
-  for (const t = Date.now(); Date.now() - t < 12000 && lobby && !room.connected();) await pause(250);
+  if (!NET) for (const t = Date.now(); Date.now() - t < 12000 && lobby && !room.connected();) await pause(250);
   if (!lobby) return;   // refused meanwhile: the message is already there
-  if (!room.connected()) { if (NET) NET.stop(); mpForm(NET ? NETNO + ` (0 van ${NET.lijnen().length} servers)` : MPNO + ' (geen verbinding na 12 tellen)'); return; }
+  if (!NET && !room.connected()) { mpForm(MPNO + ' (geen verbinding na 12 tellen)'); return; }
   if ($('mp').style.display !== 'flex') { if (NET) NET.stop(); mpForm(''); return; }
   $('mpjoin').disabled = $('mpnew').disabled = false;
   const ch = { presence: p => room.presence(p), peers: () => room.peers(), connected: () => room.connected(), leave: () => { room.presence({ v: null, code: null, phase: null, ready: null, role: null }).catch(() => { }); if (NET) NET.einde(); } };
-  MP = { ch, code, role: null, veh: null, ready: false, phase: 'lobby', seed: 0, mid: 0, lastMid: 0, other: null, on: false, dmg: 0, seen: 0, sendT: 0, wait: 0, left: 0, remote: null, rp: null, rt: '', tgt: null, arrest: 0, res: '', n: 0, gone: 0 };
+  MP = { ch, code, role: null, veh: null, ready: false, phase: 'lobby', seed: 0, mid: 0, lastMid: 0, other: null, on: false, dmg: 0, seen: 0, sendT: 0, wait: 0, left: 0, remote: null, rp: null, rt: '', tgt: null, arrest: 0, res: '', n: 0, gone: 0, t0: Date.now(), nieuw };
   $('mpform').style.display = 'none'; $('mplobby').style.display = 'block';
   mpSend(); mpPeers(); mpAnnounce(MP && MP.other ? null : code);
 }
@@ -19270,7 +19271,7 @@ function mpRender() {
   }
   if (!MP.role) box.textContent = 'Kies eerst een rol'; }
   let st;
-  if (!MP.other) st = MP.ch.connected && !MP.ch.connected() ? 'Verbinding zoeken…' : NET ? 'Wachten op de tweede speler. Stuur de link, of laat de ander in de app op Multiplayer drukken en deze code invullen.' : `Wachten op de tweede speler. Druk op het andere scherm op Multiplayer en kies spel ${MP.code.toUpperCase()}.`;
+  if (!MP.other) st = MP.ch.connected && !MP.ch.connected() ? NET && Date.now() - MP.t0 > 12000 ? NETNO : MP.nieuw && NET ? 'Verbinding zoeken… Je kunt de link al versturen.' : 'Verbinding zoeken…' : NET ? 'Wachten op de tweede speler. Stuur de link, of laat de ander in de app op Multiplayer drukken en deze code invullen.' : `Wachten op de tweede speler. Druk op het andere scherm op Multiplayer en kies spel ${MP.code.toUpperCase()}.`;
   else if (o.ver !== VERSIE) st = 'Jullie hebben niet dezelfde versie van het spel. ' + (num(o.ver) > VERSIE ? 'Werk dit scherm bij' : 'De ander moet het spel bijwerken') + ': sluit het spel, open het opnieuw en tik op de groene knop.';
   else if (o.phase === 'play') st = 'In dit spel zitten al twee spelers. Druk op Terug en maak een nieuw spel.';
   else if (!MP.role) st = 'Tweede speler is er! Kies je rol.';
@@ -19991,8 +19992,9 @@ $('mpbtn').addEventListener('click', mpOpen);
   });
 })();
 $('mpgo').addEventListener('click', e => { agentGo(); e.currentTarget.blur(); });
-$('mpjoin').addEventListener('click', mpJoin);
-$('mpnew').addEventListener('click', () => { $('mpcode').value = mpCode(); mpJoin(); });
+$('mpjoin').addEventListener('click', () => mpJoin());
+$('mpnew').addEventListener('click', () => { $('mpcode').value = mpCode(); mpJoin(true); });
+if (NET) setInterval(() => { if (!MP || MP.on || $('mplobby').style.display === 'none') return; if (NET.connected()) MP.t0 = Date.now(); mpLink(); mpRender(); }, 1000);
 $('mpcode').addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Enter') mpJoin(); });
 $('mpboef').addEventListener('click', () => mpPick('boef'));
 $('mpcop').addEventListener('click', () => mpPick('cop'));
@@ -20001,11 +20003,18 @@ $('mpback').addEventListener('click', mpClose);
 if (NET) {
   $('mpcard').classList.add('net'); $('mpacc').parentNode.textContent = 'De één is de boef, de ander is de politie. Jullie hebben allebei internet nodig, maar geen account.'; $('mpopen').style.display = 'none';
   addEventListener('online', mpLink); addEventListener('offline', mpLink);
-  $('mpstuur').addEventListener('click', async () => {   // the link opens the game and joins at once
-    if (!MP) return; const url = location.href.split(/[?#]/)[0] + '?spel=' + MP.code, web = /^https?:/.test(url), text = `Speel Blokkenbende met mij! Code: ${MP.code.toUpperCase()}`, b = $('mpstuur'), zeg = s => { b.textContent = s; setTimeout(() => b.textContent = 'Stuur de link', 2200); };
-    try { if (navigator.share) { await navigator.share(web ? { title: 'Blokkenbende', text, url } : { title: 'Blokkenbende', text }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
-    try { await navigator.clipboard.writeText(web ? text + ' ' + url : text); zeg('Link gekopieerd'); } catch (e) { zeg('Geef de code door'); }
-  });
+  const basis = location.href.split(/[?#]/)[0], web = /^https?:/.test(basis);
+  // send a link: the menu of the phone, else copy it, else show it so that you can copy it yourself
+  const deel = async (b, text, url) => {
+    const rust = b.dataset.t || (b.dataset.t = b.textContent), zeg = s => { b.textContent = s; setTimeout(() => b.textContent = rust, 2600); };
+    if (navigator.share) try { await navigator.share(web ? { title: 'Blokkenbende', text, url } : { title: 'Blokkenbende', text }); return; } catch (e) { if (e && e.name === 'AbortError') return; }
+    try { await navigator.clipboard.writeText(web ? text + ' ' + url : text); zeg('Link gekopieerd'); } catch (e) {
+      if (!web) { zeg('Geef de code door'); return; } let v = b.parentNode.querySelector('.lk'); if (!v) { v = document.createElement('input'); v.className = 'lk'; v.readOnly = true; v.setAttribute('aria-label', 'Link om te kopiëren'); v.addEventListener('keydown', q => q.stopPropagation()); b.after(v); }
+      v.value = url; v.focus(); v.setSelectionRange(0, 999); zeg('Kopieer de link hieronder');
+    }
+  };
+  $('mpstuur').addEventListener('click', () => { if (MP) deel($('mpstuur'), `Speel Blokkenbende met mij! Code: ${MP.code.toUpperCase()}`, basis + '?spel=' + MP.code); });   // the link opens the game and joins at once
+  if (web) $('deel').style.display = ''; $('deel').addEventListener('click', () => deel($('deel'), 'Speel Blokkenbende! Het werkt gewoon in je browser.', basis));
   const c = okCode((new URLSearchParams(location.search).get('spel') || '').toLowerCase());
   if (c) { try { history.replaceState(null, '', location.pathname); } catch (e) { } const w = setInterval(() => { if (state !== 'menu') return; clearInterval(w); mpOpen(); $('mpcode').value = c.toUpperCase(); mpJoin(); }, 200); }
 }
@@ -20031,7 +20040,7 @@ window.claude?.hot?.ready ? window.claude.hot.ready(boot) : boot(window.claude?.
 </script>
 <script>
 // keep the whole game on this phone, so that it also starts without internet
-{ const t = document.getElementById('offt'), app = navigator.standalone || matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches, IK = '3fe06e50ee';
+{ const t = document.getElementById('offt'), app = navigator.standalone || matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches, IK = '5ef569901d';
   const say = x => { t.textContent = x; };
   if ('serviceWorker' in navigator) { const had = !!navigator.serviceWorker.controller, B = document.getElementById('nieuw'), U = document.getElementById('bij'); let vraag = 0, naam = 'Nieuwe versie', klaar = false, geraakt = false, zoekt = null;
     const lees = o => fetch(o + '?t=' + Date.now(), { cache: 'no-store' }).then(r => { if (!r.ok) throw 0; return r.text(); });
